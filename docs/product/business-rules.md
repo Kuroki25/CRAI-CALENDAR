@@ -158,4 +158,53 @@ Ver Q-014.
 | Facultad / Instituto de Idiomas | 6 (incluye Bienestar Universitario) | `catalogos-encuesta.json` | APPROVED |
 | Facultades (`FACS` en `modulos.js`) | 4 | Código | Duplicado (TD-001) |
 | Dependencias | 29 | `catalogos-encuesta.json` | APPROVED |
-| Relación programa → facultad | — | — | PENDING (Q-004) |
+| Relación programa → facultad | El campo `programas.facultad` existe y `xFac` lo lee, pero **los 75 documentos lo tienen vacío** | Base de datos | PENDING (Q-004): no falta el campo, faltan los datos |
+
+Que cada catálogo de perfil tenga una sola fuente administrable y que lo histórico se conserve es exigencia de S01 §17 y del artículo 10 de la constitución, y hoy **no tiene `BR` propia**: se trabaja en la spec [021](../../specs/021-catalog-single-source/spec.md).
+
+## Reglas encontradas en el código sin registro previo
+
+> Estas reglas **ya operan en el prototipo** y no estaban en este documento: se reconstruyeron leyendo el código durante la especificación del 2026-12-07. Su estado es `IMPLEMENTED, sin aprobación`: el equipo CRAI debe confirmarlas, corregirlas o retirarlas. La spec que levantó cada una se cita al final de la fila. Ninguna está validada del lado servidor.
+
+### Validaciones de formulario y de catálogo
+
+| ID | Regla | Estado |
+|---|---|---|
+| BR-022 | La descripción de un caso exige al menos 15 caracteres y la fecha del acontecimiento no puede ser futura | IMPLEMENTED, sin aprobación (spec 010) |
+| BR-023 | Los adjuntos de un caso admiten PDF, JPG y PNG hasta 5 MB. En planes de acción el `accept` es solo `image/*`, así que **no** admite PDF: inconsistencia a resolver | IMPLEMENTED, sin aprobación (specs 010, 011) |
+| BR-024 | El código de un recurso es único y su duración mínima no puede superar la máxima | IMPLEMENTED, sin aprobación (spec 007) |
+| BR-025 | No se puede eliminar un recurso con reservas activas futuras | IMPLEMENTED, sin aprobación (spec 007) |
+| BR-026 | Un bloqueo no puede cruzarse con reservas activas; al retirarlo se liberan sus franjas | IMPLEMENTED, sin aprobación (spec 007) |
+| BR-027 | En la configuración general, la hora de cierre debe ser posterior a la de apertura | IMPLEMENTED, sin aprobación (spec 007) |
+| BR-028 | En un plan de acción, la fecha límite no puede ser anterior al inicio | IMPLEMENTED, sin aprobación (spec 011) |
+| BR-029 | Las imágenes que se suben a `assets` se limitan a 3 MB | IMPLEMENTED, sin aprobación (spec 016) |
+
+### Ciclo de vida: equipos y cierre de uso
+
+| ID | Regla | Estado |
+|---|---|---|
+| BR-039 | **Entrega y devolución de equipos.** Si el grupo del recurso tiene `clase === 'equipo'`, el ingreso y la salida cambian de significado: «Registrar entrega» y «Registrar devolución», con «Estado del equipo al entregarlo» y «al recibirlo» en `checkin.obs` y `checkout.obs`, y estados `en_curso` y `finalizada`. BR-041 solo cubre mantenimiento. Hoy ningún recurso activo la ejercita: el único del grupo de equipos es `r-por-01`, inactivo y de demo | IMPLEMENTED, sin aprobación; sin recursos activos (spec 019, Q-046) |
+| BR-042 | El fin efectivo de una reserva es el menor entre el fin programado y la salida registrada | IMPLEMENTED, sin aprobación (spec 013) |
+| BR-043 | «Finalizar mi uso» libera las franjas restantes y pasa la reserva a `finalizada` con su `checkout` | IMPLEMENTED, sin aprobación (spec 013) |
+| BR-044 | El aviso de fin de reserva se posterga 30 minutos con «Recordarme más tarde»; la invitación automática a la encuesta aparece 4 segundos después | IMPLEMENTED, sin aprobación (spec 013, Q-041) |
+| BR-045 | Los datos de la demo y los de la plataforma se aíslan por clave de `localStorage` y no se mezclan. Vivía en ADR-010, PDR-003 y las reglas de agentes, sin `BR` | IMPLEMENTED, sin aprobación (spec 016) |
+| BR-046 | Un editor sin registro en `roles/{uid}` recibe el rol `atencion` por omisión | IMPLEMENTED, sin aprobación (spec 007) |
+| BR-047 | El identificador de un campo adicional se deriva de su etiqueta (`slug(label)`), así que al renombrar la etiqueta cambia la clave guardada en las reservas nuevas | IMPLEMENTED, sin aprobación; **efecto no deseado** (spec 007) |
+| BR-048 | El borrado de los datos locales del paquete exige confirmación | IMPLEMENTED, sin aprobación (spec 016) |
+
+### Experiencia: casos, encuestas y perfil
+
+| ID | Regla | Estado |
+|---|---|---|
+| BR-061 | Al cerrarse un caso, la persona puede calificar la solución de 1 a 5 (`satisfaccionCierre`) | IMPLEMENTED, sin aprobación (spec 010) |
+| BR-062 | La persona puede «Solicitar revisión o escalamiento» de su caso | IMPLEMENTED, sin aprobación (spec 010) |
+| BR-063 | Las acciones del personal sobre un caso quedan en su historial | IMPLEMENTED, sin aprobación (spec 010) |
+| BR-064 | Las alertas de vencimiento no se repiten para el mismo nivel de un caso | IMPLEMENTED, sin aprobación (spec 010) |
+| BR-065 | La encuesta general guarda el avance en `items[rid].paso` y se reanuda por el registro con `actualizado` más reciente | IMPLEMENTED, sin aprobación (spec 014) |
+| BR-066 | Las preguntas que no llegaron a mostrarse se guardan como `null`, no se omiten | IMPLEMENTED, sin aprobación (spec 014) |
+| BR-067 | «Oportunidades de mejora» se sugiere con al menos 3 respuestas y lista hasta 6 | IMPLEMENTED, sin aprobación (spec 014, Q-012) |
+| BR-068 | Si el dato guardado ya no está en el catálogo vigente, el combobox avisa «Dato anterior: «…». Elige la opción equivalente de la lista.» y conserva el valor histórico | IMPLEMENTED, sin aprobación (spec 015) |
+| BR-069 | Las facultades históricas se normalizan a las 6 vigentes (`facCanon`). **Efecto no deseado:** `previoMD` además **adivina** la facultad desde el nombre del programa por palabras clave, y ese valor adivinado se guarda si la persona envía «Mis datos» | IMPLEMENTED, sin aprobación; **defecto** (spec 021, Q-054) |
+| BR-070 | La reserva guarda el dato estructurado del perfil (`perfilCampo`, `nivelPrograma`, `semestre`) además del texto | IMPLEMENTED, sin aprobación (spec 015) |
+| BR-071 | Los informes se nombran `crai-<tipo>_<desde>_<hasta>`, llevan encabezado institucional y su descarga queda auditada. Todo el comportamiento de informes y exportación carecía de `BR`: `business-rules.md` no contenía ninguna regla con las palabras «informe», «agregado» ni «anónimo»; el único soporte normativo era PDR-019 y S02 §13 y §15 | IMPLEMENTED, sin aprobación (spec 012) |
+| BR-072 | La cola de correo pasa un envío a `fallido` tras agotar los intentos. BR-055 solo cubre que nada se marque como enviado sin credenciales | PROPOSED, no implementado (spec 020, Q-051) |
