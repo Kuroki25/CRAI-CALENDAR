@@ -71,6 +71,12 @@ Estas specs no agregan funcionalidad: hacen posible evolucionar sin perder compo
 | [022-regression-suite](022-regression-suite/spec.md) | Suite de regresión versionada contra el prototipo | TD-011, R-05 | `PROPOSED` |
 | [023-server-side-validation](023-server-side-validation/spec.md) | Validación y autorización de reservas en el servidor | SEC-01, SEC-02, TD-006, R-01 | `BLOCKED` (ADR-006) |
 
+### Despliegue
+
+| Spec | Capacidad | Funcionalidad | Estado de la spec | Implementación |
+|---|---|---|---|---|
+| [024-static-hosting](024-static-hosting/spec.md) | Prototipo servible como sitio estático y publicable en GitHub Pages, con control previo de datos personales | — (hace visible F-20 y el resto) | `PENDING` (ADR-013, Q-060) | IMPLEMENTED en [`../app/`](../app/README.md), `VERIFIED` (prototipo local): 25 de 25 |
+
 ## Tamaño del conjunto
 
 Al 2026-12-07: **23 specs**, 492 `FR`, 185 `NFR`, 537 `AC`, 511 `TC` y 500 `T`.

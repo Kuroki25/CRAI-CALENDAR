@@ -33,6 +33,55 @@ Los snapshots de la última versión están en `references/original-prototype/ve
 
 ## Entradas
 
+### 2026-12-07 (tarde) · Prototipo desplegable como sitio estático
+
+**Qué se pidió.** Un prototipo completamente funcional, con los archivos suficientes para
+operar, publicable en GitHub Pages con una URL para pruebas en vivo, respetando la
+identidad visual.
+
+**Qué se hizo.** La carpeta [`../../app/`](../../app/README.md): copia de trabajo de
+`references/original-prototype/prototipo-unificado/`, verificada con `cmp` como **idéntica
+en sus 31 archivos** de interfaz. Se eligió esa variante y no `plataforma/` porque incluye
+`demoGenerar`, sin el cual no hay reservas ni ocupación que mostrar. Spec
+[024](../../specs/024-static-hosting/spec.md), ADR-013.
+
+**Código nuevo: un archivo.** `app/js/pages-adaptacion.js`, cargado al final y por
+envoltura (ADR-005). Resuelve dos cosas ya registradas: los adjuntos `/_blob/`, que fuera
+del entorno de artefactos no abren (TD-016), y el rótulo de la barra local, que decía
+«Datos de ejemplo» también con el catálogo real (Q-058). No se tocó ni una regla de CSS ni
+una plantilla.
+
+**Verificado de verdad, no afirmado.** 25 de 25 comprobaciones con Playwright sobre el
+sitio servido por HTTP, en escritorio 1366 × 900 y celular 390 × 844. Evidencia y capturas
+en `specs/024-static-hosting/evidence/`. Entre otras cosas: la demo genera 761 documentos
+(37 reservas, 347 franjas, 14 casos); la búsqueda lleva a 8 tipos de espacio y al
+desplegar aparecen los recursos numerados con su estado en texto y `aria-pressed`; sin
+desplazamiento horizontal en ninguno de los dos anchos; los tokens siguen en `#7B1C34` y
+`#D50032`; y **la aplicación carga con las cinco peticiones externas bloqueadas**.
+
+**Tres selectores que supuse mal y corregí.** `#banner` no es el hero sino la franja de
+avisos, y estaba vacía con razón; las tarjetas de resultado son `article.u-type`, mientras
+`.u-tile` son los botones numerados que solo aparecen al desplegar; y mi patrón de ruta no
+bloqueaba el CDN, así que la primera prueba «sin CDN» no probaba nada. Quedan anotados
+porque el patrón importa: estaba adivinando el marcado en vez de leerlo.
+
+**Guardarraíl antes de publicar.** `app/verificar-publicacion.sh` corre dentro del flujo y
+**bloquea la publicación** si falla alguno de sus 6 controles: manifiesto de archivos,
+correos autorizados, ausencia de datos de personas en la semilla, credenciales, archivos
+de identidad y rutas absolutas. Existe porque GitHub Pages es público y SEC-06 y SEC-09
+siguen abiertos. Ninguno de los dos afecta a `app/`, que se revisó limpia: solo
+`crai@uao.edu.co` y datos ficticios con prefijo `demo-`. El control ya demostró que
+funciona: detuvo la publicación por un archivo temporal sin declarar.
+
+**No se publicó nada.** No hay remoto configurado y crear un repositorio público es
+decisión del equipo: Q-060. Los pasos están en `app/README.md`.
+
+**Preguntas nuevas:** Q-058 (texto del rótulo), Q-059 (el ZIP del 2026-12-07 trae **26
+módulos** y el repositorio tiene **9**: faltan 17, y eso es prioridad A porque cambia la
+línea base del prototipo y el alcance de las specs 002-016) y Q-060 (público o privado).
+
+---
+
 ### 2026-12-07 · Verificación del paquete y especificación completa en SDD
 
 **Qué se pidió.** Verificar la información ya registrada y especificar el proyecto completo con SDD, dejando todo en un repositorio local. Ante la ambigüedad de «proyecto completo» se preguntó al equipo: la respuesta fue **el juego completo de specs, sin elegir stack**. ADR-006 sigue `PENDING` y ninguna spec lo toca.
