@@ -1,0 +1,17 @@
+# Los originales de references/ son de solo lectura y deben conservarse byte a byte
+# (CLAUDE.md, constitución art. 18). Git no debe reescribir finales de línea en ningún
+# archivo del repositorio: eso alteraría los snapshots del prototipo y las capturas.
+
+* -text
+
+# Binarios explícitos, para que git no intente tratarlos como texto en los diff
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.pdf binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.zip binary
