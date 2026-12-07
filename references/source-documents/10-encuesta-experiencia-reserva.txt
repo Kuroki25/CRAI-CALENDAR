@@ -1,0 +1,379 @@
+PROMPT PARA CLAUDE: IMPLEMENTACIÓN DE LA ENCUESTA DE EXPERIENCIA DEL SERVICIO DE RESERVA DE ESPACIOS DEL CRAI
+Actúa como desarrollador web senior, especialista en UX/UI, sistemas de reservas, formularios inteligentes, bases de datos y analítica de información.
+
+Necesito que implementes directamente en el proyecto actual del CRAI una Encuesta de Experiencia del Servicio de Reserva de Espacios, orientada exclusivamente a evaluar los espacios físicos, recursos tecnológicos y experiencia de los usuarios durante el proceso de reserva y utilización de los espacios.
+
+IMPORTANTE: Antes de desarrollar, analiza la arquitectura del sitio, el módulo actual de reservas, la base de datos, el sistema de usuarios y las funcionalidades existentes. No rediseñes el sitio ni alteres procesos que ya funcionan correctamente.
+
+1. OBJETIVO DE LA ENCUESTA
+Conocer el nivel de satisfacción de los usuarios respecto a:
+
+Estado y condiciones de los espacios.
+Disponibilidad de mobiliario y recursos.
+Facilidad del proceso de reserva.
+Tiempo asignado para utilizar los espacios.
+Atención recibida durante la entrega y utilización.
+Experiencia general del servicio.
+La encuesta debe ser breve, intuitiva y responderse en aproximadamente 2 minutos.
+
+2. ESPACIOS QUE DEBEN INCLUIRSE
+La encuesta debe reconocer los siguientes espacios y asociarlos automáticamente con la reserva realizada.
+
+PISO 1
+Sala de lectura.
+Capacidad: hasta 10 personas.
+Duración máxima: 2 horas.
+PISO 2
+Sala de capacitaciones.
+Capacidad: hasta 35 personas.
+Duración máxima: 1 hora y 30 minutos.
+Requiere aprobación.
+Sala de estudio en grupo.
+Capacidad: hasta 8 personas.
+Duración máxima: 2 horas.
+Cubículos individuales.
+Capacidad: 1 persona.
+Duración máxima: 2 horas.
+Computadores.
+Capacidad: 1 persona.
+Duración máxima: 2 horas.
+PISO 3
+Zona Gamer / Videojuegos.
+Capacidad: hasta 2 personas.
+Duración máxima: 1 hora y 30 minutos.
+Zona Audiovisual.
+Capacidad: hasta 2 personas.
+Duración máxima: 2 horas.
+Zona de Películas.
+Capacidad: hasta 5 personas.
+Duración máxima: 2 horas.
+Sala Digicampus.
+Capacidad: hasta 20 personas.
+Duración máxima: 1 hora y 30 minutos.
+Requiere aprobación.
+3. ESTRUCTURA Y CONTENIDO DE LA ENCUESTA
+Crear una encuesta con las siguientes preguntas:
+
+SECCIÓN 1. IDENTIFICACIÓN DEL SERVICIO
+Pregunta 1. ¿Qué espacio utilizaste?
+
+Tipo: selección única.
+
+Opciones:
+
+Sala de lectura – Piso 1.
+Sala de capacitaciones – Piso 2.
+Sala de estudio en grupo – Piso 2.
+Cubículos individuales – Piso 2.
+Computadores – Piso 2.
+Zona Gamer / Videojuegos – Piso 3.
+Zona Audiovisual – Piso 3.
+Zona de Películas – Piso 3.
+Sala Digicampus – Piso 3.
+Esta respuesta debe precargarse automáticamente con el espacio asociado a la reserva finalizada. No solicitar al usuario que vuelva a seleccionar un espacio cuando ya exista esta información.
+
+SECCIÓN 2. EVALUACIÓN DE LA EXPERIENCIA
+Pregunta 2. ¿Cómo calificas el estado y las condiciones del espacio que utilizaste?
+
+Tipo: escala de valoración de 1 a 5.
+
+Muy malo.
+Malo.
+Regular.
+Bueno.
+Excelente.
+Obligatoria.
+
+Pregunta 3. ¿El espacio contaba con los recursos, mobiliario y equipos necesarios para desarrollar tu actividad?
+
+Tipo: opción única.
+
+Sí, completamente.
+Sí, parcialmente.
+No.
+No aplica.
+Obligatoria.
+
+Pregunta 4. ¿Cómo calificas la facilidad para realizar la reserva y acceder al espacio?
+
+Tipo: escala de valoración de 1 a 5.
+
+Muy difícil.
+Difícil.
+Regular.
+Fácil.
+Muy fácil.
+Obligatoria.
+
+Pregunta 5. ¿El tiempo asignado para utilizar el espacio fue suficiente para realizar tu actividad?
+
+Tipo: opción única.
+
+Sí, fue suficiente.
+Fue parcialmente suficiente.
+No fue suficiente.
+Obligatoria.
+
+Pregunta 6. ¿Cómo calificas la atención recibida durante el proceso de entrega y uso del espacio?
+
+Tipo: escala de valoración de 1 a 5.
+
+Muy mala.
+Mala.
+Regular.
+Buena.
+Excelente.
+No recibí atención del personal.
+Obligatoria.
+
+Pregunta 7. En general, ¿qué tan satisfecho estás con tu experiencia en el espacio reservado?
+
+Tipo: escala de satisfacción de 1 a 5.
+
+Muy insatisfecho.
+Insatisfecho.
+Neutral.
+Satisfecho.
+Muy satisfecho.
+Obligatoria.
+
+SECCIÓN 3. OPORTUNIDADES DE MEJORA
+Pregunta 8. ¿Qué aspecto consideras que debemos mejorar en este espacio?
+
+Tipo: selección múltiple.
+
+Opciones:
+
+Mobiliario y comodidad.
+Limpieza y orden.
+Equipos y recursos tecnológicos.
+Conectividad a internet.
+Iluminación y ventilación.
+Disponibilidad de horarios.
+Facilidad del proceso de reserva.
+Atención del personal.
+Capacidad del espacio.
+No tengo recomendaciones.
+Otro.
+Opcional.
+
+Si selecciona «Otro», habilitar un campo de texto para especificar la respuesta.
+
+Pregunta 9. Déjanos un comentario o sugerencia sobre tu experiencia.
+
+Tipo: campo de texto de varias líneas.
+
+Texto de ayuda: «Cuéntanos qué te gustó o qué podemos mejorar».
+
+Opcional.
+
+4. INTEGRACIÓN AUTOMÁTICA CON EL SISTEMA DE RESERVAS
+Esta es una de las funcionalidades más importantes.
+
+La encuesta debe integrarse con el sistema actual de reservas.
+
+Implementar el siguiente flujo:
+
+El usuario realiza una reserva.
+El sistema registra el usuario, espacio, fecha, hora de inicio y hora de finalización.
+El usuario utiliza el espacio.
+Cuando finaliza el horario reservado, el sistema identifica que la reserva ha terminado.
+Se activa automáticamente la invitación a responder la encuesta.
+Se muestra una ventana emergente o pantalla de evaluación.
+El usuario responde las preguntas.
+Las respuestas se almacenan en la base de datos.
+El usuario recibe una confirmación de envío exitoso.
+La encuesta debe estar vinculada a una reserva específica.
+
+Reglas de funcionamiento
+Mostrar la encuesta únicamente cuando la reserva haya finalizado.
+No mostrarla para reservas canceladas.
+No mostrarla para reservas que todavía estén activas.
+Permitir una sola evaluación enviada por reserva.
+Evitar respuestas duplicadas.
+Si el usuario no responde inmediatamente, conservar la encuesta pendiente.
+Si el usuario sale del sitio, permitir que pueda regresar y completar la evaluación.
+No bloquear al usuario ni impedirle realizar nuevas reservas por tener una encuesta pendiente.
+Si una reserva requiere aprobación, asociar la encuesta a la reserva efectivamente aprobada y utilizada.
+No generar encuestas para reservas que no se hayan realizado.
+La activación debe basarse en la hora de finalización registrada en el servidor y en el estado real de la reserva.
+
+5. DISEÑO Y EXPERIENCIA DE USUARIO
+Diseñar una interfaz moderna, limpia y amigable, manteniendo los colores institucionales y la identidad gráfica actual del CRAI.
+
+Incluir:
+
+Título: «¿Cómo fue tu experiencia en el CRAI?».
+Texto introductorio: «Tu opinión es muy importante para nosotros. Ayúdanos a mejorar nuestros espacios y servicios».
+Indicador de progreso.
+Preguntas numeradas.
+Estrellas o botones visuales para las calificaciones.
+Botones de navegación «Anterior» y «Siguiente».
+Botón final «Enviar evaluación».
+Mensajes de validación claros.
+Adaptación a computadores, tabletas y celulares.
+Organizar la encuesta en tres pasos:
+
+Identificación del espacio.
+Evaluación de la experiencia.
+Opiniones y oportunidades de mejora.
+Evitar mostrar todas las preguntas en una sola pantalla.
+
+Mantener las preguntas 8 y 9 como opcionales.
+
+6. BASE DE DATOS Y ALMACENAMIENTO
+Guardar las respuestas en la base de datos existente.
+
+Cada evaluación debe contener:
+
+Identificador único de evaluación.
+Identificador de la reserva.
+Identificador del usuario.
+Nombre o identificador del espacio.
+Piso del espacio.
+Fecha de reserva.
+Hora de inicio.
+Hora de finalización.
+Respuesta sobre el estado del espacio.
+Respuesta sobre recursos y mobiliario.
+Calificación de facilidad de reserva.
+Respuesta sobre suficiencia del tiempo.
+Calificación de atención.
+Calificación general.
+Aspectos por mejorar.
+Comentario o sugerencia.
+Fecha y hora de envío.
+Garantizar integridad de los datos y una relación entre la reserva y su evaluación.
+
+Implementar una restricción para impedir más de una evaluación enviada por reserva.
+
+No almacenar información innecesaria ni duplicar los datos personales que ya existen en el sistema.
+
+7. PANEL ADMINISTRATIVO Y REPORTES
+Si el proyecto cuenta con un panel administrativo, incorporar un módulo denominado:
+
+«Resultados de experiencia - Reservas CRAI».
+
+Este módulo debe permitir al personal autorizado consultar las evaluaciones y analizar los resultados.
+
+Indicadores generales
+Mostrar:
+
+Total de reservas finalizadas.
+Total de encuestas respondidas.
+Porcentaje de participación.
+Promedio general de satisfacción.
+Promedio de calificación de los espacios.
+Promedio de facilidad de reserva.
+Promedio de atención recibida.
+Porcentaje de usuarios satisfechos.
+Análisis por espacio
+Permitir consultar individualmente:
+
+Sala de lectura.
+Sala de capacitaciones.
+Sala de estudio en grupo.
+Cubículos individuales.
+Computadores.
+Zona Gamer / Videojuegos.
+Zona Audiovisual.
+Zona de Películas.
+Sala Digicampus.
+Para cada espacio mostrar:
+
+Cantidad de reservas finalizadas.
+Cantidad de evaluaciones.
+Promedio de satisfacción.
+Estado y condiciones del espacio.
+Evaluación de recursos y mobiliario.
+Facilidad de reserva.
+Evaluación de atención.
+Principales oportunidades de mejora.
+Filtros
+Incorporar filtros por:
+
+Espacio.
+Piso.
+Fecha.
+Periodo de tiempo.
+Calificación.
+Estado de la evaluación.
+Gráficos
+Incluir visualizaciones para:
+
+Satisfacción general por espacio.
+Comparación de satisfacción entre pisos.
+Distribución de calificaciones.
+Aspectos más seleccionados para mejorar.
+Evolución de la satisfacción en el tiempo.
+Permitir exportar los resultados a Excel o CSV, si la infraestructura actual lo permite.
+
+8. SEGURIDAD Y PERMISOS
+Solo los usuarios autorizados deben consultar los resultados administrativos.
+Los usuarios solo deben poder responder la encuesta asociada a sus propias reservas.
+Validar los datos en el servidor.
+Evitar modificaciones o envíos duplicados.
+Mantener la privacidad de las respuestas.
+No exponer comentarios ni información personal a usuarios no autorizados.
+9. PRUEBAS Y VALIDACIÓN
+Antes de dar por terminada la implementación, verificar:
+
+Que cada reserva finalizada genere una encuesta pendiente.
+Que el espacio se identifique automáticamente.
+Que las preguntas obligatorias se validen.
+Que las preguntas opcionales puedan dejarse vacías.
+Que las respuestas se guarden correctamente.
+Que no se permitan evaluaciones duplicadas.
+Que las reservas canceladas no generen encuestas.
+Que las reservas pendientes de aprobación no generen encuestas.
+Que las encuestas pendientes puedan recuperarse.
+Que los reportes administrativos reflejen correctamente los datos almacenados.
+Realizar pruebas con los nueve espacios disponibles.
+
+10. RESULTADO FINAL ESPERADO
+Implementar directamente la encuesta de experiencia dentro del proyecto existente del CRAI.
+
+La solución debe incluir:
+
+Encuesta de 9 preguntas.
+Integración automática con las reservas.
+Identificación automática del espacio utilizado.
+Activación al finalizar la reserva.
+Almacenamiento de respuestas.
+Control de evaluaciones duplicadas.
+Recuperación de encuestas pendientes.
+Panel de indicadores y reportes administrativos.
+Exportación de resultados cuando sea compatible.
+IMPORTANTE:
+
+No quiero únicamente una propuesta, prototipo o diseño visual. Necesito que desarrolles e integres las funcionalidades reales en el proyecto.
+
+Conserva la estructura actual del sitio, la identidad institucional y el funcionamiento del sistema de reservas. No elimines datos históricos ni modifiques funcionalidades que no estén relacionadas con esta implementación.
+
+Al finalizar, presenta un resumen de los archivos modificados, las funcionalidades implementadas, los cambios realizados en la base de datos y las pruebas ejecutadas.
+
+Recomendación adicional para el CRAI
+Hay un detalle que considero importante incluir: en el panel administrativo, separar los resultados por piso y por espacio.
+
+Ejemplo de tablero de resultados
+
+4.6/5
+Promedio de satisfacción
+85%
+Participación en encuestas
+Satisfacción por piso
+
+Piso 1
+
+92%
+
+Piso 2
+
+87%
+
+Piso 3
+
+94%
+
+Datos ficticios, únicamente para ilustrar el tablero esperado.
+Esto permitirá identificar rápidamente qué espacios tienen mejor valoración y cuáles necesitan mantenimiento, mejoras tecnológicas o ajustes en el proceso de reserva.

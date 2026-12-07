@@ -1,0 +1,38 @@
+# Repositorio local del contexto de ingeniería de CRAI Reserva UAO.
+# No hay compilación ni dependencias versionadas todavía (TD-011).
+
+# Dependencias, si se agrega la suite de pruebas (spec 022)
+node_modules/
+package-lock.json.bak
+
+# Resultados de pruebas y evidencia temporal
+test-results/
+playwright-report/
+.playwright/
+*.tmp
+*.log
+
+# Artefactos del sistema operativo
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
+$RECYCLE.BIN/
+
+# Editores
+.vscode/
+.idea/
+*.swp
+*~
+
+# Credenciales: nunca deben llegar al repositorio (.claude/rules/security.md)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+secrets.json
+
+# Configuración local de agentes (la compartida sí se versiona)
+.claude/settings.local.json

@@ -1,0 +1,105 @@
+# CRAI Reserva UAO
+
+Plataforma web del CRAI-Biblioteca de la Universidad Autónoma de Occidente (Cali) para **reservar espacios** (9 tipos, 63 recursos, 3 pisos) y **gestionar la experiencia del usuario**: encuestas CSAT, NPS y CES, casos con radicado, indicadores y planes de acción. Una sola aplicación con dos módulos integrados.
+
+## Estado (2026-12-04)
+
+- Existe un **prototipo funcional** en HTML, CSS y JS sin framework, publicado en el entorno de artefactos de Claude: plataforma estable, demo, prototipo y paquete descargable con runtime en `localStorage`.
+- **No hay producción institucional.** SSO, PostgreSQL y SMTP están preparados como esquemas, sin ejecutar.
+- El stack de producción **no está decidido** (ADR-006). No lo elijas ni migres sin un ADR aprobado.
+- El estado por funcionalidad está en `docs/product/project-status.md`; la última sesión y la próxima tarea, en `docs/handoff/progress.md`.
+
+## Prioridades actuales
+
+1. Revisión de este paquete con el CRAI y respuesta a las preguntas de prioridad A (`docs/handoff/open-questions.md`).
+2. Aprobación formal y cierre de la spec 001, flujo unificado (`specs/001-unified-availability/`).
+3. Suite de regresión versionada antes de cualquier refactorización.
+4. Única fuente de verdad de catálogos (TD-001).
+
+## Restricciones críticas
+
+Fuente: `docs/product/business-context.md`.
+
+- No inventar cifras, plazos legales, ubicaciones, integraciones, requisitos ni resultados de prueba. Lo que falte se registra como `Q-xxx`.
+- No redibujar ni recolorear el logotipo; no sustituir las ilustraciones ni las fotos originales.
+- No usar planos genéricos ni inventar la ubicación de los espacios.
+- No mostrar datos personales en vistas públicas (Ley 1581 de 2012). Nada de datos personales reales en código, documentos, pruebas o capturas.
+- No simular el envío de correos. No afirmar que una integración funciona sin credenciales, API y autorización.
+- No crear aplicaciones paralelas ni duplicar funcionalidades, tablas, preguntas o procesos de reserva.
+- Los datos ficticios solo en la demo, rotulados como tales.
+- **Versión estable protegida:** solo cambia por instrucción explícita del equipo CRAI; las propuestas se prueban antes en el prototipo o la demo.
+- `references/` es de **solo lectura**: son los originales.
+
+## Cómo trabajamos (SDD)
+
+Context → Specify → Clarify → Plan → Tasks → Implement → Verify → Review → Document.
+
+- El detalle está en `docs/engineering/development-workflow.md` y los principios, en `specs/constitution.md`.
+- Toda funcionalidad nueva o cambio de comportamiento tiene una spec en `specs/NNN-nombre/`.
+- No implementes con ambigüedades críticas de negocio, seguridad o arquitectura: pregunta. Las decisiones menores y reversibles se toman documentando el supuesto.
+- Identificadores: `F-` funcionalidad, `BR-` regla, `PDR-` decisión de producto, `ADR-` decisión técnica, `Q-` pregunta, `TD-` deuda, `R-` riesgo, `SEC-` hallazgo de seguridad. Dentro de una spec: `FR-`, `NFR-`, `AC-`, `TC-`, `T-`.
+- Estados: `APPROVED`, `IMPLEMENTED`, `VERIFIED` (indicando el entorno), `PROPOSED`, `PENDING`, `DEPRECATED`, `UNKNOWN`. Lo implementado no está aprobado ni verificado por ese solo hecho.
+- Skills disponibles: `create-spec`, `plan-feature`, `implement-feature`, `verify-feature`, `review-ui-ux`, `update-context`, `prepare-handoff`.
+
+## Principios de arquitectura
+
+- Capas separables: interfaz, reglas, persistencia, autenticación, notificaciones y reportes. Hoy la frontera de datos es `claude.use('db'|'user'|'assets'|'downloads')` (ADR-003).
+- La base no se modifica: los módulos la extienden envolviendo funciones (ADR-005). El orden de carga importa (R-05).
+- Toda regla que proteja recursos o datos debe tener prevista su validación en el servidor (`docs/engineering/security.md`).
+- Los catálogos son datos administrables, no código (TD-001 es la excepción heredada).
+
+## Identidad
+
+Vinotinto `#7B1C34` como color de marca; rojo `#D50032` solo para la acción clave «Reservar espacio» (decisión del rojo pendiente: Q-003); blanco cálido; Hanken Grotesk. Se trata al usuario de tú, en español de Colombia, con el vocabulario fijo. Tokens en `docs/design/design-system.md`; tono en `docs/design/ux-guidelines.md`.
+
+## Convenciones verificadas en el código
+
+- JS clásico sin módulos. Estado global `S` (base) y `S.u` (flujo unificado). Render con `innerHTML` y **siempre `esc()`** para los datos.
+- Prefijos CSS: sin prefijo (base), `u-`, `uf-`, `qres-` (unificado), `fr-` (fin de reserva), `pf-`, `pr-` (perfil), `eg-` (encuesta general).
+- Franjas de 15 minutos (`BASE`); ocupación en `ocupacion/{recursoId}__{fecha}`.
+- Códigos: reserva `CR-AAMMDD-XXXXX`; caso `CRAI-AAAA-NNNNN`; evaluación de reserva `fr-<código>`.
+- Borrado lógico (`activo`, `eliminado`); nunca se borra el histórico.
+- Textos de interfaz en español con tildes; los botones dicen la acción.
+
+## Comandos
+
+No hay `package.json`, compilación, linter ni suite de pruebas versionada (TD-011).
+
+- **Ver el prototipo:** abrir `references/original-prototype/paquete-CRAI-Reserva-UAO/plataforma/index.html` (o `demo/index.html`) en un navegador por `file://`.
+- **Prototipo modular:** servir `references/original-prototype/prototipo-unificado/` con `python3 -m http.server 8765`.
+- **Evidencia de pruebas:** scripts de Playwright en `references/verification-evidence/`, que requieren adaptar las rutas. Ver `docs/engineering/testing-strategy.md#cómo-reejecutarlos`.
+
+## Dónde buscar según la tarea
+
+| Tarea | Lee primero |
+|---|---|
+| Entender el producto o el alcance | `docs/product/product-context.md`, `scope.md` |
+| Reglas de reserva, encuestas o casos | `docs/product/business-rules.md` |
+| Por qué se decidió algo | `docs/product/product-decisions.md`, `docs/architecture/technical-decisions.md` |
+| Interfaz, colores, componentes | `docs/design/design-system.md`, `component-inventory.md`, `brand-identity.md` |
+| Flujos y navegación | `docs/design/user-flows.md` |
+| Búsqueda y disponibilidad | `specs/001-unified-availability/spec.md`, `docs/architecture/shared-state.md` |
+| Código del prototipo | `docs/architecture/current-architecture.md`, luego `references/original-prototype/prototipo-unificado/js/` |
+| Datos y persistencia | `docs/architecture/data-model.md`, `domain-model.md` |
+| Seguridad o privacidad | `docs/engineering/security.md` |
+| Pruebas | `docs/engineering/testing-strategy.md` |
+| Migración o producción | `docs/engineering/migration-strategy.md`, `docs/handoff/prototype-inventory.md` |
+| Qué falta decidir | `docs/handoff/open-questions.md` |
+| De dónde sale un dato | `docs/handoff/source-map.md` |
+
+Lee solo lo necesario para la tarea; no cargues todo el repositorio.
+
+## Tarea terminada
+
+1. Cumple sus AC con evidencia guardada (script, fecha, entorno).
+2. No rompe los escenarios de regresión.
+3. Respeta la identidad y la accesibilidad (WCAG 2.1 AA).
+4. Están actualizados `project-status.md`, el registro de decisiones y las preguntas.
+5. Hay una entrada nueva en `docs/handoff/progress.md`, con versiones si se publicó algo.
+
+## Mantener el contexto al día
+
+- Un hecho, un lugar: actualiza el documento responsable y cita por ID en lugar de copiar.
+- Al cerrar una sesión, usa la skill `prepare-handoff`. Tras una decisión o un cambio, usa `update-context`.
+- La memoria automática de un agente no es una decisión oficial: lo oficial está versionado en `docs/`.
+- Si este archivo supera unas 200 líneas, mueve el detalle a `docs/` y deja aquí la referencia.

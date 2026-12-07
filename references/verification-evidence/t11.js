@@ -1,0 +1,11 @@
+const {chromium}=require('playwright');
+(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1366,height:900}});
+await p.route(/googleapis|gstatic|cdnjs/,r=>r.abort());
+await p.goto('file://'+process.cwd()+'/paquete/CRAI-Reserva-UAO/demo/index.html#inicio');await p.waitForTimeout(3000);
+await p.evaluate(()=>{S.f.cat='c-sala-grupal';renderGrid()});await p.waitForTimeout(300);
+const cells=await p.$$('#grid .c:not([disabled])');await cells[0].click();await p.waitForTimeout(300);
+await p.evaluate(()=>{const s=S.sel,r=get('recursos',s.recursoId);let f=s.ini+60;if(rangeFree(r,s.fecha,s.ini,f)){s.fin=f;syncTimes(true)}});await p.waitForTimeout(300);
+console.log(await p.evaluate(()=>({sel:S.sel,drawer:!document.getElementById('drawer').hidden,rgo:document.getElementById('rgo')?.getAttribute('aria-disabled'),onclick:String(document.getElementById('rgo')?.onclick).slice(0,50)})));
+await p.evaluate(()=>document.getElementById('rgo').click());await p.waitForTimeout(500);
+console.log(await p.evaluate(()=>({dlg:!!document.getElementById('rqDlg'),err:document.getElementById('rerr')?.innerText})));
+await b.close()})();

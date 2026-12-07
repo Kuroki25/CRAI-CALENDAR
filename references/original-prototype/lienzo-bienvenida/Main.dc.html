@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Inicio CRAI Reserva</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FBFAF9}
+a{color:#7B1C34}a:hover{color:#5C1426}
+.up{animation:up .6s cubic-bezier(.2,.7,.2,1) both}
+.d1{animation-delay:.08s}.d2{animation-delay:.16s}.d3{animation-delay:.24s}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.tile{transition:transform .2s ease,border-color .2s ease}
+.tile:hover{transform:translateY(-3px);border-color:#7B1C34}
+.card .ph img{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.card:hover .ph img{transform:scale(1.04)}
+.card:hover .go{text-decoration:underline}
+.card:focus-visible{outline:3px solid #D50032;outline-offset:4px;border-radius:8px}
+.cta{transition:background .15s ease,transform .1s ease}
+.cta:active{transform:scale(.98)}
+.pulse{animation:pl 2s ease-in-out infinite}
+@keyframes pl{0%,100%{opacity:1}50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.up,.pulse{animation:none}.tile,.cta{transition:none}.tile:hover{transform:none}}
+</style>
+</helmet>
+<div style="font-family:'Hanken Grotesk',system-ui,sans-serif;color:#1F1A1C;background:#FBFAF9;min-height:100vh">
+
+<header style="position:sticky;top:0;z-index:5;background:#FFFFFF;border-bottom:1px solid #E7E1E3">
+<nav aria-label="Principal" style="max-width:1240px;margin:0 auto;padding:12px 24px;display:flex;flex-wrap:wrap;align-items:center;gap:16px">
+<a href="#" aria-label="CRAI UAO, ir al inicio" style="display:flex;align-items:center;text-decoration:none">
+<img src="/_blob/87b48d2d67a132822a4a9f33d763b8d1" alt="UAO · CRAI Centro de Recursos para el Aprendizaje y la Investigación" style="height:52px;width:auto;display:block">
+</a>
+<ul style="list-style:none;margin:0 0 0 12px;padding:0;display:flex;flex-wrap:wrap;gap:4px;font-size:15px;font-weight:500">
+<li><a href="#" aria-current="page" style="display:block;padding:10px 12px;border-radius:6px;text-decoration:none;color:#7B1C34;background:#F6E9EC">Inicio</a></li>
+<li><a href="#" style="display:block;padding:10px 12px;text-decoration:none;color:#1F1A1C">Explorar espacios</a></li>
+<li><a href="#" style="display:block;padding:10px 12px;text-decoration:none;color:#1F1A1C">Planos interactivos</a></li>
+<li><a href="#" style="display:block;padding:10px 12px;text-decoration:none;color:#1F1A1C">Mis reservas</a></li>
+<li><a href="#" style="display:block;padding:10px 12px;text-decoration:none;color:#1F1A1C">Ayuda</a></li>
+</ul>
+<div style="margin-left:auto;display:flex;align-items:center;gap:8px">
+<div style="position:relative">
+<button type="button" aria-expanded="{{ normasAbiertas }}" aria-controls="panel-normas" onClick="{{ toggleNormas }}" style="height:44px;display:flex;align-items:center;gap:8px;padding:0 14px 0 10px;border:1px solid #F3C9D2;border-radius:999px;background:#FDF1F3;color:#8E0F2C;font:inherit;font-size:14px;font-weight:700;cursor:pointer">
+<span style="width:28px;height:28px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B3123A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8h10l-1.2 11.2a1 1 0 0 1-1 .8H9.2a1 1 0 0 1-1-.8z"></path><path d="M10 8l1-4h3"></path><path d="M3 3l18 18"></path></svg></span>Compromisos de uso</button>
+<sc-if value="{{ normasAbiertas }}" hint-placeholder-val="{{ false }}">
+<div id="panel-normas" role="dialog" aria-label="Compromisos de uso de los espacios" style="position:absolute;right:0;top:52px;z-index:10;width:360px;background:#fff;border:1px solid #E7E1E3;border-radius:10px;box-shadow:0 12px 32px rgba(31,26,28,.12);padding:18px">
+<p style="margin:0 0 12px;font-size:12px;font-weight:700;letter-spacing:.06em;color:#D50032">COMPROMISOS DE USO DE LOS ESPACIOS</p>
+<div style="display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:8px;background:#FDF1F3">
+<span style="flex:none;width:40px;height:40px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B3123A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8h10l-1.2 11.2a1 1 0 0 1-1 .8H9.2a1 1 0 0 1-1-.8z"></path><path d="M10 8l1-4h3"></path><path d="M3 3l18 18"></path></svg></span>
+<span style="display:block"><b style="display:block;font-size:15px;color:#8E0F2C">Prohibido ingresar y consumir alimentos</b><span style="display:block;font-size:14px;color:#6B3A47;margin-top:2px">Solo se permite agua en botella cerrada.</span></span>
+</div>
+<p style="margin:12px 0 0;font-size:13px;color:#6B6166">Antes de cada reserva te pediremos leerlos y aceptarlos.</p>
+</div>
+</sc-if>
+</div>
+<button aria-label="Notificaciones, 1 nueva" style="position:relative;width:44px;height:44px;border:1px solid #E7E1E3;background:#fff;border-radius:6px;display:flex;align-items:center;justify-content:center;cursor:pointer">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1F1A1C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"></path></svg>
+<span style="position:absolute;top:9px;right:10px;width:8px;height:8px;border-radius:50%;background:#D50032"></span>
+</button>
+<button style="height:44px;border:1px solid #E7E1E3;background:#fff;border-radius:6px;display:flex;align-items:center;gap:8px;padding:0 12px 0 6px;cursor:pointer;font:inherit;font-size:14px;color:#1F1A1C">
+<span style="width:32px;height:32px;border-radius:50%;background:#F6E9EC;color:#7B1C34;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:13px">NL</span>Naviye Lasso Navarrete
+</button>
+<div style="position:relative">
+<button type="button" class="cta" aria-expanded="{{ menuAbierto }}" aria-controls="menu-reservar" onClick="{{ toggleMenu }}" style="height:44px;display:flex;align-items:center;gap:8px;padding:0 18px;border:0;border-radius:6px;background:#D50032;color:#fff;font:inherit;font-weight:700;font-size:15px;cursor:pointer">Reservar espacio<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></button>
+<sc-if value="{{ menuAbierto }}" hint-placeholder-val="{{ false }}">
+<div id="menu-reservar" style="position:absolute;right:0;top:52px;z-index:10;width:400px;max-height:70vh;overflow-y:auto;background:#fff;border:1px solid #E7E1E3;border-radius:10px;box-shadow:0 12px 32px rgba(31,26,28,.12);padding:8px">
+<sc-for list="{{ reservables }}" as="g" hint-placeholder-count="1">
+<p style="margin:8px 10px 4px;font-size:12px;font-weight:700;letter-spacing:.06em;color:#D50032">{{ g.piso }}</p>
+<sc-for list="{{ g.items }}" as="r" hint-placeholder-count="1">
+<button type="button" onClick="{{ r.abrir }}" style="width:100%;text-align:left;border:0;background:transparent;font:inherit;cursor:pointer;display:flex;align-items:center;gap:12px;padding:10px;border-radius:8px;color:#1F1A1C">
+<span style="flex:1;display:block"><b style="display:block;font-size:15px;font-weight:700">{{ r.nombre }}</b><span style="display:block;font-size:13px;color:#6B6166;margin-top:2px">{{ r.detalle }}</span></span>
+<span style="font-size:14px;font-weight:700;color:#7B1C34">Reservar →</span>
+</button>
+</sc-for>
+</sc-for>
+<div style="display:flex;align-items:center;gap:10px;margin:8px 2px 2px;padding:10px 12px;border-radius:8px;background:#FDF1F3;font-size:13px;color:#8E0F2C"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B3123A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M7 8h10l-1.2 11.2a1 1 0 0 1-1 .8H9.2a1 1 0 0 1-1-.8z"></path><path d="M10 8l1-4h3"></path><path d="M3 3l18 18"></path></svg><span><b>Sin alimentos en los espacios.</b> Solo agua en botella cerrada.</span></div>
+</div>
+</sc-if>
+</div>
+</div>
+</nav>
+</header>
+
+<main>
+<section aria-labelledby="hero-t" style="max-width:1240px;margin:0 auto;padding:64px 24px 0">
+<div style="max-width:860px">
+<p class="up" style="margin:0 0 16px;font-size:14px;font-weight:700;letter-spacing:.08em;color:#D50032">TU ESPACIO PARA APRENDER, CREAR Y COMPARTIR</p>
+<h1 id="hero-t" class="up d1" style="margin:0;font-size:64px;line-height:1.03;font-weight:800;letter-spacing:-.03em;color:#1F1A1C">Encuentra tu espacio. <span style="color:#7B1C34">Haz que las ideas sucedan.</span></h1>
+<p class="up d2" style="margin:20px 0 0;font-size:19px;line-height:1.55;color:#4A4246;max-width:640px">Explora, descubre y reserva los espacios del CRAI-Biblioteca UAO. Tenemos lugares diseñados para estudiar, investigar, crear y compartir.</p>
+<div class="up d3" style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:30px">
+<a href="#" class="cta" style="height:52px;display:flex;align-items:center;padding:0 26px;border-radius:6px;background:#7B1C34;color:#fff;font-weight:800;text-decoration:none;letter-spacing:.02em">EXPLORAR ESPACIOS</a>
+<a href="#" class="cta" style="height:52px;display:flex;align-items:center;gap:10px;padding:0 24px;border-radius:6px;border:1.5px solid #7B1C34;color:#7B1C34;font-weight:700;text-decoration:none;letter-spacing:.02em">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7B1C34" stroke-width="1.8" stroke-linejoin="round"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"></path><path d="M9 3v15M15 6v15"></path></svg>VER PLANOS INTERACTIVOS</a>
+<span style="display:flex;align-items:center;gap:8px;margin-left:8px;font-size:14px;color:#4A4246"><span class="pulse" style="width:9px;height:9px;border-radius:50%;background:#1E7A4C"></span><b style="color:#1F1A1C">[n]</b> espacios libres ahora mismo</span>
+</div>
+</div>
+<img class="up d3" src="/_blob/2da273d22f5ce40a27f9f0378ef4bcca" alt="Ilustración del CRAI: estudiantes trabajando en grupo junto a los computadores, la colección y una sala de capacitación" style="display:block;width:100%;height:auto;min-height:220px;object-fit:cover;margin-top:44px;border-radius:12px">
+</section>
+
+<section aria-labelledby="busca-t" style="max-width:1240px;margin:32px auto 0;padding:0 24px;position:relative">
+<div style="background:#fff;border:1px solid #E7E1E3;border-radius:10px;padding:24px">
+<div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:16px">
+<h2 id="busca-t" style="margin:0;font-size:22px;font-weight:800;letter-spacing:-.01em">Encuentra un espacio disponible</h2>
+<span style="font-size:13px;color:#6B6166">Disponibilidad en tiempo real</span>
+</div>
+<form style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;align-items:end">
+<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#4A4246">Fecha<input type="date" value="2026-12-03" style="height:46px;border:1px solid #D8CFD3;border-radius:6px;padding:0 10px;font:inherit;font-weight:400;color:#1F1A1C"></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#4A4246">Hora de inicio<select style="height:46px;border:1px solid #D8CFD3;border-radius:6px;padding:0 10px;font:inherit;font-weight:400;background:#fff"><option>10:00</option></select></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#4A4246">Hora de finalización<select style="height:46px;border:1px solid #D8CFD3;border-radius:6px;padding:0 10px;font:inherit;font-weight:400;background:#fff"><option>12:00</option></select></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#4A4246">Tipo de espacio o recurso<select style="height:46px;border:1px solid #D8CFD3;border-radius:6px;padding:0 10px;font:inherit;font-weight:400;background:#fff"><option>Todos</option><option>Sala de lectura</option><option>Sala de capacitaciones</option><option>Sala de estudio en grupo</option><option>Cubículos individuales</option><option>Computadores</option><option>Zona Gamer/Videojuegos</option><option>Zona Audiovisual</option><option>Zona de Películas</option><option>Sala Digicampus</option></select></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#4A4246">Piso<select style="height:46px;border:1px solid #D8CFD3;border-radius:6px;padding:0 10px;font:inherit;font-weight:400;background:#fff"><option>Todos</option><option>Piso 1</option><option>Piso 2</option><option>Piso 3</option></select></label>
+<button type="button" class="cta" style="height:46px;border:0;border-radius:6px;background:#7B1C34;color:#fff;font:inherit;font-weight:800;letter-spacing:.03em;cursor:pointer">BUSCAR ESPACIOS</button>
+</form>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px">
+<div style="display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:8px;background:#EEF7F1"><span style="width:12px;height:12px;border-radius:3px;background:#1E7A4C"></span><span style="font-size:28px;font-weight:800;color:#155C39">[n]</span><span style="font-size:14px;color:#155C39">disponibles</span></div>
+<div style="display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:8px;background:#FBEAEE"><span style="width:12px;height:12px;border-radius:3px;background:#D50032"></span><span style="font-size:28px;font-weight:800;color:#8E0F2C">[n]</span><span style="font-size:14px;color:#8E0F2C">reservados</span></div>
+<div style="display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:8px;background:#F1EFEF"><span style="width:12px;height:12px;border-radius:3px;background:#7A7275"></span><span style="font-size:28px;font-weight:800;color:#4A4246">[n]</span><span style="font-size:14px;color:#4A4246">fuera de servicio</span></div>
+</div>
+</div>
+</section>
+
+<section aria-labelledby="hoy-t" style="max-width:1240px;margin:0 auto;padding:80px 24px 0">
+<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px">
+<h2 id="hoy-t" style="margin:0;font-size:36px;font-weight:800;letter-spacing:-.025em">¿Qué necesitas hoy?</h2>
+<a href="#" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 16px;border:1px solid #E7E1E3;border-radius:999px;background:#fff;text-decoration:none;color:#1F1A1C;font-size:14px">
+<span style="width:8px;height:8px;border-radius:50%;background:#1E7A4C"></span>
+<span style="color:#6B6166">Tu próxima reserva</span>
+<b style="font-weight:700">[Espacio] · [Fecha] · [Hora]</b>
+<span style="color:#7B1C34;font-weight:700">Ver →</span>
+</a>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px 24px">
+<sc-for list="{{ accesos }}" as="c" hint-placeholder-count="6">
+<a href="#" class="card" style="display:flex;flex-direction:column;text-decoration:none;color:#1F1A1C">
+<span class="ph" style="display:block;height:210px;border-radius:8px;overflow:hidden;background:#F1EDEE">
+<sc-if value="{{ c.foto }}" hint-placeholder-val="{{ true }}"><img src="{{ c.foto }}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if>
+<sc-if value="{{ c.sinFoto }}" hint-placeholder-val="{{ false }}"><span style="height:100%;display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#B49AA3" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="1.5"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg></span></sc-if>
+</span>
+<span style="display:block;margin-top:14px;font-size:19px;font-weight:700;letter-spacing:-.01em">{{ c.titulo }}</span>
+<span style="display:block;margin-top:4px;font-size:15px;line-height:1.5;color:#6B6166">{{ c.texto }}</span>
+<sc-if value="{{ c.hayItems }}" hint-placeholder-val="{{ false }}"><span style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px"><sc-for list="{{ c.items }}" as="z" hint-placeholder-count="2"><span style="font-size:13px;font-weight:600;padding:5px 11px;border-radius:999px;background:#F6E9EC;color:#5C1426">{{ z }}</span></sc-for></span></sc-if>
+<span class="go" style="display:block;margin-top:8px;font-size:14px;font-weight:700;color:#7B1C34">{{ c.accion }} →</span>
+</a>
+</sc-for>
+</div>
+</section>
+
+<section aria-labelledby="pisos-t" style="max-width:1240px;margin:0 auto;padding:88px 24px 0">
+<p style="margin:0 0 6px;font-size:13px;font-weight:700;letter-spacing:.08em;color:#D50032">EXPLORA EL CRAI POR PISOS</p>
+<h2 id="pisos-t" style="margin:0 0 24px;font-size:40px;font-weight:800;letter-spacing:-.025em">Cada piso, un ambiente distinto</h2>
+<div role="tablist" aria-label="Pisos" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px">
+<sc-for list="{{ pisos }}" as="p" hint-placeholder-count="3">
+<sc-if value="{{ p.on }}" hint-placeholder-val="{{ false }}">
+<button role="tab" aria-selected="true" onClick="{{ p.pick }}" style="height:44px;padding:0 20px;border-radius:6px;border:1px solid #7B1C34;background:#7B1C34;color:#fff;font:inherit;font-weight:700;cursor:pointer">{{ p.label }}</button>
+</sc-if>
+<sc-if value="{{ p.off }}" hint-placeholder-val="{{ true }}">
+<button role="tab" aria-selected="false" onClick="{{ p.pick }}" style="height:44px;padding:0 20px;border-radius:6px;border:1px solid #D8CFD3;background:#fff;color:#1F1A1C;font:inherit;font-weight:600;cursor:pointer">{{ p.label }}</button>
+</sc-if>
+</sc-for>
+<span style="align-self:center;font-size:13px;color:#6B6166;margin-left:8px">Los pisos y su orden se configuran en Administración.</span>
+</div>
+<div role="tabpanel" style="display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px">
+<div style="border:1px solid #E7E1E3;border-radius:10px;background:#fff;padding:16px;display:flex;flex-direction:column;gap:12px">
+<sc-if value="{{ piso.vista }}" hint-placeholder-val="{{ false }}">
+<div style="flex:1;min-height:340px;position:relative;border-radius:6px;overflow:hidden;background:#F1EDEE">
+<img src="{{ piso.vista }}" alt="{{ piso.vistaAlt }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+<span style="position:absolute;left:12px;bottom:12px;font-size:12px;color:#fff;background:rgba(0,0,0,.45);padding:5px 9px;border-radius:4px">{{ piso.vistaAlt }}</span>
+</div>
+</sc-if>
+<sc-if value="{{ piso.sinVista }}" hint-placeholder-val="{{ true }}">
+<div style="flex:1;min-height:340px;border:1.5px dashed #C9BEC3;border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#6B6166;text-align:center;padding:24px">
+<svg aria-hidden="true" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#B9AEB3" stroke-width="1.4" stroke-linejoin="round"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"></path><path d="M9 3v15M15 6v15"></path></svg>
+<span style="font-weight:700;color:#4A4246">Miniatura del plano real · {{ piso.label }}</span>
+<span style="font-size:13px;max-width:340px">Se genera del plano publicado en Administración › Planos, con los colores de disponibilidad del momento.</span>
+</div>
+</sc-if>
+<div style="display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:#4A4246">
+<span style="display:flex;align-items:center;gap:6px"><span style="width:10px;height:10px;border-radius:2px;background:#1E7A4C"></span>Disponible</span>
+<span style="display:flex;align-items:center;gap:6px"><span style="width:10px;height:10px;border-radius:2px;background:#D50032"></span>Reservado</span>
+<span style="display:flex;align-items:center;gap:6px"><span style="width:10px;height:10px;border-radius:2px;background:#E0A800"></span>Pendiente</span>
+<span style="display:flex;align-items:center;gap:6px"><span style="width:10px;height:10px;border-radius:2px;background:#7A7275"></span>Fuera de servicio</span>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:16px">
+<div style="height:220px;border-radius:10px;background:#3B1A24;position:relative;overflow:hidden">
+<sc-if value="{{ piso.foto }}" hint-placeholder-val="{{ true }}">
+<img src="{{ piso.foto }}" alt="{{ piso.alt }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+<span style="position:absolute;left:12px;bottom:12px;font-size:12px;color:#fff;background:rgba(0,0,0,.45);padding:5px 9px;border-radius:4px">{{ piso.alt }}</span>
+</sc-if>
+<sc-if value="{{ piso.sinFoto }}" hint-placeholder-val="{{ false }}">
+<span style="position:absolute;top:14px;left:14px;font-size:12px;border:1px dashed rgba(255,255,255,.5);padding:5px 9px;border-radius:4px;color:rgba(255,255,255,.85)">Sin fotografía todavía</span>
+</sc-if>
+</div>
+<div style="border:1px solid #E7E1E3;border-radius:10px;background:#fff;padding:22px;flex:1;display:flex;flex-direction:column">
+<h3 style="margin:0;font-size:26px;font-weight:800">{{ piso.label }}</h3>
+<p style="margin:8px 0 0;font-size:15px;line-height:1.55;color:#4A4246">[Descripción del piso, editable en Administración › Pisos]</p>
+<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:12px">
+<sc-for list="{{ piso.espacios }}" as="e" hint-placeholder-count="3"><span style="font-size:13px;padding:5px 10px;border-radius:999px;background:#F6E9EC;color:#5C1426">{{ e }}</span></sc-for>
+</div>
+<p style="margin:14px 0 0;font-size:15px"><b style="font-size:24px;font-weight:800;color:#7B1C34">[n]</b> espacios habilitados</p>
+<a href="#" class="cta" style="margin-top:auto;height:48px;display:flex;align-items:center;justify-content:center;border-radius:6px;background:#7B1C34;color:#fff;font-weight:800;text-decoration:none;letter-spacing:.03em">EXPLORAR PLANO INTERACTIVO</a>
+</div>
+</div>
+</div>
+</section>
+
+<section aria-labelledby="medida-t" style="max-width:1240px;margin:0 auto;padding:88px 24px 0">
+<p style="margin:0 0 6px;font-size:13px;font-weight:700;letter-spacing:.08em;color:#D50032">UNA EXPERIENCIA A TU MEDIDA</p>
+<h2 id="medida-t" style="margin:0 0 24px;font-size:40px;font-weight:800;letter-spacing:-.025em">Cuéntanos qué vas a hacer</h2>
+<div style="display:flex;flex-wrap:wrap;gap:10px">
+<sc-for list="{{ necesidades }}" as="n" hint-placeholder-count="5">
+<sc-if value="{{ n.on }}" hint-placeholder-val="{{ false }}">
+<button aria-pressed="true" onClick="{{ n.pick }}" style="min-height:48px;padding:0 20px;border-radius:999px;border:1.5px solid #7B1C34;background:#F6E9EC;color:#7B1C34;font:inherit;font-size:16px;font-weight:700;cursor:pointer">{{ n.label }}</button>
+</sc-if>
+<sc-if value="{{ n.off }}" hint-placeholder-val="{{ true }}">
+<button aria-pressed="false" onClick="{{ n.pick }}" style="min-height:48px;padding:0 20px;border-radius:999px;border:1px solid #D8CFD3;background:#fff;color:#1F1A1C;font:inherit;font-size:16px;font-weight:500;cursor:pointer">{{ n.label }}</button>
+</sc-if>
+</sc-for>
+</div>
+<div style="margin-top:18px;border:1px solid #E7E1E3;border-radius:10px;background:#fff;padding:20px">
+<p style="margin:0 0 14px;font-size:14px;color:#6B6166">Filtro aplicado: <b style="color:#1F1A1C">{{ filtro }}</b> · solo espacios libres en la franja elegida</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px">
+<sc-for list="{{ filas }}" as="f" hint-placeholder-count="3">
+<div style="display:flex;align-items:center;gap:12px;padding:14px;border:1px solid #EFEAEC;border-radius:8px">
+<span style="width:48px;height:48px;border-radius:6px;background:#F1EFEF;flex:none"></span>
+<span style="flex:1;display:flex;flex-direction:column;gap:6px"><span style="height:12px;width:70%;border-radius:3px;background:#E7E1E3"></span><span style="height:10px;width:45%;border-radius:3px;background:#F1EFEF"></span></span>
+<a href="#" style="font-size:14px;font-weight:700;color:#7B1C34;text-decoration:none">Reservar</a>
+</div>
+</sc-for>
+</div>
+<p style="margin:12px 0 0;font-size:12px;color:#6B6166">Las filas se llenan con espacios reales del catálogo.</p>
+</div>
+</section>
+
+<section aria-labelledby="cifras-t" style="max-width:1240px;margin:0 auto;padding:88px 24px 0">
+<div style="border-radius:10px;background:#1F1A1C;color:#fff;padding:36px">
+<h2 id="cifras-t" style="margin:0 0 24px;font-size:28px;font-weight:800;letter-spacing:-.02em">El CRAI en cifras</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:24px">
+<div><div style="font-size:48px;font-weight:800;letter-spacing:-.03em;color:#FF8AA3">[n]</div><div style="font-size:15px;color:#D9CFD3">Espacios disponibles</div></div>
+<div><div style="font-size:48px;font-weight:800;letter-spacing:-.03em;color:#FF8AA3">[n]</div><div style="font-size:15px;color:#D9CFD3">Pisos</div></div>
+<div><div style="font-size:48px;font-weight:800;letter-spacing:-.03em;color:#FF8AA3">[n]</div><div style="font-size:15px;color:#D9CFD3">Tipos de espacios</div></div>
+<div><div style="font-size:48px;font-weight:800;letter-spacing:-.03em;color:#FF8AA3">[n]</div><div style="font-size:15px;color:#D9CFD3">Recursos tecnológicos</div></div>
+<div><div style="font-size:48px;font-weight:800;letter-spacing:-.03em;color:#FF8AA3">[n]</div><div style="font-size:15px;color:#D9CFD3">Espacios de aprendizaje</div></div>
+</div>
+<p style="margin:24px 0 0;font-size:13px;color:#B7ACB2">Contadores que suben al entrar en pantalla, calculados desde el catálogo vigente.</p>
+</div>
+</section>
+</main>
+
+<footer style="max-width:1240px;margin:0 auto;padding:72px 24px 48px">
+<div style="border-top:3px solid #7B1C34;padding-top:28px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;align-items:end">
+<p style="margin:0;font-size:30px;font-weight:800;letter-spacing:-.02em;max-width:640px;line-height:1.15">CRAI-Biblioteca UAO. <span style="color:#D50032">Un espacio para aprender, crear y conectar.</span></p>
+<p style="margin:0;font-size:13px;color:#6B6166">Universidad Autónoma de Occidente · Tratamiento de datos según la Ley 1581 de 2012</p>
+</div>
+</footer>
+<sc-if value="{{ modal }}" hint-placeholder-val="{{ false }}">
+<div style="position:fixed;inset:0;z-index:50;background:rgba(31,26,28,.5);display:flex;align-items:center;justify-content:center;padding:16px">
+<div role="dialog" aria-modal="true" aria-labelledby="comp-t" style="width:100%;max-width:540px;max-height:90vh;overflow-y:auto;background:#fff;border-radius:12px;padding:28px;box-sizing:border-box">
+<sc-if value="{{ noOk }}" hint-placeholder-val="{{ true }}">
+<p style="margin:0;font-size:13px;color:#6B6166">Vas a reservar · <b style="color:#1F1A1C">{{ sel.nombre }}</b></p>
+<h2 id="comp-t" style="margin:6px 0 4px;font-size:26px;font-weight:800;letter-spacing:-.02em">Compromisos de uso</h2>
+<p style="margin:0 0 18px;font-size:15px;color:#4A4246">Lee estos compromisos. Para continuar debes aceptarlos.</p>
+<div style="display:flex;flex-direction:column;gap:10px">
+<sc-for list="{{ compromisos }}" as="c" hint-placeholder-count="3">
+<div style="display:flex;gap:14px;align-items:flex-start;padding:14px;border:1px solid #EFE6E9;border-radius:10px">
+<span style="flex:none;width:42px;height:42px;border-radius:50%;background:#FDF1F3;display:flex;align-items:center;justify-content:center">
+<sc-if value="{{ c.comida }}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B3123A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8h10l-1.2 11.2a1 1 0 0 1-1 .8H9.2a1 1 0 0 1-1-.8z"></path><path d="M10 8l1-4h3"></path><path d="M3 3l18 18"></path></svg></sc-if>
+<sc-if value="{{ c.personas }}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B3123A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"></circle><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"></path><path d="M16 4.5a3.2 3.2 0 0 1 0 6.4M18 14.4c1.8.8 3 2.8 3 5.6"></path></svg></sc-if>
+<sc-if value="{{ c.reloj }}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B3123A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></sc-if>
+<sc-if value="{{ c.nota }}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B3123A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l5 5L9 20H4v-5z"></path><path d="M13 6l5 5"></path></svg></sc-if>
+</span>
+<span style="display:block"><b style="display:block;font-size:15px">{{ c.titulo }}</b><span style="display:block;font-size:14px;color:#6B6166;margin-top:2px">{{ c.texto }}</span></span>
+</div>
+</sc-for>
+</div>
+<label style="display:flex;align-items:flex-start;gap:12px;margin-top:18px;padding:14px;border-radius:10px;background:#F7F4F5;cursor:pointer;font-size:15px">
+<input type="checkbox" checked="{{ acepta }}" onChange="{{ toggleAcepta }}" style="width:22px;height:22px;margin:0;flex:none;accent-color:#1E7A4C">
+<span>He leído y acepto los compromisos de uso de los espacios del CRAI.</span>
+</label>
+<sc-if value="{{ err }}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin:10px 0 0;font-size:14px;color:#B3123A">Acepta los compromisos para continuar con tu reserva.</p></sc-if>
+<div style="display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px;margin-top:20px">
+<button type="button" onClick="{{ cerrar }}" style="height:48px;padding:0 18px;border:1px solid #D8CFD3;border-radius:6px;background:#fff;font:inherit;font-weight:600;cursor:pointer">Cancelar</button>
+<sc-if value="{{ noAcepta }}" hint-placeholder-val="{{ true }}">
+<button type="button" aria-disabled="true" onClick="{{ confirmar }}" style="height:48px;display:flex;align-items:center;gap:8px;padding:0 22px;border:0;border-radius:6px;background:#D50032;color:#fff;font:inherit;font-weight:800;cursor:pointer;transition:background .25s ease"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>Acepta para continuar</button>
+</sc-if>
+<sc-if value="{{ acepta }}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{ confirmar }}" style="height:48px;display:flex;align-items:center;gap:8px;padding:0 22px;border:0;border-radius:6px;background:#1E7A4C;color:#fff;font:inherit;font-weight:800;cursor:pointer;transition:background .25s ease"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Continuar con la reserva</button>
+</sc-if>
+</div>
+</sc-if>
+<sc-if value="{{ ok }}" hint-placeholder-val="{{ false }}">
+<div style="text-align:center;padding:12px 0">
+<span style="display:inline-flex;width:64px;height:64px;border-radius:50%;background:#EEF7F1;align-items:center;justify-content:center"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#1E7A4C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+<h2 style="margin:14px 0 6px;font-size:22px;font-weight:800">Compromisos aceptados</h2>
+<p style="margin:0;font-size:15px;color:#4A4246">Ahora elige la fecha y la hora para <b>{{ sel.nombre }}</b>.</p>
+<button type="button" onClick="{{ cerrar }}" style="margin-top:20px;height:48px;padding:0 22px;border:0;border-radius:6px;background:#7B1C34;color:#fff;font:inherit;font-weight:800;cursor:pointer">Elegir fecha y hora</button>
+</div>
+</sc-if>
+</div>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3400}}'>
+class Component extends DCLogic {
+  constructor(p){super(p);this.state={piso:'2',nec:'equipo'}}
+  renderVals(){
+    const P=[['1','Piso 1'],['2','Piso 2'],['3','Piso 3']];
+    const N=[['solo','Necesito estudiar solo','Cubículos individuales y computadores'],['equipo','Queremos trabajar en equipo','Salas de estudio en grupo (hasta 8 personas)'],['cap','Necesitamos un espacio para una capacitación','Sala de capacitaciones (hasta 35 personas)'],['eq','Busco equipos para trabajar','Computadores'],['ev','Queremos organizar un evento','Sala de capacitaciones (hasta 35 personas)']];
+    const pisos=P.map(([id,label])=>({label,on:this.state.piso===id,off:this.state.piso!==id,pick:()=>this.setState({piso:id})}));
+    const necesidades=N.map(([id,label])=>({label,on:this.state.nec===id,off:this.state.nec!==id,pick:()=>this.setState({nec:id})}));
+    const cur=N.find(n=>n[0]===this.state.nec);
+    const V={'1':['/_blob/3530181a37a47d02eec5b6d5d950f53d','Sala de estudio académico · Piso 1'],'2':['/_blob/39dc7e115e8f6979dc0229f640ab1408','Referencia y equipos de cómputo · Piso 2'],'3':['/_blob/e028ae4d97bce4476ac03b5d2f78d5d7','Hemeroteca · Piso 3']};
+    const v=V[this.state.piso]||['',''];
+    const F={'1':['/_blob/3bc7e3c1738710a6392a7c552b928b9d','Sala de lectura · Piso 1',['Sala de lectura','Sala de estudio académico']],'2':['/_blob/213b14728170706e4106c3cb373d9080','Computadores · Piso 2',['Referencia y equipos de cómputo','Computadores','Cubículos individuales','Salas de estudio en grupo','Sala de capacitaciones']],'3':['/_blob/280054748ca65d65e5061fa51406e61d','Zona Gamer/Videojuegos · Piso 3',['Hemeroteca','Zona Gamer/Videojuegos','Zona Audiovisual','Zona de Películas','Sala Digicampus']],'x':['','',[]]};
+    const f=F[this.state.piso]||F['1'];
+    const A=[['/_blob/93adbabad0ab3bda9035eefdcd8aa311','Salas de estudio en grupo','Para estudiar en grupo y compartir conocimientos.','Explorar salas'],['/_blob/89036124c5c40f3a5c3619c5fb762518','Cubículos individuales','Un lugar tranquilo para concentrarte.','Ver cubículos disponibles'],['/_blob/4872775cbfc07eeecb2bcbc0fa61a0e6','Sala de capacitaciones','Para aprender, enseñar y desarrollar habilidades.','Consultar la sala'],['/_blob/213b14728170706e4106c3cb373d9080','Computadores','40 equipos para tus actividades académicas.','Ver computadores'],['/_blob/3bc7e3c1738710a6392a7c552b928b9d','Sala de lectura','Un ambiente para leer y descubrir la colección.','Conocer la sala'],['/_blob/280054748ca65d65e5061fa51406e61d','Zona Gamer/Videojuegos, Zona Audiovisual y Zona de Películas','Ambientes para jugar, ver y escuchar.','Conocer las zonas']];
+    const accesos=A.map(([foto,titulo,texto,accion,items])=>({foto,sinFoto:!foto,titulo,texto,accion,items:items||[],hayItems:!!items}));
+    const reservables=[{piso:'PRIMER PISO',items:[{nombre:'Sala de lectura',detalle:'1 sala · Máximo 10 personas · Televisor y DVD'}]},{piso:'SEGUNDO PISO',items:[{nombre:'Sala de capacitaciones',detalle:'1 sala · Máximo 35 personas · Computador y videobeam'},{nombre:'Sala de estudio en grupo',detalle:'5 salas · Máximo 8 personas · Televisor, tablero, cable HDMI y wifi',nota:'Traer tus propios marcadores borrables para usar el tablero.'},{nombre:'Cubículos individuales',detalle:'8 cubículos · 1 persona'},{nombre:'Computadores',detalle:'40 equipos · 1 persona'}]},{piso:'TERCER PISO',items:[{nombre:'Zona Gamer/Videojuegos',detalle:'1 zona · Máximo 2 personas'},{nombre:'Zona Audiovisual',detalle:'4 zonas · Máximo 2 personas · Televisor, DVD y diademas'},{nombre:'Zona de Películas',detalle:'1 zona · Máximo 5 personas'},{nombre:'Sala Digicampus',detalle:'2 salas · Máximo 20 personas · Tecnología de punta'}]}];
+    const sel=this.state.sel||null;
+    const res2=reservables.map(g=>({...g,items:g.items.map(r=>({...r,abrir:()=>this.setState({sel:r,acepta:false,err:false,ok:false,menu:false})}))}));
+    const C=[['comida','No ingresar ni consumir alimentos','Solo se permite agua en botella cerrada.'],['personas','Respetar la capacidad máxima','No superar el número de personas permitido en el espacio.'],['reloj','Llegar a tiempo y registrar tu llegada','Si no registras tu llegada dentro del tiempo de tolerancia, la reserva se libera.']];
+    if(sel&&sel.nota)C.push(['nota','Traer lo necesario',sel.nota]);
+    const compromisos=C.map(([t,titulo,texto])=>({titulo,texto,comida:t==='comida',personas:t==='personas',reloj:t==='reloj',nota:t==='nota'}));
+    const acepta=!!this.state.acepta;
+    const extra={modal:!!sel,sel:sel||{nombre:'',detalle:''},compromisos,acepta,noAcepta:!acepta,err:!!this.state.err&&!acepta,ok:!!this.state.ok,noOk:!this.state.ok,
+      toggleAcepta:()=>this.setState({acepta:!this.state.acepta,err:false}),
+      confirmar:()=>this.state.acepta?this.setState({ok:true}):this.setState({err:true}),
+      cerrar:()=>this.setState({sel:null,acepta:false,err:false,ok:false})};
+    return {...extra,reservables:res2,menuAbierto:!!this.state.menu,toggleMenu:()=>this.setState({menu:!this.state.menu,normas:false}),normasAbiertas:!!this.state.normas,toggleNormas:()=>this.setState({normas:!this.state.normas,menu:false}),accesos,pisos,necesidades,piso:{label:(P.find(p=>p[0]===this.state.piso)||P[0])[1],foto:f[0],sinFoto:!f[0],alt:f[1],espacios:f[2],vista:v[0],sinVista:!v[0],vistaAlt:v[1]},filtro:cur[2],filas:[1,2,3]};
+  }
+}
+</script>
+</body>
+</html>
