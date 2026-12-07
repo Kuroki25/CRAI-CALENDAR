@@ -35,7 +35,7 @@ Fuente: `docs/product/business-context.md`.
 Context → Specify → Clarify → Plan → Tasks → Implement → Verify → Review → Document.
 
 - El detalle está en `docs/engineering/development-workflow.md` y los principios, en `specs/constitution.md`.
-- Toda funcionalidad nueva o cambio de comportamiento tiene una spec en `specs/NNN-nombre/`.
+- Toda funcionalidad nueva o cambio de comportamiento tiene una spec en `specs/NNN-nombre/`. El índice y el mapa `F-xx` → spec están en `specs/README.md`; las specs 001 a 016 documentan lo ya implementado, así que **antes de especificar algo, revisa si ya tiene spec**.
 - No implementes con ambigüedades críticas de negocio, seguridad o arquitectura: pregunta. Las decisiones menores y reversibles se toman documentando el supuesto.
 - Identificadores: `F-` funcionalidad, `BR-` regla, `PDR-` decisión de producto, `ADR-` decisión técnica, `Q-` pregunta, `TD-` deuda, `R-` riesgo, `SEC-` hallazgo de seguridad. Dentro de una spec: `FR-`, `NFR-`, `AC-`, `TC-`, `T-`.
 - Estados: `APPROVED`, `IMPLEMENTED`, `VERIFIED` (indicando el entorno), `PROPOSED`, `PENDING`, `DEPRECATED`, `UNKNOWN`. Lo implementado no está aprobado ni verificado por ese solo hecho.
@@ -73,6 +73,7 @@ No hay `package.json`, compilación, linter ni suite de pruebas versionada (TD-0
 
 | Tarea | Lee primero |
 |---|---|
+| Saber qué especificaciones existen | `specs/README.md` (índice y mapa `F-xx` → spec) |
 | Entender el producto o el alcance | `docs/product/product-context.md`, `scope.md` |
 | Reglas de reserva, encuestas o casos | `docs/product/business-rules.md` |
 | Por qué se decidió algo | `docs/product/product-decisions.md`, `docs/architecture/technical-decisions.md` |
