@@ -24,6 +24,7 @@
 | ADR-010 | Datos ficticios solo en la demo (identificador `DEMO_UID`, generador) | ACCEPTED |
 | ADR-011 | Versión de la aceptación de recomendaciones (`version:'2026-12'`) y de preguntas (`versionPreguntas`) guardada con cada registro | ACCEPTED |
 | ADR-012 | `recomendaciones.js` reemplazado por las recomendaciones del flujo unificado | SUPERSEDED (2026-12-04) |
+| ADR-013 | GitHub Pages como alojamiento del prototipo para pruebas, sin decidir el stack de producción | PROPOSED (2026-12-07) |
 
 ## ADR-001 · SPA sin framework
 
@@ -83,3 +84,22 @@ Requiere la aprobación del equipo y de TI. Se registra como ADR nuevo.
   - duplica la colección `programas` (75) y `FACS` (4);
   - la administración no puede editarlas.
 - **Propuesta (PROPOSED):** migrar los tres catálogos a colecciones administrables, como única fuente de verdad, y retirar las copias en el código. Requiere decidir cuál lista de programas es la institucional (Q-020).
+
+## ADR-013 · Alojamiento del prototipo en GitHub Pages
+
+- **Estado:** PROPOSED (2026-12-07). Pendiente de que el equipo CRAI confirme que el prototipo puede tener una URL pública.
+- **Contexto:** el prototipo solo se podía ver abriendo archivos por `file://` o publicándolo en el entorno de artefactos de Claude, que exige cuenta. El CRAI necesita una URL para revisarlo y hacer pruebas en vivo. Es un sitio estático, sin servidor ni base de datos.
+- **Decisión:** publicar la carpeta `app/` en GitHub Pages mediante un flujo de GitHub Actions, con una comprobación previa que bloquea la publicación si detecta datos personales (`app/verificar-publicacion.sh`).
+- **Alcance, y lo que esta decisión NO es:**
+  - **No decide el stack de producción.** Eso es **ADR-006**, que sigue `PENDING`. GitHub Pages sirve archivos estáticos y no puede alojar la validación en el servidor que exige la spec 023; ninguna de las dos cosas se resuelve aquí.
+  - No convierte el prototipo en producción: no hay autenticación, ni base compartida, ni correo. Siguen vigentes R-01, R-02 y SEC-01…SEC-04.
+  - No publica la documentación: el flujo sube **solo** `app/`.
+- **Consecuencias:**
+  - (+) una URL para revisar y probar, sin instalar nada ni iniciar sesión;
+  - (+) el despliegue es reproducible y queda versionado;
+  - (+) obliga a un control explícito de datos personales antes de cada publicación;
+  - (−) el sitio es **público**: cualquiera con la URL lo ve, y eso pesa sobre SEC-06, SEC-09 y Q-019;
+  - (−) cada visitante tiene sus propios datos en su navegador, así que **no** se puede probar la concurrencia entre dos personas (`001/TC-020`, Q-056);
+  - (−) sin servidor, las reglas siguen validándose solo en el cliente (TD-006).
+- **Alternativas consideradas:** seguir solo con `file://` (no permite pruebas remotas) y seguir solo en el entorno de artefactos (exige cuenta de Claude y no es institucional).
+- **Reversible:** desactivar Pages retira la URL; no afecta al código ni a los datos.
