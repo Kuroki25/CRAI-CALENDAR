@@ -1,6 +1,8 @@
 # Estado real del proyecto
 
-> Responsabilidad: estado de cada funcionalidad (`F-xx`), separado en sus dimensiones. Corte: **2026-12-04**. Si cambia el estado de algo, se actualiza aquí y se agrega una entrada en [../handoff/progress.md](../handoff/progress.md).
+> Responsabilidad: estado de cada funcionalidad (`F-xx`), separado en sus dimensiones. Corte: **2026-12-04**; especificación y verificación documental al **2026-12-07**. Si cambia el estado de algo, se actualiza aquí y se agrega una entrada en [../handoff/progress.md](../handoff/progress.md).
+>
+> La **spec responsable** de cada `F-xx` está en [../../specs/README.md](../../specs/README.md#cobertura-de-las-funcionalidades); aquí no se repite. Las columnas «Probada» y las citas de scripts se leen junto con las salvedades de [../engineering/testing-strategy.md](../engineering/testing-strategy.md): t9, t10, t11 y t12 no son reejecutables.
 
 ## Cómo leer los estados
 
@@ -20,7 +22,7 @@
 | F-05 | Cancelación hasta 30 min antes | Sí | Sí (solo interfaz) | Reportada | Sí | Control en servidor |
 | F-06 | Salas en grupo: declarados frente a asistentes | Sí | Sí | Reportada | Sí | — |
 | F-07 | Computadores 1–40, códigos de barras, etiquetas, mantenimiento | Sí | Sí | Reportada | Sí | 8 códigos (Q-005) |
-| F-08 | Administración: recursos, bloqueos, catálogo y formularios, políticas, usuarios y roles, configuración, auditoría | Sí | Sí | Reportada | Sí | — |
+| F-08 | Administración: recursos, bloqueos, catálogo y formularios, políticas, usuarios y roles, configuración, auditoría | Sí | Sí | Reportada | Sí | Autorización en el servidor y auditoría inmutable, ambas `REQUIRED` en [../engineering/security.md](../engineering/security.md) (SEC-04, SEC-07); las acciones del usuario final no se auditan (Q-045) |
 | F-09 | Dashboard de reservas y exportación Excel/CSV | Sí | Sí | Reportada | Sí | — |
 | F-10 | Encuestas dinámicas, servicios evaluables, CSAT, NPS, CES | Sí | Sí | Reportada | Sí | — |
 | F-11 | Casos con radicado, conversación, escalamiento, cola de correos | Sí | Sí | Reportada | Sí | Envío real (SMTP), plazos (Q-011) |

@@ -103,5 +103,6 @@ Deben resolverse antes de migrar.
   - código de barras de computadores.
 
   Se buscaron en los tres archivos SQL y no aparecen.
-- El tipo de caso del SQL y del código coincide (6 tipos). El enum `rol_app` del SQL no incluye `responsable` ni `analista`.
+- El tipo de caso del SQL y del código **no** coincide del todo: el `CHECK` de `casos.tipo` en `crai_experiencia_schema.sql` admite 6 tipos, pero `CASO_TIPOS` de `modulos.js` tiene además `mantenimiento`, que `xCrearCaso` sí usa. Un caso de mantenimiento no pasaría el `CHECK` al migrar.
+- El enum `rol_app` **sí** termina con los seis roles: `crai_reserva_schema.sql:6` lo crea con `superadmin`, `admin`, `atencion` y `usuario`, y `crai_experiencia_schema.sql:7-8` agrega `responsable` y `analista` con `ALTER TYPE … ADD VALUE IF NOT EXISTS`. Solo faltan si se ejecuta el esquema base aislado.
 - Los datos operativos de la versión publicada (reservas de prueba, respuestas) **no** son datos institucionales: no se migran como históricos sin una decisión explícita (Q-019).

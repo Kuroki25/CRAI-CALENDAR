@@ -19,8 +19,9 @@
 |---|---|---|
 | t1–t4, t8, t13 | Prototipo unificado: búsqueda, menú «Reservar espacio», selección, modal de recomendaciones, bloqueo de confirmación sin aceptar, grilla, celular | F-15, F-20 |
 | t5–t7 | «Servicio relacionado» en la solicitud (listas de servicios vigentes) | F-11, PDR-010 |
-| t9–t11 | Paquete: formulario de reserva con recomendaciones (`#rqGo`), grilla | F-02, F-15 |
+| t9–t11 | Paquete: formulario de reserva y grilla. **Caducados en la parte de recomendaciones:** usan `#rqDlg`, `#rqBox`, `#rqCss`, `#rqA` y `#rqGo` de `recomendaciones.js`, retirado (ADR-012, TD-009); hoy los selectores son `#uRec`, `#uRecA` y `#uRecGo`. Solo **t9** interactúa con ellos (`p.check('#rqA')`, `p.click('#rqGo')`) y por eso falla; t10 y t11 solo los leen como booleanos y su aserción quedó vacía. **No acreditan F-15** | F-02; F-15 **no cubierta** |
 | t12, t17, t18 | Aviso de fin, encuesta de 9 preguntas (validaciones, condicionales, duplicados, pendientes, 9 espacios), panel y exportación, íconos «Diligenciar» | F-16, F-19 |
+|  | **Salvedad sobre t12:** se escribió contra la **primera versión** de la evaluación (`q1`…`q5`, `calificacion`, `.fr-star`) y no es reejecutable contra las 9 preguntas actuales. La cobertura real de F-16 la dan t17 y t18, como ya indica `project-status.md` | |
 | t14–t16 | Encuesta general: perfil dinámico, asistente por secciones (Anterior, Siguiente, Finalizar), administración | F-17 |
 | t19–t21, t26, t27 | Perfil dinámico en «Mis datos» y en el formulario de reserva; sincronización; plataforma y demo | F-18 |
 | t22–t24 | Filtros de informes, facultad canónica, PDF con nombres completos | F-14 |

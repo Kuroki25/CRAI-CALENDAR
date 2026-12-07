@@ -56,7 +56,7 @@ Cada spec vive en `specs/NNN-nombre/` y describe **una capacidad** del producto.
 
 | Spec | Capacidad | Funcionalidad | Estado de la spec | Bloqueo |
 |---|---|---|---|---|
-| [017-welcome-page](017-welcome-page/spec.md) | Página de bienvenida completa | F-21 | `PROPOSED` (PDR-024) | Aprobación del CRAI |
+| [017-welcome-page](017-welcome-page/spec.md) | Página de bienvenida completa. **Parcial:** el inicio actual ya cubre 6 de sus 18 requisitos, absorbidos por F-20 | F-21 | `PROPOSED` (PDR-024) | Aprobación del CRAI; Q-048 |
 | [018-interactive-floorplan](018-interactive-floorplan/spec.md) | Plano interactivo por piso | F-22 | `BLOCKED` (PDR-025) | Q-002: planos reales |
 | [019-events-inventory-recurring](019-events-inventory-recurring/spec.md) | Eventos con inscripciones, inventario de equipos y reservas recurrentes | F-23 | `PROPOSED` | Priorización del CRAI |
 | [020-institutional-integrations](020-institutional-integrations/spec.md) | SSO UAO, PostgreSQL institucional y envío de correo | F-24 | `BLOCKED` | Q-007 (TI), ADR-006 |
@@ -70,6 +70,14 @@ Estas specs no agregan funcionalidad: hacen posible evolucionar sin perder compo
 | [021-catalog-single-source](021-catalog-single-source/spec.md) | Única fuente de verdad de programas, facultades y dependencias | TD-001, ADR-009 | `BLOCKED` (Q-020) |
 | [022-regression-suite](022-regression-suite/spec.md) | Suite de regresión versionada contra el prototipo | TD-011, R-05 | `PROPOSED` |
 | [023-server-side-validation](023-server-side-validation/spec.md) | Validación y autorización de reservas en el servidor | SEC-01, SEC-02, TD-006, R-01 | `BLOCKED` (ADR-006) |
+
+## Tamaño del conjunto
+
+Al 2026-12-07: **23 specs**, 492 `FR`, 185 `NFR`, 537 `AC`, 511 `TC` y 500 `T`.
+
+**117 criterios de aceptación están marcados `VERIFIED`**, y solo esos: son los que respalda un script concreto de `references/verification-evidence/`. Los demás dicen «No verificado», aunque el comportamiento exista y funcione. La razón está en [../docs/engineering/testing-strategy.md](../docs/engineering/testing-strategy.md): la mayoría de las funcionalidades se probaron en su momento sin conservar el script. Cerrar esa brecha es el objeto de la spec [022](022-regression-suite/spec.md).
+
+Dos salvedades sobre la evidencia que sí existe: los scripts t9, t10 y t11 usan selectores de un módulo retirado y t12 se escribió contra la primera versión de la evaluación, así que no son reejecutables (TD-009, testing-strategy).
 
 ## Cobertura de las funcionalidades
 
