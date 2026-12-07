@@ -2,7 +2,9 @@
 
 Repositorio de conocimiento para continuar el desarrollo de **CRAI Reserva**, la plataforma de reservas y experiencia del usuario del CRAI-Biblioteca de la Universidad Autónoma de Occidente. Usa Spec-Driven Development (SDD) con personas y agentes de IA (Claude Code u otros).
 
-No contiene una aplicación nueva. Preserva el prototipo existente (`references/`) y convierte lo aprendido en documentación, especificaciones e instrucciones verificables. Corte: **2026-12-04**.
+No contiene una aplicación nueva. Preserva el prototipo existente (`references/`) y convierte lo aprendido en documentación, especificaciones e instrucciones verificables. Corte de la información: **2026-12-04**.
+
+El proyecto está **especificado por completo** en [specs/](specs/README.md): cada funcionalidad `F-01`…`F-25` tiene una spec responsable, incluidas las no implementadas y la deuda pendiente. Las specs no eligen el stack de producción: esa decisión sigue abierta (ADR-006).
 
 ## Por dónde empezar
 
@@ -25,8 +27,12 @@ docs/
   engineering/                 flujo SDD, migración, seguridad, pruebas
   handoff/                     inventario del prototipo, fuentes, preguntas, progreso
 specs/
+  README.md                    índice de specs y su correspondencia con las funcionalidades F-xx
   constitution.md              principios del proyecto
-  001-unified-availability/    spec de la consulta unificada (spec, plan, tasks, AC, TC)
+  001-unified-availability/    consulta unificada (spec, plan, tasks, AC, TC)
+  002…016-*/                   el resto de lo implementado, especificado a posteriori
+  017…020-*/                   propuestas no implementadas (bienvenida, plano, fase 3, integraciones)
+  021…023-*/                   deuda y preparación para producción
 .claude/
   rules/                       reglas para agentes (algunas limitadas por ruta)
   skills/                      7 procedimientos reutilizables (create-spec … prepare-handoff)
