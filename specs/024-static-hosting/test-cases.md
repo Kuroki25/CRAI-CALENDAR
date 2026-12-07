@@ -20,7 +20,7 @@ integran allí y dejan de depender de una ruta externa.
 
 | ID | AC | Pasos | Resultado esperado | Resultado observado |
 |---|---|---|---|---|
-| TC-001 | AC-001, AC-029 | `cmp` de los 31 archivos de `app/` contra `references/original-prototype/prototipo-unificado/` | 31 iguales, 0 distintos | 31 iguales, 0 distintos |
+| TC-001 | AC-001, AC-029 | `cmp` de cada archivo de `app/` contra `references/original-prototype/prototipo-unificado/`, y `diff` de `index.html` | 30 iguales; `index.html` difiere solo en etiquetas `<script>` añadidas | 30 iguales, 1 distinto; `diff`: `39a40,41` — dos líneas `<script>`, ninguna modificada ni borrada |
 | TC-002 | AC-002 | Abrir `/index.html` y esperar el render | Ninguna excepción de página | Sin excepciones |
 | TC-003 | AC-003 | Leer el texto de `#nav` | Las cuatro secciones del usuario | «Inicio · Mis reservas · Tu experiencia · Mis solicitudes 1» |
 | TC-004 | AC-004 | Leer `.u-hero`: `h1`, `.u-lead` y `.u-hero-img img` | Título, bajada e ilustración cargada | «Reserva tu espacio en el CRAI», `img/il-banner.jpg`, 537 px |

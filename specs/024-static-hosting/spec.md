@@ -40,7 +40,7 @@ Pages, el control de datos personales previo a publicar y los dos modos de datos
 
 | ID | Requisito | Fuente | Dónde |
 |---|---|---|---|
-| FR-001 | La carpeta publicable contiene una copia **idéntica** de los 31 archivos de interfaz de `references/original-prototype/prototipo-unificado/`, que es de solo lectura | `.claude/rules/frontend.md` | `app/` |
+| FR-001 | La carpeta publicable contiene una copia de `references/original-prototype/prototipo-unificado/`, que es de solo lectura: **30 archivos byte a byte idénticos**, y `index.html` con la única diferencia de las etiquetas `<script>` de los módulos añadidos | `.claude/rules/frontend.md` | `app/` |
 | FR-002 | Todas las rutas de recursos son relativas, de modo que el sitio funciona bajo `https://<usuario>.github.io/<repositorio>/` | Implementación | `app/index.html` |
 | FR-003 | `index.html` sirve el modo **demo**, con datos ficticios generados al abrir y rotulados como tales | PDR-003, BR-045 | `app/index.html` |
 | FR-004 | `plataforma.html` sirve el modo **plataforma**, solo con el catálogo real y sin reservas de ejemplo | PDR-003 | `app/plataforma.html` |

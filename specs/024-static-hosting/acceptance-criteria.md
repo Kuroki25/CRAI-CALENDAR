@@ -9,7 +9,7 @@ No significa verificado en GitHub Pages: eso solo puede comprobarse cuando exist
 
 | ID | FR / NFR | Criterio | Estado |
 |---|---|---|---|
-| AC-001 | FR-001 | **Dado** el prototipo de solo lectura, **cuando** se compara archivo por archivo con `app/`, **entonces** los 31 archivos de interfaz son idénticos | `VERIFIED (prototipo local)` · `cmp` sobre los 31: 31 iguales, 0 distintos |
+| AC-001 | FR-001 | **Dado** el prototipo de solo lectura, **cuando** se compara archivo por archivo con `app/`, **entonces** 30 archivos son byte a byte idénticos y `index.html` difiere solo en las etiquetas `<script>` añadidas | `VERIFIED (prototipo local)` · `cmp`: 30 iguales; `diff index.html`: 2 líneas añadidas, ninguna modificada |
 | AC-002 | FR-002, NFR-002 | **Dado** el sitio servido por HTTP, **cuando** se abre `index.html`, **entonces** carga sin ninguna excepción de página | `VERIFIED (prototipo local)` · A1: sin excepciones |
 | AC-003 | FR-001 | **Cuando** termina de cargar, **entonces** la navegación muestra Inicio, Mis reservas, Tu experiencia y Mis solicitudes | `VERIFIED (prototipo local)` · A2 |
 | AC-004 | FR-011 | **Entonces** el hero muestra «Reserva tu espacio en el CRAI», su bajada y la ilustración original cargada | `VERIFIED (prototipo local)` · A3: `img/il-banner.jpg`, 537 px de alto |
@@ -37,5 +37,5 @@ No significa verificado en GitHub Pages: eso solo puede comprobarse cuando exist
 | AC-026 | FR-007 | **Dado** un archivo no declarado en el manifiesto, **entonces** la comprobación falla y no se publica | `VERIFIED (prototipo local)` · ocurrió con `MANIFIESTO.txt.tmp`: la comprobación lo detuvo |
 | AC-027 | FR-006 | **Cuando** se publica, **entonces** se sube `app/` y ningún archivo de `docs/`, `specs/` o `references/` | **No verificado** · requiere la URL (`path: app` en el flujo) |
 | AC-028 | FR-008 | **Dado** un adjunto guardado, **cuando** se pulsa su enlace bajo un subdirectorio, **entonces** se abre en vez de dar 404 | **No verificado** · requiere subir un adjunto y publicar |
-| AC-029 | FR-010 | **Entonces** `base.js`, `modulos.js` y `unificado.js` son byte a byte los del prototipo original | `VERIFIED (prototipo local)` · incluido en AC-001 |
+| AC-029 | FR-010 | **Entonces** `base.js`, `modulos.js`, `unificado.js` y todos los demás archivos de lógica son byte a byte los del prototipo original: ningún módulo nuevo los edita | `VERIFIED (prototipo local)` · incluido en AC-001; los únicos archivos propios de `app/` son los 7 que lista `MANIFIESTO.txt` |
 | AC-030 | FR-002 | **Entonces** no hay rutas absolutas salvo `/_blob/`, que se resuelve en el cliente | `VERIFIED (prototipo local)` · control 6 de la comprobación previa |

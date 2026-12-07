@@ -33,6 +33,61 @@ Los snapshots de la última versión están en `references/original-prototype/ve
 
 ## Entradas
 
+### 2026-12-07 (noche) · Corrección de cuatro defectos confirmados
+
+**Qué se pidió.** Completar las funcionalidades del proyecto de principio a fin sobre «el
+ZIP adjunto», implementando y verificando, no recomendando.
+
+**El ZIP no venía adjunto.** Y el repositorio tiene **9 de los 26 módulos** que describe
+el documento del equipo: faltan los 17 de Q-059. Las secciones 6, 7, 8 y buena parte de
+10 y 12 del encargo (reservas múltiples, calendario y recurrencias del personal, bloqueos
+y mantenimiento, informes avanzados, idiomas, tema oscuro) apuntan a código que aquí no
+existe, y el propio encargo prohíbe inventar módulos nuevos. No se escribieron.
+
+**Qué sí se hizo.** Spec [025](../../specs/025-defect-corrections/spec.md) y un archivo
+nuevo, [`app/js/correcciones.js`](../../app/js/correcciones.js), que corrige por envoltura
+cuatro defectos ya registrados. Ninguno rompía una pantalla: los cuatro hacían que la
+plataforma **afirmara cosas que no son ciertas**.
+
+- **Q-017** · `xComentarios()` declaraba el periodo y nunca lo usaba. Medido: 248
+  comentarios en todo el histórico, 7 al limitar a un día, 0 fuera. Antes salían los 248
+  mientras los indicadores de la misma pantalla sí respetaban el periodo.
+- **Q-011** · El panel de alertas mostraba «0 caso(s) vencido(s)» porque los tres niveles
+  traen `"horas": null`. Literalmente cierto y se leía al revés. Ahora dice que no puede
+  determinar vencimientos porque no hay tiempos configurados.
+- **SEC-10** (nuevo) · El pie de todos los PDF afirma «Datos agregados, sin información
+  personal». De los **12 informes, 3** llevan la columna `Radicado`: el 7, el 8 y el 11.
+  No hay nombres ni correos, pero el radicado lleva al caso y a quien lo puso. Además la
+  casilla «Incluir datos personales» solo la lee `bResumen`: los PDF no la consultan.
+- **Q-028** · Las solicitudes pendientes con fecha pasada retienen la franja. Ahora se
+  señalan con su total. **No se caducan solas a propósito:** eso cancelaría solicitudes de
+  personas y es justo lo que Q-028 debe decidir.
+
+**Nada se corrigió editando la base.** Todo por envoltura (ADR-005): los 30 archivos
+originales siguen byte a byte iguales y `index.html` solo suma dos `<script>`. El efecto
+secundario es que, cuando llegue el ZIP de 26 módulos, estas correcciones siguen
+aplicando, porque dependen de nombres de funciones y no de líneas.
+
+**Verificado:** 7 de 7 con Playwright, escritorio y celular, 0 errores de página.
+Evidencia en `specs/025-defect-corrections/evidence/`.
+
+**Tres cosas que comprobé antes de darlas por buenas, y una que estaba mal.**
+TD-015 era cierto: `bResumen` sí interpola `salasGrupales()`, aunque mi primer `grep` lo
+había truncado. `crearReserva` **ya** protegía contra doble clic (`S.busy` + botón
+deshabilitado), así que no había nada que corregir ahí. Y mi aviso de SEC-10 decía
+«contiene datos personales» cuando la única columna es `Radicado`: lo reescribí, porque
+exagerar un hallazgo de privacidad también es afirmar algo falso.
+
+**Corrección a la spec 024:** decía «los 31 archivos son idénticos». Son 30; `index.html`
+difiere en dos líneas. AC-001, TC-001 y FR-001 quedaron ajustados.
+
+**Lo que sigue abierto:** el pie del PDF (`025/T-011`, exige editar `modulos.js` y
+aprobación), `previoMD()` (TD-013, `perfil-encuesta.js` es IIFE y no se puede envolver),
+Q-011, Q-028 y Q-059.
+
+---
+
+
 ### 2026-12-07 (tarde) · Prototipo desplegable como sitio estático
 
 **Qué se pidió.** Un prototipo completamente funcional, con los archivos suficientes para
