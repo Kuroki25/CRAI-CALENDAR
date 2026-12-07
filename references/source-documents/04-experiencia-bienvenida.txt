@@ -1,0 +1,384 @@
+# PROYECTO: DISEÑO DE UNA EXPERIENCIA DIGITAL DE BIENVENIDA
+## Portal de reservas de espacios – CRAI-Biblioteca Universidad Autónoma de Occidente (UAO)
+
+### 1. ROL
+
+Actúa como director creativo digital, especialista en UX/UI, diseñador de productos digitales y desarrollador Frontend Senior, con experiencia en plataformas institucionales, sistemas de reservas y diseño de interfaces de última generación.
+
+Necesito rediseñar y construir la página de entrada del módulo de usuarios de la plataforma de reservas del CRAI-Biblioteca de la Universidad Autónoma de Occidente (UAO).
+
+El propósito es crear una experiencia visual atractiva, innovadora, cercana, intuitiva y profesional, que transmita la identidad institucional de la UAO y facilite el acceso a los servicios y espacios del CRAI.
+
+No quiero una página convencional con un menú y varios formularios. Quiero una experiencia digital que genere interés desde el primer momento.
+
+### 2. CONCEPTO CREATIVO
+
+Desarrollar el concepto:
+
+"Tu espacio para aprender, crear y compartir".
+
+La página debe comunicar que el CRAI es mucho más que una biblioteca: es un ecosistema de aprendizaje, investigación, colaboración, innovación y encuentro.
+
+La experiencia debe ser:
+- Moderna y visualmente atractiva.
+- Amigable para estudiantes y profesores.
+- Fácil de utilizar.
+- Accesible.
+- Dinámica e interactiva.
+- Institucional, sin parecer una página corporativa rígida.
+- Adaptable a computadores, tabletas y celulares.
+
+### 3. IDENTIDAD VISUAL INSTITUCIONAL UAO
+
+Utilizar como referencia la identidad gráfica institucional vigente de la Universidad Autónoma de Occidente.
+
+Consultar y respetar:
+- Logotipo oficial de la UAO.
+- Colores institucionales.
+- Tipografía institucional, cuando esté disponible.
+- Usos correctos de la marca.
+- Versiones autorizadas del logotipo.
+
+No inventar ni redibujar el logotipo institucional.
+
+Si el proyecto dispone de los archivos oficiales de marca, reutilizarlos. Si no están disponibles, dejar configurado el espacio para incorporarlos posteriormente.
+
+Mantener una identidad visual coherente con la marca UAO, utilizando una combinación de:
+- Colores institucionales como base.
+- Fondos claros y limpios.
+- Contrastes elegantes.
+- Elementos gráficos contemporáneos.
+- Iconografía minimalista.
+- Fotografías reales del CRAI.
+
+Evitar saturar la interfaz con demasiados colores.
+
+### 4. HERO SECTION: PRIMERA IMPRESIÓN
+
+Crear una sección principal impactante que ocupe buena parte del primer pantallazo.
+
+Incluir:
+
+Título principal:
+
+"Encuentra tu espacio. Haz que las ideas sucedan."
+
+Texto complementario:
+
+"Explora, descubre y reserva los espacios del CRAI-Biblioteca UAO. Tenemos lugares diseñados para estudiar, investigar, crear y compartir."
+
+Botones principales:
+
+- EXPLORAR ESPACIOS.
+- VER PLANOS INTERACTIVOS.
+
+Utilizar una fotografía panorámica real del CRAI, mostrando sus instalaciones, salas de estudio o ambientes de aprendizaje.
+
+Incluir un tratamiento visual contemporáneo:
+- Fotografía de alta calidad.
+- Superposición sutil de color institucional.
+- Tipografía grande y moderna.
+- Elementos gráficos flotantes.
+- Animaciones suaves al cargar.
+- Efectos de profundidad moderados.
+
+No utilizar imágenes genéricas de bibliotecas si se dispone de fotografías institucionales.
+
+### 5. ACCESOS RÁPIDOS: ¿QUÉ NECESITAS HOY?
+
+Crear una sección de tarjetas visuales con accesos directos a los principales servicios.
+
+Cada tarjeta debe tener una imagen o icono, título, descripción breve y acción.
+
+**A. Salas de estudio**
+
+"Encuentra espacios para estudiar en grupo y compartir conocimientos."
+
+Acción: Explorar salas.
+
+**B. Puestos individuales**
+
+"Encuentra un lugar tranquilo para concentrarte y avanzar en tus actividades."
+
+Acción: Ver puestos disponibles.
+
+**C. Salas de capacitación**
+
+"Espacios preparados para aprender, enseñar y desarrollar nuevas habilidades."
+
+Acción: Consultar espacios.
+
+**D. Equipos tecnológicos**
+
+"Reserva los recursos tecnológicos que necesitas para tus actividades académicas."
+
+Acción: Ver equipos.
+
+**E. Espacios para eventos**
+
+"Encuentra el lugar adecuado para encuentros, actividades y experiencias académicas."
+
+Acción: Explorar espacios.
+
+**F. Otros espacios**
+
+"Descubre los ambientes disponibles en el CRAI."
+
+Acción: Conocer espacios.
+
+Las tarjetas deben obtener sus categorías desde la base de datos. No mostrar opciones que no estén habilitadas.
+
+### 6. SECCIÓN DESTACADA: EXPLORA EL CRAI POR PISOS
+
+Esta debe ser una de las secciones más importantes de la página.
+
+Crear una visualización interactiva para que los usuarios descubran los diferentes pisos del CRAI.
+
+Mostrar:
+- Piso 1.
+- Piso 2.
+- Piso 3.
+- Otros niveles configurados.
+
+Cada piso debe contar con:
+- Imagen o miniatura de su plano.
+- Fotografía de sus espacios.
+- Descripción breve.
+- Número de espacios habilitados.
+
+Incluir un botón:
+
+"EXPLORAR PLANO INTERACTIVO".
+
+Al hacer clic, dirigir al plano interactivo correspondiente al piso seleccionado.
+
+Integrar esta sección con el módulo de planos por piso y los estados de disponibilidad en tiempo real.
+
+### 7. DISPONIBILIDAD EN TIEMPO REAL
+
+Crear una sección visual titulada:
+
+"Encuentra un espacio disponible".
+
+Permitir al usuario consultar rápidamente:
+
+- Fecha.
+- Hora de inicio.
+- Hora de finalización.
+- Tipo de espacio.
+- Piso.
+
+Mostrar indicadores dinámicos:
+- Espacios disponibles.
+- Espacios reservados.
+- Espacios fuera de servicio.
+
+Los indicadores deben consultar los datos reales del sistema.
+
+Al seleccionar una fecha y horario, mostrar las opciones disponibles y permitir acceder directamente a su reserva.
+
+Incluir un botón:
+
+"BUSCAR ESPACIOS".
+
+### 8. EXPERIENCIA VISUAL: BENTO GRID
+
+Utilizar el diseño Bento Grid para distribuir los contenidos en tarjetas de diferentes tamaños.
+
+Combinar:
+- Tarjetas grandes con fotografías.
+- Tarjetas pequeñas con información.
+- Accesos rápidos.
+- Indicadores de disponibilidad.
+- Destacados del CRAI.
+- Acceso a los planos.
+
+Mantener una composición equilibrada, elegante y visualmente atractiva.
+
+No utilizar tarjetas excesivamente redondeadas ni sombras exageradas.
+
+### 9. SECCIÓN: EL CRAI EN CIFRAS
+
+Crear un pequeño espacio de indicadores institucionales:
+
+- Número de espacios disponibles.
+- Número de pisos.
+- Tipos de espacios.
+- Recursos tecnológicos.
+- Espacios de aprendizaje.
+
+Los datos deben consultarse desde la base de datos y actualizarse automáticamente.
+
+No utilizar cifras inventadas.
+
+### 10. SECCIÓN: UNA EXPERIENCIA A TU MEDIDA
+
+Crear una sección que permita identificar rápidamente qué tipo de espacio necesita el usuario.
+
+Ejemplos:
+
+"Necesito estudiar solo".
+
+"Queremos trabajar en equipo".
+
+"Necesitamos un espacio para una capacitación".
+
+"Busco equipos para trabajar".
+
+"Queremos organizar un evento".
+
+Al seleccionar una opción, filtrar y mostrar los espacios correspondientes.
+
+La interacción debe ser sencilla, sin formularios extensos.
+
+### 11. NAVEGACIÓN PRINCIPAL
+
+Diseñar una barra de navegación moderna y limpia.
+
+Elementos:
+
+- Logo UAO.
+- CRAI-Biblioteca.
+- Inicio.
+- Explorar espacios.
+- Planos interactivos.
+- Mis reservas.
+- Ayuda.
+
+En la parte derecha:
+
+- Acceso al perfil del usuario.
+- Notificaciones.
+- Botón destacado "Reservar espacio".
+
+La navegación debe adaptarse a dispositivos móviles.
+
+Si el usuario no ha iniciado sesión, mostrar el acceso institucional correspondiente.
+
+Si ya inició sesión, mostrar su nombre y las opciones de su cuenta, respetando los permisos existentes.
+
+### 12. MI ESPACIO: MIS RESERVAS
+
+Crear un acceso visual a las reservas personales del usuario.
+
+Mostrar:
+- Próxima reserva.
+- Espacio reservado.
+- Piso.
+- Fecha.
+- Hora.
+- Estado de la reserva.
+
+Incluir accesos para:
+- Ver todas mis reservas.
+- Consultar historial.
+- Cancelar reservas cuando las reglas lo permitan.
+
+No exponer información de reservas de otros usuarios.
+
+### 13. MICROINTERACCIONES Y ANIMACIONES
+
+Incorporar tendencias modernas de interacción:
+
+- Animaciones suaves al aparecer las secciones.
+- Efectos hover en tarjetas.
+- Transiciones entre páginas.
+- Indicadores de carga elegantes.
+- Cambios visuales al seleccionar espacios.
+- Animaciones sutiles en botones.
+- Contadores dinámicos.
+- Feedback visual al completar una reserva.
+
+Evitar animaciones excesivas que afecten la velocidad o distraigan al usuario.
+
+### 14. ESTILO VISUAL Y TENDENCIAS
+
+Tomar como inspiración las tendencias actuales de diseño digital:
+
+- Modern SaaS Design.
+- Bento Grid Layout.
+- Editorial Web Design.
+- Glassmorphism sutil.
+- Microinteracciones.
+- Minimalismo funcional.
+- Tipografía expresiva.
+- Fotografía institucional de gran formato.
+- Interfaces adaptables.
+- Diseño accesible.
+
+La estética debe sentirse actual, sofisticada y universitaria.
+
+No copiar directamente el diseño de otra plataforma.
+
+### 15. RESPONSIVE Y ACCESIBILIDAD
+
+Garantizar una experiencia óptima en:
+- Computadores de escritorio.
+- Portátiles.
+- Tabletas.
+- Celulares.
+
+Aplicar:
+- Contraste adecuado.
+- Navegación mediante teclado.
+- Textos legibles.
+- Etiquetas accesibles.
+- Botones con áreas de interacción apropiadas.
+- Compatibilidad con lectores de pantalla.
+- Respeto por la preferencia de movimiento reducido.
+
+### 16. REQUISITOS TÉCNICOS
+
+Antes de desarrollar, revisar la arquitectura actual de la plataforma.
+
+Identificar:
+- Framework.
+- Componentes existentes.
+- Base de datos.
+- Sistema de autenticación.
+- Módulo de reservas.
+- Módulo de planos.
+- Servicios de disponibilidad.
+- APIs existentes.
+
+Reutilizar los componentes y servicios actuales.
+
+No crear otra aplicación independiente.
+
+No duplicar tablas, usuarios ni funcionalidades.
+
+Las estadísticas, disponibilidad, categorías y reservas deben obtenerse de datos reales.
+
+Mantener la seguridad y los permisos actuales.
+
+Optimizar el rendimiento y los tiempos de carga.
+
+### 17. RESULTADO ESPERADO
+
+Construir una página de inicio completamente funcional, que se convierta en la puerta de entrada al ecosistema de reservas del CRAI-Biblioteca UAO.
+
+La página debe permitir que un usuario, en pocos segundos:
+
+1. Comprenda qué puede reservar.
+2. Descubra los espacios disponibles.
+3. Explore los diferentes pisos.
+4. Consulte los planos interactivos.
+5. Encuentre el espacio que necesita.
+6. Realice una reserva.
+7. Consulte sus reservas personales.
+
+### 18. INSTRUCCIÓN FINAL
+
+No quiero únicamente un prototipo estático ni una imagen de referencia.
+
+Quiero que desarrolles la interfaz real dentro del proyecto existente.
+
+Primero analiza la arquitectura y presenta una propuesta visual. Después implementa el diseño y conecta cada elemento con sus funcionalidades reales.
+
+Utiliza contenido de demostración únicamente cuando sea necesario para el desarrollo y diferéncialo claramente de la información real.
+
+El resultado debe transmitir innovación, cercanía, calidad institucional y una experiencia digital de alto nivel.
+
+**Concepto final de marca:**
+
+"CRAI-Biblioteca UAO. Un espacio para aprender, crear y conectar".

@@ -1,0 +1,1227 @@
+{
+ "TABS": [
+  [
+   "resumen",
+   "Resumen general",
+   "superadmin|admin",
+   ""
+  ],
+  [
+   "calendario",
+   "Calendario de reservas",
+   "superadmin|admin|atencion",
+   ""
+  ],
+  [
+   "solicitudes",
+   "Solicitudes pendientes",
+   "superadmin|admin",
+   ""
+  ],
+  [
+   "reservas",
+   "Reservas y asistencia",
+   "superadmin|admin|atencion",
+   ""
+  ],
+  [
+   "recursos",
+   "Espacios, puestos y equipos",
+   "superadmin|admin",
+   ""
+  ],
+  [
+   "bloqueos",
+   "Bloqueos y mantenimiento",
+   "superadmin|admin",
+   ""
+  ],
+  [
+   "catalogo",
+   "Catálogo y formularios",
+   "superadmin|admin",
+   ""
+  ],
+  [
+   "politicas",
+   "Políticas de reserva",
+   "superadmin",
+   ""
+  ],
+  [
+   "usuarios",
+   "Usuarios y roles",
+   "superadmin",
+   ""
+  ],
+  [
+   "configuracion",
+   "Configuración",
+   "superadmin",
+   ""
+  ],
+  [
+   "auditoria",
+   "Auditoría",
+   "superadmin",
+   ""
+  ],
+  [
+   "xresumen",
+   "Dashboard de experiencia",
+   "superadmin|admin|analista",
+   "exp"
+  ],
+  [
+   "xindicadores",
+   "Indicadores y fórmulas",
+   "superadmin|admin|analista",
+   "exp"
+  ],
+  [
+   "xencuestas",
+   "Encuestas",
+   "superadmin|admin",
+   "exp"
+  ],
+  [
+   "xservicios",
+   "Servicios evaluables",
+   "superadmin|admin",
+   "exp"
+  ],
+  [
+   "xusuarios",
+   "Usuarios y caracterización",
+   "superadmin|admin",
+   "exp"
+  ],
+  [
+   "xcasos",
+   "Quejas y solicitudes",
+   "superadmin|admin|responsable",
+   "exp"
+  ],
+  [
+   "xcomentarios",
+   "Respuestas abiertas",
+   "superadmin|admin|analista",
+   "exp"
+  ],
+  [
+   "xplanes",
+   "Planes de acción",
+   "superadmin|admin|analista|responsable",
+   "exp"
+  ],
+  [
+   "xinformes",
+   "Informes",
+   "superadmin|admin|analista",
+   "exp"
+  ],
+  [
+   "xcorreo",
+   "Correo y escalamiento",
+   "superadmin|admin",
+   "exp"
+  ],
+  [
+   "xevalres",
+   "Resultados de experiencia - Reservas CRAI",
+   "superadmin|admin|analista",
+   "exp"
+  ],
+  [
+   "xperfiles",
+   "Resultados de la encuesta general",
+   "superadmin|admin|analista",
+   "exp"
+  ]
+ ],
+ "ROLN": {
+  "superadmin": "Superadministrador",
+  "admin": "Administrador CRAI",
+  "atencion": "Personal de atención",
+  "usuario": "Usuario",
+  "responsable": "Responsable de servicio",
+  "analista": "Analista"
+ },
+ "cfg": {
+  "aperturaMin": 420,
+  "cancelacionMinAntes": 30,
+  "cierreMin": 1260,
+  "correo": {
+   "estado": "no_configurado"
+  },
+  "dias": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "entreReservasMin": 0,
+  "intervaloMin": 30,
+  "logoAssetId": "logo-uao-crai",
+  "motivos": [
+   "Estudio individual",
+   "Trabajo en grupo",
+   "Preparación de exposición",
+   "Asesoría o tutoría",
+   "Clase o capacitación",
+   "Actividad cultural",
+   "Reunión"
+  ],
+  "nombre": "CRAI Reserva",
+  "toleranciaMin": 15
+ },
+ "grupos": [
+  {
+   "id": "g-equipos",
+   "activo": false,
+   "campos": [
+    {
+     "id": "tiempo-de-utilizacion",
+     "label": "Tiempo de utilización previsto",
+     "opciones": [],
+     "requerido": false,
+     "tipo": "texto"
+    },
+    {
+     "id": "responsable-de-recibirlo",
+     "label": "Responsable de recibirlo",
+     "opciones": [],
+     "requerido": true,
+     "tipo": "texto"
+    }
+   ],
+   "clase": "equipo",
+   "descripcion": "Computadores y tecnología",
+   "eliminado": false,
+   "icono": "equipo",
+   "nombre": "Equipos",
+   "orden": 3
+  },
+  {
+   "id": "g-eventos",
+   "activo": true,
+   "campos": [
+    {
+     "id": "nombre-de-la-actividad",
+     "label": "Nombre de la actividad",
+     "opciones": [],
+     "requerido": true,
+     "tipo": "texto"
+    },
+    {
+     "id": "objetivo",
+     "label": "Objetivo",
+     "opciones": [],
+     "requerido": true,
+     "tipo": "area"
+    },
+    {
+     "id": "responsable",
+     "label": "Responsable",
+     "opciones": [],
+     "requerido": true,
+     "tipo": "texto"
+    },
+    {
+     "id": "necesidades-logisticas",
+     "label": "Necesidades logísticas",
+     "opciones": [],
+     "requerido": false,
+     "tipo": "area"
+    },
+    {
+     "id": "equipos-requeridos",
+     "label": "Equipos requeridos",
+     "opciones": [],
+     "requerido": false,
+     "tipo": "area"
+    }
+   ],
+   "clase": "evento",
+   "descripcion": "Sala de capacitaciones",
+   "eliminado": false,
+   "icono": "evento",
+   "nombre": "Capacitaciones",
+   "orden": 3
+  },
+  {
+   "id": "g-puestos",
+   "activo": true,
+   "campos": [],
+   "clase": "espacio",
+   "descripcion": "Cubículos y computadores",
+   "eliminado": false,
+   "icono": "puesto",
+   "nombre": "Uso individual",
+   "orden": 2
+  },
+  {
+   "id": "g-salas",
+   "activo": true,
+   "campos": [
+    {
+     "id": "actividad",
+     "label": "Actividad que realizarán",
+     "opciones": [],
+     "requerido": true,
+     "tipo": "texto"
+    },
+    {
+     "id": "necesidades-tecnologicas",
+     "label": "Necesidades tecnológicas",
+     "opciones": [],
+     "requerido": false,
+     "tipo": "area"
+    }
+   ],
+   "clase": "espacio",
+   "descripcion": "Lectura, estudio en grupo y Digicampus",
+   "eliminado": false,
+   "icono": "sala",
+   "nombre": "Salas",
+   "orden": 1
+  },
+  {
+   "id": "g-zonas",
+   "activo": true,
+   "campos": [],
+   "clase": "espacio",
+   "descripcion": "Videojuegos, audiovisual y películas",
+   "eliminado": false,
+   "icono": "punto",
+   "nombre": "Zonas de entretenimiento",
+   "orden": 4
+  }
+ ],
+ "ubicaciones": [
+  {
+   "id": "u-p1",
+   "activo": true,
+   "eliminado": false,
+   "nombre": "CRAI piso 1",
+   "orden": 0,
+   "piso": 1
+  },
+  {
+   "id": "u-p2",
+   "activo": true,
+   "eliminado": false,
+   "nombre": "CRAI piso 2",
+   "orden": 1,
+   "piso": 2
+  },
+  {
+   "id": "u-p3",
+   "activo": true,
+   "eliminado": false,
+   "nombre": "CRAI piso 3",
+   "orden": 2,
+   "piso": 3
+  }
+ ],
+ "caracteristicas": [
+  {
+   "id": "k-acc",
+   "activo": true,
+   "eliminado": false,
+   "icono": "accesible",
+   "nombre": "Accesible para movilidad reducida"
+  },
+  {
+   "id": "k-av",
+   "activo": true,
+   "eliminado": false,
+   "icono": "av",
+   "nombre": "Equipamiento audiovisual"
+  },
+  {
+   "id": "k-enchufe",
+   "activo": true,
+   "eliminado": false,
+   "icono": "enchufe",
+   "nombre": "Tomas eléctricas"
+  },
+  {
+   "id": "k-grupo",
+   "activo": true,
+   "eliminado": false,
+   "icono": "grupo",
+   "nombre": "Trabajo grupal"
+  },
+  {
+   "id": "k-hdmi",
+   "activo": true,
+   "eliminado": false,
+   "icono": "hdmi",
+   "nombre": "Conexión HDMI"
+  },
+  {
+   "id": "k-pc",
+   "activo": true,
+   "eliminado": false,
+   "icono": "pc",
+   "nombre": "Computador"
+  },
+  {
+   "id": "k-tv",
+   "activo": true,
+   "eliminado": false,
+   "icono": "tv",
+   "nombre": "Televisor"
+  },
+  {
+   "id": "k-wifi",
+   "activo": true,
+   "eliminado": false,
+   "icono": "wifi",
+   "nombre": "Conexión wifi"
+  }
+ ],
+ "tiposUsuario": [
+  {
+   "id": "t-col",
+   "activo": true,
+   "anticipacionDias": 14,
+   "eliminado": false,
+   "maxDia": 3,
+   "maxSemana": 10,
+   "nombre": "Administrativo",
+   "orden": 2
+  },
+  {
+   "id": "t-egr",
+   "activo": true,
+   "anticipacionDias": 7,
+   "eliminado": false,
+   "maxDia": 1,
+   "maxSemana": 3,
+   "nombre": "Egresado",
+   "orden": 3
+  },
+  {
+   "id": "t-est",
+   "activo": true,
+   "anticipacionDias": 7,
+   "eliminado": false,
+   "maxDia": 2,
+   "maxSemana": 6,
+   "nombre": "Estudiante",
+   "orden": 0
+  },
+  {
+   "id": "t-ext",
+   "activo": true,
+   "anticipacionDias": 7,
+   "eliminado": false,
+   "maxDia": 1,
+   "maxSemana": 2,
+   "nombre": "Invitado",
+   "orden": 4
+  },
+  {
+   "id": "t-inv",
+   "activo": true,
+   "anticipacionDias": 14,
+   "eliminado": false,
+   "maxDia": 3,
+   "maxSemana": 10,
+   "nombre": "Investigador",
+   "orden": 5
+  },
+  {
+   "id": "t-prof",
+   "activo": true,
+   "anticipacionDias": 14,
+   "eliminado": false,
+   "maxDia": 3,
+   "maxSemana": 10,
+   "nombre": "Profesor",
+   "orden": 1
+  }
+ ],
+ "categorias": [
+  {
+   "id": "c-audifonos",
+   "activo": false,
+   "campos": [],
+   "descripcion": "",
+   "eliminado": false,
+   "grupoId": "g-equipos",
+   "nombre": "Audífonos"
+  },
+  {
+   "id": "c-consola",
+   "activo": false,
+   "campos": [],
+   "descripcion": "",
+   "eliminado": false,
+   "grupoId": "g-equipos",
+   "nombre": "Consola de videojuegos"
+  },
+  {
+   "id": "c-cubiculo",
+   "activo": true,
+   "campos": [],
+   "descripcion": "",
+   "eliminado": false,
+   "grupoId": "g-puestos",
+   "nombre": "Cubículos individuales",
+   "orden": 4
+  },
+  {
+   "id": "c-digicampus",
+   "activo": true,
+   "campos": [],
+   "descripcion": "",
+   "eliminado": false,
+   "grupoId": "g-salas",
+   "nombre": "Sala Digicampus",
+   "orden": 9
+  },
+  {
+   "id": "c-esp-evento",
+   "activo": false,
+   "campos": [],
+   "descripcion": "",
+   "eliminado": false,
+   "grupoId": "g-eventos",
+   "nombre": "Espacio para actividades"
+  },
+  {
+   "id": "c-portatil",
+   "activo": false,
+   "campos": [],
+   "descripcion": "",
+   "eliminado": false,
+   "grupoId": "g-equipos",
+   "nombre": "Portátil"
+  },
+  {
+   "id": "c-puesto-lectura",
+   "activo": false,
+   "campos": [],
+   "descripcion": "",
+   "eliminado": false,
+   "grupoId": "g-puestos",
+   "nombre": "Puesto de lectura"
+  },
+  {
+   "id": "c-puesto-pc",
+   "activo": true,
+   "campos": [],
+   "descripcion": "Puestos individuales con computador",
+   "eliminado": false,
+   "grupoId": "g-puestos",
+   "nombre": "Computadores",
+   "orden": 5
+  },
+  {
+   "id": "c-sala-cap",
+   "activo": true,
+   "campos": [],
+   "descripcion": "",
+   "eliminado": false,
+   "grupoId": "g-eventos",
+   "nombre": "Sala de capacitaciones",
+   "orden": 2
+  },
+  {
+   "id": "c-sala-esp",
+   "activo": false,
+   "campos": [],
+   "descripcion": "",
+   "eliminado": false,
+   "grupoId": "g-salas",
+   "nombre": "Sala especializada"
+  },
+  {
+   "id": "c-sala-grupal",
+   "activo": true,
+   "campos": [],
+   "descripcion": "",
+   "eliminado": false,
+   "grupoId": "g-salas",
+   "nombre": "Sala de estudio en grupo",
+   "orden": 3
+  },
+  {
+   "id": "c-sala-ind",
+   "activo": false,
+   "campos": [],
+   "descripcion": "",
+   "eliminado": false,
+   "grupoId": "g-salas",
+   "nombre": "Sala individual"
+  },
+  {
+   "id": "c-sala-lectura",
+   "activo": true,
+   "campos": [],
+   "descripcion": "",
+   "eliminado": false,
+   "grupoId": "g-salas",
+   "nombre": "Sala de lectura",
+   "orden": 1
+  },
+  {
+   "id": "c-tv",
+   "activo": false,
+   "campos": [],
+   "descripcion": "",
+   "eliminado": false,
+   "grupoId": "g-equipos",
+   "nombre": "Televisor"
+  },
+  {
+   "id": "c-zona-av",
+   "activo": true,
+   "campos": [],
+   "descripcion": "",
+   "eliminado": false,
+   "grupoId": "g-zonas",
+   "nombre": "Zona Audiovisual",
+   "orden": 7
+  },
+  {
+   "id": "c-zona-cine",
+   "activo": true,
+   "campos": [],
+   "descripcion": "",
+   "eliminado": false,
+   "grupoId": "g-zonas",
+   "nombre": "Zona de Películas",
+   "orden": 8
+  },
+  {
+   "id": "c-zona-gamer",
+   "activo": true,
+   "campos": [],
+   "descripcion": "",
+   "eliminado": false,
+   "grupoId": "g-zonas",
+   "nombre": "Zona Gamer/Videojuegos",
+   "orden": 6
+  }
+ ],
+ "recursosPorCat": [
+  [
+   "c-zona-av",
+   4
+  ],
+  [
+   "c-sala-cap",
+   1
+  ],
+  [
+   "c-zona-cine",
+   1
+  ],
+  [
+   "c-zona-gamer",
+   1
+  ],
+  [
+   "c-cubiculo",
+   8
+  ],
+  [
+   "c-digicampus",
+   2
+  ],
+  [
+   "c-sala-lectura",
+   1
+  ],
+  [
+   "c-puesto-pc",
+   40
+  ],
+  [
+   "c-portatil",
+   0
+  ],
+  [
+   "c-sala-grupal",
+   5
+  ]
+ ],
+ "recursoEjemplo": {
+  "id": "r-pc-01",
+  "activo": true,
+  "anticipacionDias": 7,
+  "capacidad": 1,
+  "caracteristicas": [
+   "k-wifi",
+   "k-pc",
+   "k-enchufe"
+  ],
+  "categoriaId": "c-puesto-pc",
+  "codigo": "PC-01",
+  "codigoBarras": "115327",
+  "codigoBarrasProvisional": false,
+  "creado": "2026-12-02T16:00:00.000Z",
+  "demo": false,
+  "descripcion": "Puesto individual con computador.",
+  "duracionMaxMin": 120,
+  "duracionMinMin": 30,
+  "eliminado": false,
+  "equipamiento": "Computador de escritorio con acceso a internet y software académico.",
+  "estado": "activo",
+  "marca": "Por definir",
+  "modelo": "Por definir",
+  "nombre": "Computador 1",
+  "reglas": "Inicia sesión con tu cuenta institucional y cierra la sesión al terminar.\nSi el equipo presenta una falla, repórtala desde la ficha del equipo o desde Mis reservas.",
+  "requiereAprobacion": false,
+  "responsable": "Equipo CRAI",
+  "ubicacionId": "u-p2"
+ },
+ "recursoSala": {
+  "id": "r-sg-03",
+  "activo": true,
+  "anticipacionDias": 7,
+  "capacidad": 8,
+  "caracteristicas": [
+   "k-wifi",
+   "k-tv",
+   "k-hdmi",
+   "k-grupo"
+  ],
+  "categoriaId": "c-sala-grupal",
+  "codigo": "SG-03",
+  "creado": "2026-12-03T17:00:00.000Z",
+  "demo": false,
+  "descripcion": "Sala de estudio en grupo.",
+  "duracionMaxMin": 120,
+  "duracionMinMin": 60,
+  "eliminado": false,
+  "equipamiento": "Televisor, tablero, cable HDMI y zona wifi.",
+  "estado": "activo",
+  "nombre": "Sala de estudio en grupo 3",
+  "reglas": "Trae tus propios marcadores borrables para usar el tablero.",
+  "requiereAprobacion": false,
+  "responsable": "Equipo CRAI",
+  "ubicacionId": "u-p2"
+ },
+ "nRecursos": 64,
+ "nActivos": 63,
+ "encuestas": [
+  {
+   "id": "enc-atencion",
+   "titulo": "Encuesta de atención al usuario",
+   "estado": "borrador",
+   "identificacion": "confidencial",
+   "servicioIds": [
+    "s-atencion",
+    "s-prestamo",
+    "s-paz"
+   ]
+  },
+  {
+   "id": "enc-coe",
+   "titulo": "Encuesta de Comunicación Oral y Escrita",
+   "estado": "borrador",
+   "identificacion": "confidencial",
+   "servicioIds": [
+    "s-coe-ase",
+    "s-coe-acomp",
+    "s-coe-act"
+   ]
+  },
+  {
+   "id": "enc-culturales",
+   "titulo": "Encuesta de actividades culturales",
+   "estado": "borrador",
+   "identificacion": "confidencial",
+   "servicioIds": [
+    "s-break",
+    "s-culturales",
+    "s-clubes"
+   ]
+  },
+  {
+   "id": "enc-digitales",
+   "titulo": "Encuesta de recursos digitales",
+   "estado": "borrador",
+   "identificacion": "confidencial",
+   "servicioIds": [
+    "s-digital",
+    "s-catalogo"
+   ]
+  },
+  {
+   "id": "enc-espacios",
+   "titulo": "Encuesta de espacios y salas de estudio",
+   "estado": "borrador",
+   "identificacion": "confidencial",
+   "servicioIds": [
+    "s-salas",
+    "s-cubiculos",
+    "s-digicampus",
+    "s-espacios",
+    "s-equipos"
+   ]
+  },
+  {
+   "id": "enc-familia",
+   "titulo": "Encuesta del Programa Familia que Lee",
+   "estado": "borrador",
+   "identificacion": "confidencial",
+   "servicioIds": [
+    "s-familia"
+   ]
+  },
+  {
+   "id": "enc-formacion",
+   "titulo": "Encuesta de formación de usuarios",
+   "estado": "borrador",
+   "identificacion": "confidencial",
+   "servicioIds": [
+    "s-formacion",
+    "s-capbd",
+    "s-alfin",
+    "s-asinv",
+    "s-mercados"
+   ]
+  },
+  {
+   "id": "enc-general",
+   "titulo": "Encuesta de satisfacción general del CRAI-Biblioteca",
+   "estado": "publicada",
+   "identificacion": "confidencial",
+   "servicioIds": [
+    "s-prestamo",
+    "s-renov",
+    "s-devol",
+    "s-paz",
+    "s-catalogo",
+    "s-inter",
+    "s-digital",
+    "s-atencion",
+    "s-formacion",
+    "s-piloso",
+    "s-capbd",
+    "s-asinv",
+    "s-alfin",
+    "s-mercados",
+    "s-coe-ase",
+    "s-coe-acomp",
+    "s-coe-act",
+    "s-salas",
+    "s-cubiculos",
+    "s-equipos",
+    "s-espacios",
+    "s-digicampus",
+    "s-break",
+    "s-familia",
+    "s-culturales",
+    "s-clubes"
+   ],
+   "versionPreguntas": "2026-12",
+   "asistente": true
+  },
+  {
+   "id": "enc-piloso",
+   "titulo": "Encuesta del Curso Piloso",
+   "estado": "borrador",
+   "identificacion": "confidencial",
+   "servicioIds": [
+    "s-piloso"
+   ]
+  },
+  {
+   "id": "enc-prestamo",
+   "titulo": "Encuesta de préstamo de material bibliográfico",
+   "estado": "borrador",
+   "identificacion": "confidencial",
+   "servicioIds": [
+    "s-prestamo",
+    "s-renov",
+    "s-devol",
+    "s-inter"
+   ]
+  },
+  {
+   "id": "enc-fin-reserva",
+   "titulo": "Encuesta de experiencia del servicio de reserva de espacios",
+   "estado": "publicada",
+   "identificacion": "confidencial",
+   "servicioIds": [
+    "s-salas",
+    "s-lectura",
+    "s-cubiculos",
+    "s-equipos",
+    "s-digicampus",
+    "s-gamer",
+    "s-zav",
+    "s-cine"
+   ],
+   "versionPreguntas": "2026-12-v2"
+  },
+  "COL:servicios",
+  "COL:servCategorias",
+  "COL:programas",
+  "COL:encuestas",
+  "COL:planes"
+ ],
+ "servCategorias": [
+  {
+   "id": "sc-bib",
+   "nombre": "Servicios bibliotecarios",
+   "activo": true,
+   "orden": 1
+  },
+  {
+   "id": "sc-coe",
+   "nombre": "Comunicación oral y escrita",
+   "activo": false,
+   "orden": 3
+  },
+  {
+   "id": "sc-cul",
+   "nombre": "Break Cultural",
+   "activo": true,
+   "orden": 5
+  },
+  {
+   "id": "sc-esp",
+   "nombre": "Espacios y tecnología",
+   "activo": true,
+   "orden": 4
+  },
+  {
+   "id": "sc-for",
+   "nombre": "Servicios de formación",
+   "activo": true,
+   "orden": 2
+  }
+ ],
+ "servicios": [
+  {
+   "id": "s-alfin",
+   "nombre": "Alfabetización informacional",
+   "categoriaId": "sc-for",
+   "activo": false
+  },
+  {
+   "id": "s-asinv",
+   "nombre": "Asesorías de investigación",
+   "categoriaId": "sc-for",
+   "activo": false
+  },
+  {
+   "id": "s-atencion",
+   "nombre": "Atención al usuario",
+   "categoriaId": "sc-bib",
+   "activo": true
+  },
+  {
+   "id": "s-break",
+   "nombre": "Break Cultural",
+   "categoriaId": "sc-cul",
+   "activo": false
+  },
+  {
+   "id": "s-capbd",
+   "nombre": "Capacitación en bases de datos",
+   "categoriaId": "sc-for",
+   "activo": false
+  },
+  {
+   "id": "s-catalogo",
+   "nombre": "Consulta del catálogo",
+   "categoriaId": "sc-bib",
+   "activo": true
+  },
+  {
+   "id": "s-clubes",
+   "nombre": "Clubes y encuentros de lectura",
+   "categoriaId": "sc-cul",
+   "activo": false
+  },
+  {
+   "id": "s-coe-acomp",
+   "nombre": "Acompañamiento académico",
+   "categoriaId": "sc-coe",
+   "activo": false
+  },
+  {
+   "id": "s-coe-act",
+   "nombre": "Actividades de lectura y escritura",
+   "categoriaId": "sc-coe",
+   "activo": false
+  },
+  {
+   "id": "s-coe-ase",
+   "nombre": "Asesorías de comunicación oral y escrita",
+   "categoriaId": "sc-coe",
+   "activo": false
+  },
+  {
+   "id": "s-cubiculos",
+   "nombre": "Cubículos individuales",
+   "categoriaId": "sc-esp",
+   "activo": true
+  },
+  {
+   "id": "s-culturales",
+   "nombre": "Actividades culturales",
+   "categoriaId": "sc-cul",
+   "activo": false
+  },
+  {
+   "id": "s-devol",
+   "nombre": "Devoluciones",
+   "categoriaId": "sc-bib",
+   "activo": true
+  },
+  {
+   "id": "s-digicampus",
+   "nombre": "Sala Digicampus",
+   "categoriaId": "sc-esp",
+   "activo": true
+  },
+  {
+   "id": "s-digital",
+   "nombre": "Recursos digitales y bases de datos",
+   "categoriaId": "sc-bib",
+   "activo": true
+  },
+  {
+   "id": "s-equipos",
+   "nombre": "Computadores",
+   "categoriaId": "sc-esp",
+   "activo": true
+  },
+  {
+   "id": "s-espacios",
+   "nombre": "Espacios de aprendizaje",
+   "categoriaId": "sc-esp",
+   "activo": false
+  },
+  {
+   "id": "s-familia",
+   "nombre": "Familia que Lee",
+   "categoriaId": "sc-cul",
+   "activo": true
+  },
+  {
+   "id": "s-formacion",
+   "nombre": "Formación de usuarios",
+   "categoriaId": "sc-for",
+   "activo": false
+  },
+  {
+   "id": "s-inter",
+   "nombre": "Préstamo interbibliotecario",
+   "categoriaId": "sc-bib",
+   "activo": true
+  },
+  {
+   "id": "s-mercados",
+   "nombre": "Curso autogestionado: Herramientas para estudios de mercados y exportaciones",
+   "categoriaId": "sc-for",
+   "activo": true
+  },
+  {
+   "id": "s-paz",
+   "nombre": "Paz y salvo",
+   "categoriaId": "sc-bib",
+   "activo": true
+  },
+  {
+   "id": "s-piloso",
+   "nombre": "Curso Piloso (Alfabetización Informacional)",
+   "categoriaId": "sc-for",
+   "activo": true
+  },
+  {
+   "id": "s-prestamo",
+   "nombre": "Préstamo de material bibliográfico",
+   "categoriaId": "sc-bib",
+   "activo": true
+  },
+  {
+   "id": "s-renov",
+   "nombre": "Renovaciones",
+   "categoriaId": "sc-bib",
+   "activo": true
+  },
+  {
+   "id": "s-salas",
+   "nombre": "Sala de estudio en grupo",
+   "categoriaId": "sc-esp",
+   "activo": true
+  },
+  {
+   "id": "s-visitas",
+   "nombre": "Visitas guiadas",
+   "categoriaId": "sc-for",
+   "activo": true
+  },
+  {
+   "id": "s-bdneg",
+   "nombre": "Bases de datos para negocios: EMIS, Euromonitor y Legiscomex",
+   "categoriaId": "sc-for",
+   "activo": true
+  },
+  {
+   "id": "s-bdia",
+   "nombre": "Estrategias de búsqueda en bases de datos potenciadas con IA",
+   "categoriaId": "sc-for",
+   "activo": true
+  },
+  {
+   "id": "s-apa",
+   "nombre": "Aplicando el estilo APA en un documento académico",
+   "categoriaId": "sc-for",
+   "activo": true
+  },
+  {
+   "id": "s-riaa",
+   "nombre": "RIAA: ruta de investigación asistida por inteligencia artificial",
+   "categoriaId": "sc-for",
+   "activo": true
+  },
+  {
+   "id": "s-cajaia",
+   "nombre": "Caja de herramientas IA para la investigación",
+   "categoriaId": "sc-for",
+   "activo": true
+  },
+  {
+   "id": "s-gestores",
+   "nombre": "Gestores bibliográficos",
+   "categoriaId": "sc-for",
+   "activo": true
+  },
+  {
+   "id": "s-estarte",
+   "nombre": "Búsqueda especializada y estado del arte",
+   "categoriaId": "sc-for",
+   "activo": true
+  },
+  {
+   "id": "s-asebus",
+   "nombre": "Asesoría personalizada en búsqueda de información",
+   "categoriaId": "sc-for",
+   "activo": true
+  },
+  {
+   "id": "s-drtesis",
+   "nombre": "Curso autogestionado: Curso Dr. Tesis",
+   "categoriaId": "sc-for",
+   "activo": true
+  },
+  {
+   "id": "s-lectura",
+   "nombre": "Sala de lectura",
+   "categoriaId": "sc-esp",
+   "activo": true
+  },
+  {
+   "id": "s-ipad",
+   "nombre": "iPad",
+   "categoriaId": "sc-esp",
+   "activo": true
+  },
+  {
+   "id": "s-gamer",
+   "nombre": "Zona de videojuegos",
+   "categoriaId": "sc-esp",
+   "activo": true
+  },
+  {
+   "id": "s-zav",
+   "nombre": "Zona audiovisual",
+   "categoriaId": "sc-esp",
+   "activo": true
+  },
+  {
+   "id": "s-cine",
+   "nombre": "Zona de películas",
+   "categoriaId": "sc-esp",
+   "activo": true
+  },
+  {
+   "id": "s-astrokids",
+   "nombre": "Club de lectura Astro Kids",
+   "categoriaId": "sc-cul",
+   "activo": true
+  },
+  {
+   "id": "s-catarsis",
+   "nombre": "Club de lectura Catarsis",
+   "categoriaId": "sc-cul",
+   "activo": true
+  },
+  {
+   "id": "s-prisma",
+   "nombre": "Club Prisma",
+   "categoriaId": "sc-cul",
+   "activo": true
+  },
+  {
+   "id": "s-relatos",
+   "nombre": "Club de lectura Relatos",
+   "categoriaId": "sc-cul",
+   "activo": true
+  }
+ ],
+ "xcfg": {
+  "correoCRAI": "crai@uao.edu.co",
+  "urlPublica": "https://claude.ai/artifact/6yThw1JHbXWktPi4c4AULZ",
+  "positivos": [
+   4,
+   5
+  ],
+  "niveles": [
+   {
+    "correo": "",
+    "horas": null,
+    "nombre": "Personal CRAI"
+   },
+   {
+    "correo": "",
+    "horas": null,
+    "nombre": "Coordinación CRAI"
+   },
+   {
+    "correo": "",
+    "horas": null,
+    "nombre": "Dependencia institucional"
+   }
+  ],
+  "causasHardware": [
+   "No enciende",
+   "La pantalla no da imagen o se ve mal",
+   "El teclado no funciona",
+   "El mouse no funciona",
+   "Los puertos USB no reconocen dispositivos",
+   "No hay sonido o no funcionan los audífonos",
+   "Se apaga o se reinicia solo",
+   "Hace ruido o se recalienta",
+   "Cámara o micrófono no funcionan",
+   "Daño físico visible (cables, piezas sueltas)"
+  ],
+  "causasSoftware": [
+   "No permite iniciar sesión",
+   "No hay conexión a internet",
+   "Un programa no abre o no está instalado",
+   "El equipo está muy lento",
+   "Aparecen mensajes de error o posible virus",
+   "No permite imprimir",
+   "El sistema operativo no carga",
+   "El navegador presenta fallas"
+  ],
+  "correoEstado": "no_configurado",
+  "correoSoporte": ""
+ },
+ "programasCol": 75
+}

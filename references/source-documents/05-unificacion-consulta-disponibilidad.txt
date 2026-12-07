@@ -1,0 +1,274 @@
+# CRAI Reserva UAO — Unificación funcional y visual de la consulta de disponibilidad
+
+## 1. Contexto y objetivo
+
+Continuaremos trabajando sobre la aplicación CRAI Reserva UAO que ya tenemos desarrollada.
+
+Actualmente contamos con una estructura funcional, identidad visual definida, ilustraciones propias, catálogo de espacios, reglas de negocio y un sistema de reservas operativo.
+
+No quiero reconstruir la aplicación ni perder los avances existentes.
+
+Hemos realizado una evaluación externa de las propuestas actuales de UI/UX y construido un prototipo funcional de referencia que plantea una experiencia unificada de consulta, disponibilidad y selección de espacios.
+
+El objetivo es incorporar las mejoras del prototipo dentro de la aplicación existente, aprovechando los componentes, estilos, datos y funcionalidades que ya tenemos.
+
+Trabajaremos mediante Spec-Driven Development incremental, evitando modificaciones innecesarias y regresiones funcionales.
+
+## 2. Roles que debes asumir
+
+Trabaja desde las siguientes perspectivas:
+
+- Senior Product Designer.
+- Senior UX/UI Designer.
+- Especialista en arquitectura de información.
+- Senior Frontend Developer.
+- Especialista en accesibilidad digital.
+- Arquitecto de software.
+- Business Analyst.
+- QA Engineer.
+
+Debes ser crítico, analítico y no complaciente.
+
+Cuestiona las decisiones que generen duplicidad, sobrecarga visual, inconsistencias o dificultades de interacción.
+
+No realices cambios únicamente porque una interfaz pueda parecer más moderna.
+
+## 3. Alcance de esta intervención
+
+Nos enfocaremos exclusivamente en:
+
+- Consulta de disponibilidad desde la página principal.
+- Presentación de resultados de búsqueda.
+- Selección de espacios y recursos.
+- Vista de disponibilidad mediante grilla horaria.
+- Accesos rápidos a los tipos de espacios.
+- Transición hacia el proceso de reserva existente.
+- Presentación de los compromisos de uso dentro de este recorrido.
+
+No modificar otros módulos como administración, PQRSF, encuestas, experiencia del usuario, autenticación, mantenimiento o gestión de usuarios, salvo que exista una dependencia estrictamente necesaria que deba documentarse previamente.
+
+## 4. Principio fundamental de diseño
+
+Debemos manejar:
+
+**Múltiples puntos de entrada, una única experiencia de búsqueda, dos representaciones de disponibilidad y un único proceso de reserva.**
+
+Los usuarios podrán comenzar desde:
+
+1. El buscador de la página principal.
+2. El catálogo de espacios.
+3. El botón «Reservar espacio» y sus accesos rápidos.
+
+Estos accesos deben converger en el mismo flujo funcional.
+
+No crear sistemas independientes de búsqueda o reserva.
+
+## 5. Aprovechamiento del trabajo existente
+
+Antes de implementar, inspecciona la aplicación actual y determina:
+
+- Qué componentes pueden reutilizarse directamente.
+- Qué componentes requieren ajustes visuales.
+- Qué funcionalidades están duplicadas.
+- Cómo se gestiona actualmente el estado de búsqueda.
+- Cómo se consulta la disponibilidad.
+- Cómo se representan las franjas horarias.
+- Cómo se aplican las restricciones por tipo de espacio.
+- Cómo se seleccionan los recursos.
+- Cómo se registran los compromisos de uso.
+- Cómo se confirma una reserva.
+
+Conserva los elementos funcionales que ya cumplen correctamente su objetivo.
+
+No reemplaces servicios reales por simulaciones del prototipo.
+
+El prototipo adjunto contiene datos simulados para demostrar la interacción. La implementación debe utilizar los datos y mecanismos existentes en nuestra plataforma.
+
+## 6. Página principal
+
+Conserva la propuesta visual de bienvenida que ya tenemos, incluyendo:
+
+- Logotipo institucional original.
+- Identidad visual UAO y CRAI.
+- Ilustraciones existentes.
+- Concepto creativo.
+- Tipografía.
+- Colores institucionales.
+- Estilo general de navegación.
+
+No reconstruyas ni sustituyas arbitrariamente estos elementos.
+
+El buscador debe mantener una posición prioritaria dentro de la página principal.
+
+Debe incluir:
+
+- Fecha.
+- Hora inicial.
+- Hora final.
+- Cantidad de personas.
+- Tipo de espacio.
+
+Los filtros secundarios deben poder desplegarse cuando el usuario los necesite:
+
+- Piso.
+- Equipamiento.
+- Características del espacio.
+- Accesibilidad, cuando exista información real disponible.
+
+Evita sobrecargar la interfaz inicial.
+
+El botón principal debe ser «Buscar espacios disponibles» o una variante equivalente que comunique claramente su propósito.
+
+## 7. Resultados de búsqueda unificados
+
+Este es el componente principal que debemos mejorar.
+
+La propuesta anterior de resultados agrupados con ilustraciones grandes y múltiples tarjetas individuales fue rechazada por los usuarios.
+
+No debemos reproducir esa misma interfaz con ajustes superficiales.
+
+La nueva propuesta debe presentar:
+
+### Resumen de búsqueda
+
+Mostrar claramente:
+
+- Fecha consultada.
+- Hora inicial y final.
+- Cantidad de personas.
+- Tipo de espacio.
+- Filtros activos.
+
+El usuario debe poder modificar estos criterios sin regresar a la página principal ni perder el contexto.
+
+### Indicadores de disponibilidad
+
+Mostrar cifras contextualizadas según la consulta:
+
+- Recursos disponibles.
+- Recursos ocupados o pendientes.
+- Recursos no operativos, según corresponda.
+
+Estas cifras deben obtenerse de los datos reales.
+
+No mostrar cantidades sin indicar a qué fecha, horario y conjunto de recursos corresponden.
+
+### Categorías
+
+Conserva la clasificación existente:
+
+- Todos.
+- Salas.
+- Uso individual.
+- Capacitaciones.
+- Zonas de entretenimiento.
+
+La selección de una categoría debe actualizar la presentación de resultados sin reiniciar la búsqueda.
+
+### Agrupación de recursos
+
+Presentar una fila o tarjeta compacta por tipo de espacio.
+
+Cada agrupación debe incluir:
+
+- Nombre.
+- Piso.
+- Capacidad.
+- Duración máxima de reserva.
+- Características relevantes.
+- Cantidad disponible respecto al total correspondiente.
+- Indicación de aprobación previa, si aplica.
+- Acción principal de selección.
+
+Los tipos con múltiples recursos deben permitir una expansión progresiva.
+
+Ejemplo:
+
+Computadores  
+Piso 2 · Una persona por equipo  
+12 de 40 disponibles  
+[Ver 12 computadores]
+
+Al desplegar, mostrar los computadores disponibles mediante una distribución compacta y claramente identificable.
+
+No mostrar los 40 computadores simultáneamente de forma predeterminada.
+
+Para categorías con un único recurso disponible, permitir seleccionarlo directamente sin introducir una expansión innecesaria.
+
+## 8. Disponibilidad y relevancia
+
+Por defecto, mostrar los espacios que satisfacen completamente la consulta del usuario.
+
+Incluir la opción:
+
+«Mostrar solo espacios disponibles».
+
+Cuando se desactive, permitir consultar los demás recursos y sus estados.
+
+Los espacios ocupados, en mantenimiento, bloqueados o pendientes no deben tener el mismo protagonismo visual que aquellos que el usuario puede reservar.
+
+Si el usuario solicita un espacio durante dos horas, no debe presentarse como disponible un recurso que únicamente esté libre durante una parte del horario.
+
+Si no existen resultados, ofrecer alternativas reales:
+
+- Cambiar el horario.
+- Consultar disponibilidad durante el resto del día.
+- Cambiar el tipo de espacio.
+- Modificar los filtros.
+- Consultar otros recursos compatibles.
+
+No inventar alternativas que incumplan las restricciones existentes.
+
+## 9. Vista de horario
+
+Conserva la grilla horaria funcional que ya tenemos.
+
+No construyas otro calendario independiente.
+
+La grilla debe integrarse como una segunda representación de los resultados, mediante un selector:
+
+[Espacios disponibles] [Horario del día]
+
+Al cambiar de vista:
+
+- Conservar fecha.
+- Conservar horario.
+- Conservar cantidad de personas.
+- Conservar filtros.
+- Conservar categoría activa.
+- Conservar el recurso seleccionado, cuando siga siendo válido.
+- Mantener la disponibilidad sincronizada.
+
+La grilla debe permitir consultar franjas horarias alternativas y seleccionar un recurso.
+
+Cuando el usuario pulse una franja, verificar que el recurso esté disponible durante la duración solicitada, no únicamente durante los 15 minutos seleccionados.
+
+Mantén la granularidad real de 15 minutos y las reglas actuales del sistema.
+
+En escritorio, mantener visibles los encabezados horarios y los identificadores de los recursos durante el desplazamiento.
+
+En celulares, implementar una presentación funcional mediante desplazamiento interno o una representación horaria equivalente y accesible.
+
+Evita que las horas pasadas ocupen innecesariamente la atención del usuario.
+
+## 10. Acceso rápido mediante «Reservar espacio»
+
+Conserva el botón principal de acceso rápido, pero simplifica su menú.
+
+El menú puede agrupar los espacios por piso, utilizando los nombres y categorías reales del catálogo.
+
+Al seleccionar un tipo de espacio:
+
+- Cargar ese tipo en el buscador unificado.
+- Conservar los criterios compatibles.
+- Solicitar únicamente la información que todavía sea necesaria.
+- Permitir modificar fecha, horario y personas.
+- Mostrar los resultados correspondientes.
+
+No iniciar un proceso independiente de reserva.
+
+No solicitar nuevamente datos que el usuario ya haya ingresado.
+
+No ajustar silenciosamente una duración elegida por el usuario. Si el tipo seleccionado tiene restricciones incompatibles, informar y solicitar el ajuste correspondiente.
+
+## 11. Selección de un

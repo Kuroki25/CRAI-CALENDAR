@@ -1,0 +1,72 @@
+# CRAI Reserva UAO · Contexto de ingeniería
+
+Repositorio de conocimiento para continuar el desarrollo de **CRAI Reserva**, la plataforma de reservas y experiencia del usuario del CRAI-Biblioteca de la Universidad Autónoma de Occidente. Usa Spec-Driven Development (SDD) con personas y agentes de IA (Claude Code u otros).
+
+No contiene una aplicación nueva. Preserva el prototipo existente (`references/`) y convierte lo aprendido en documentación, especificaciones e instrucciones verificables. Corte: **2026-12-04**.
+
+## Por dónde empezar
+
+| Si eres… | Lee |
+|---|---|
+| Agente de IA | `CLAUDE.md` (se carga solo en Claude Code) y luego lo que indique según la tarea |
+| Persona nueva en el proyecto | Este README → [docs/product/product-context.md](docs/product/product-context.md) → [docs/product/project-status.md](docs/product/project-status.md) → [docs/handoff/progress.md](docs/handoff/progress.md) |
+| Equipo CRAI (decisiones) | [docs/handoff/open-questions.md](docs/handoff/open-questions.md) y [docs/product/product-decisions.md](docs/product/product-decisions.md) |
+| TI UAO | [docs/engineering/migration-strategy.md](docs/engineering/migration-strategy.md), [docs/engineering/security.md](docs/engineering/security.md), [docs/architecture/data-model.md](docs/architecture/data-model.md) |
+
+## Estructura
+
+```
+CLAUDE.md                      punto de entrada para agentes (< 200 líneas)
+README.md                      este archivo
+docs/
+  product/                     negocio, producto, alcance, reglas (BR), decisiones (PDR), estado (F)
+  design/                      identidad, tokens, pautas UX, flujos, componentes
+  architecture/                arquitectura actual, dominio, datos, estado compartido, ADR
+  engineering/                 flujo SDD, migración, seguridad, pruebas
+  handoff/                     inventario del prototipo, fuentes, preguntas, progreso
+specs/
+  constitution.md              principios del proyecto
+  001-unified-availability/    spec de la consulta unificada (spec, plan, tasks, AC, TC)
+.claude/
+  rules/                       reglas para agentes (algunas limitadas por ruta)
+  skills/                      7 procedimientos reutilizables (create-spec … prepare-handoff)
+  agents/                      5 subagentes especializados
+references/                    originales sin modificar (ver references/README.md)
+```
+
+## Estado en una frase
+
+El prototipo funciona y está publicado (plataforma estable, demo, prototipo y paquete) con todo lo pedido hasta el 2026-12-04. **No es producción institucional.** El stack de producción, la integración con TI y varias decisiones del CRAI están pendientes ([open-questions](docs/handoff/open-questions.md)).
+
+## Agentes, skills y automatizaciones
+
+**Subagentes:**
+- `product-analyst`
+- `software-architect` (incluye backend y datos, porque aún no hay backend propio)
+- `frontend-ux`
+- `security-reviewer` (solo lectura)
+- `qa-verifier` (independiente de quien implementa)
+
+No se crearon agentes de backend ni de datos por separado para no duplicar responsabilidades sin código que los justifique.
+
+**Skills:**
+- `create-spec` → `plan-feature` → `implement-feature` (solo a pedido explícito) → `verify-feature`;
+- `review-ui-ux` y `update-context` en cualquier momento;
+- `prepare-handoff` al cerrar sesión.
+
+**No configurados a propósito.** Ninguno tiene hoy una dependencia real que lo justifique.
+
+| Elemento | Cuándo aportaría valor | Qué necesita |
+|---|---|---|
+| Hooks (por ejemplo, ejecutar la regresión al editar `*.js`) | Cuando exista una suite de pruebas versionada (TD-011) | `package.json` y comandos de prueba reales |
+| MCP de base de datos | Cuando exista el PostgreSQL de la UAO | Credenciales de solo lectura entregadas por TI |
+| MCP de correo | Para probar el worker de notificaciones | SMTP o Graph autorizados (Q-007) |
+| Configuración de permisos (`settings.json`) | Cuando haya un repositorio de código con comandos | Lista de comandos permitidos |
+
+## Limitaciones conocidas de este paquete
+
+Detalle en [docs/handoff/source-map.md](docs/handoff/source-map.md#fuentes-no-disponibles):
+- historial verbatim de los días 2 y 3 de diciembre no disponible;
+- especificación de unificación truncada en la §11;
+- sin capturas de LibCal, hoja de ruta ni video;
+- documentación oficial de Anthropic no consultada en línea, porque la búsqueda web no estaba habilitada: validar el formato de `.claude/` contra la documentación vigente de Claude Code.

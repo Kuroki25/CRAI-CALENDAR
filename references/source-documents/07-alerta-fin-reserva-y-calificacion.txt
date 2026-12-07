@@ -1,0 +1,189 @@
+PROMPT PARA CLAUDE: ALERTA DE FINALIZACIÓN DE RESERVA Y CALIFICACIÓN DEL SERVICIO CRAI
+
+Actúa como un desarrollador web senior, experto en UX/UI, experiencia de usuario y desarrollo de sistemas de reservas.
+
+Necesito que analices el proyecto actual del sitio web del CRAI e implementes dos funcionalidades nuevas:
+
+Una alarma automática que notifique al usuario cuando falten 10 minutos para terminar su reserva.
+Una ventana de evaluación para que el usuario califique el servicio y su experiencia después de utilizar el espacio.
+
+IMPORTANTE: Implementa estas funcionalidades directamente en el proyecto existente, respetando su arquitectura, diseño e identidad institucional.
+
+1. ALERTA AUTOMÁTICA: FALTAN 10 MINUTOS
+
+Implementar un sistema de notificaciones que identifique automáticamente la hora de finalización de cada reserva.
+
+Funcionamiento:
+
+El sistema debe consultar la hora de finalización de la reserva activa.
+Calcular automáticamente cuándo faltan 10 minutos para finalizar.
+Mostrar una alerta emergente al usuario cuando se alcance ese momento.
+La alerta debe aparecer sin que el usuario tenga que actualizar la página.
+Debe funcionar en computadores, tabletas y dispositivos móviles.
+
+Contenido de la alerta:
+
+Título: ¡Tu reserva está por finalizar!
+
+Mensaje:
+
+"Te informamos que faltan 10 minutos para finalizar tu reserva en el CRAI. Te invitamos a organizar tus actividades, guardar tus elementos personales y dejar el espacio limpio y ordenado para los siguientes usuarios."
+
+Botones:
+
+"Entendido".
+"Finalizar mi uso".
+
+Incluir un ícono de reloj o alarma y una cuenta regresiva visual que indique el tiempo restante.
+
+2. COMPORTAMIENTO DE LA ALARMA
+
+La notificación debe cumplir las siguientes condiciones:
+
+Activarse exactamente 10 minutos antes de finalizar la reserva.
+Mostrarse una sola vez por reserva.
+Identificar correctamente al usuario y su reserva activa.
+No activarse para reservas canceladas.
+No activarse si el usuario ya finalizó su uso.
+Si el usuario ingresa al sistema cuando ya faltan menos de 10 minutos, mostrar la alerta inmediatamente.
+Si la reserva termina, detener cualquier temporizador asociado.
+Evitar que se generen notificaciones duplicadas.
+Sincronizar el temporizador con la hora real del servidor para evitar errores por diferencias en los relojes de los dispositivos.
+
+Cuando sea técnicamente posible, implementar notificaciones del navegador como complemento, respetando los permisos del usuario. La alerta dentro del sitio debe seguir funcionando aunque no se concedan esos permisos.
+
+3. ENCUESTA DE SATISFACCIÓN DEL SERVICIO
+
+Cuando termine el horario de la reserva, mostrar automáticamente una ventana emergente invitando al usuario a evaluar su experiencia en el CRAI.
+
+Título:
+
+¿Cómo fue tu experiencia en el CRAI?
+
+Mensaje:
+
+"Tu opinión es muy importante para nosotros. Ayúdanos a mejorar nuestros espacios y servicios calificando tu experiencia."
+
+Sistema de calificación
+
+Implementar una escala de 1 a 5 estrellas:
+
+⭐ 1 estrella: Muy insatisfecho.
+⭐⭐ 2 estrellas: Insatisfecho.
+⭐⭐⭐ 3 estrellas: Aceptable.
+⭐⭐⭐⭐ 4 estrellas: Satisfecho.
+⭐⭐⭐⭐⭐ 5 estrellas: Muy satisfecho.
+
+Permitir que el usuario seleccione una calificación visualmente mediante estrellas interactivas.
+
+Preguntas complementarias
+
+Incluir las siguientes preguntas:
+
+¿Cómo calificarías el estado y la limpieza del espacio?
+¿Cómo fue la atención recibida por parte del personal del CRAI?
+¿El espacio y los recursos tecnológicos cumplieron tus expectativas?
+¿Recomendarías el CRAI a otros usuarios?
+
+Permitir responder mediante opciones de selección sencillas.
+
+Comentarios adicionales
+
+Agregar un campo de texto con el mensaje:
+
+"Cuéntanos qué podemos mejorar o qué fue lo que más te gustó de tu experiencia."
+
+Este campo debe ser opcional.
+
+Botones de la encuesta
+"Enviar calificación".
+"Recordarme más tarde" (si la arquitectura del sistema permite conservar la encuesta pendiente).
+
+Mostrar un mensaje de confirmación después del envío:
+
+"¡Gracias por tu opinión! Tu evaluación nos ayuda a mejorar continuamente los servicios del CRAI."
+
+4. ALMACENAMIENTO Y ADMINISTRACIÓN DE LAS EVALUACIONES
+
+Es importante que las calificaciones no sean solamente visuales.
+
+Implementar el almacenamiento de las respuestas en la base de datos existente, asociando cada evaluación con:
+
+Identificador de la reserva.
+Identificador del usuario.
+Espacio reservado.
+Fecha de la reserva.
+Calificación general.
+Calificación de limpieza.
+Calificación de atención.
+Calificación de recursos tecnológicos.
+Recomendación del servicio.
+Comentarios.
+Fecha y hora del envío.
+
+Cada reserva debe permitir una sola evaluación enviada, evitando duplicados.
+
+Si el proyecto cuenta con un panel administrativo, integrar las evaluaciones para que el personal autorizado del CRAI pueda consultar los resultados.
+
+5. DISEÑO VISUAL Y EXPERIENCIA DE USUARIO
+
+Mantener la identidad visual actual del CRAI.
+
+Para la alerta:
+
+Utilizar colores de advertencia, como amarillo o naranja.
+Incorporar un ícono de reloj.
+Mostrar claramente los 10 minutos restantes.
+Utilizar una ventana modal moderna y visible.
+
+Para la encuesta:
+
+Utilizar un diseño amigable e intuitivo.
+Incorporar estrellas grandes e interactivas.
+Usar colores institucionales.
+Adaptar la interfaz a celulares y computadores.
+Evitar formularios extensos y complicados.
+6. FLUJO COMPLETO DEL SISTEMA
+
+El funcionamiento debe ser el siguiente:
+
+El usuario realiza una reserva.
+El sistema registra la fecha y hora de inicio y finalización.
+El usuario utiliza el espacio reservado.
+Cuando faltan 10 minutos, aparece automáticamente la alarma.
+El usuario recibe el aviso y organiza la entrega del espacio.
+Al finalizar el horario de reserva, el sistema muestra la encuesta de satisfacción.
+El usuario califica el servicio.
+La evaluación se almacena en la base de datos.
+El personal autorizado puede consultar los resultados.
+7. CONSIDERACIONES TÉCNICAS
+
+Antes de desarrollar, analiza:
+
+La tecnología utilizada en el sitio web.
+El funcionamiento actual del sistema de reservas.
+La estructura de la base de datos.
+El manejo de sesiones y usuarios.
+Los componentes de notificaciones existentes.
+La posibilidad de implementar temporizadores y notificaciones automáticas.
+
+No reemplaces funcionalidades existentes ni alteres el proceso actual de reservas.
+
+Implementa la solución utilizando la arquitectura y tecnologías que ya tiene el proyecto.
+
+Asegúrate de que las alertas funcionen correctamente incluso cuando el usuario navegue entre diferentes secciones del sitio.
+
+Si se requiere funcionamiento cuando el navegador está cerrado, evalúa una solución compatible con el proyecto, como notificaciones push y un servicio de notificaciones en el servidor.
+
+8. RESULTADO ESPERADO
+
+Quiero que implementes directamente ambas funcionalidades en el sitio web del CRAI:
+
+Alarma automática 10 minutos antes de finalizar la reserva.
+Encuesta de satisfacción al finalizar la reserva.
+Almacenamiento de las evaluaciones.
+Consulta administrativa de resultados, si existe un panel de administración.
+
+Realiza pruebas para verificar que las alertas se activen en el momento correcto, que no se repitan y que las evaluaciones queden guardadas correctamente.
+
+No me entregues únicamente una propuesta: desarrolla e integra las funcionalidades en el proyecto existente.

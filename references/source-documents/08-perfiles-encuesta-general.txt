@@ -1,0 +1,320 @@
+1. Tipos de usuarios y campos de la encuesta
+Tipo de usuario
+
+Campo que debe habilitarse
+
+Estudiante
+
+Programa académico
+
+Profesor
+
+Facultad / Instituto de Idiomas
+
+Administrativo
+
+Dependencia
+
+Egresado
+
+Programa académico
+
+Invitado
+
+Visitante
+
+Investigador
+
+Facultad / Instituto de Idiomas
+
+Funcionamiento recomendado: utilizar un campo desplegable dinámico. Primero se selecciona el tipo de usuario y después aparece el campo correspondiente.
+
+2. Listado único de programas académicos
+He consolidado los programas de todos los listados, eliminando duplicados exactos y organizándolos por nivel de formación.
+
+Listado
+depurado
+ 136 opciones únicas
+
+A. Programas de pregrado
+Profesional universitario
+
+Administración
+
+Administración Ambiental
+
+Administración de Empresas
+
+Arquitectura
+
+Cine
+
+Cine y Comunicación Digital
+
+Comunicación Publicitaria
+
+Comunicación Social - Periodismo
+
+Contaduría Pública
+
+Contaduría Pública y Finanzas
+
+Derecho
+
+Diseño
+
+Diseño de la Comunicación Gráfica
+
+Diseño Industrial
+
+Economía
+
+Ingeniería Ambiental
+
+Ingeniería Biomédica
+
+Ingeniería de Datos e Inteligencia Artificial
+
+Ingeniería de Manufactura
+
+Ingeniería Eléctrica
+
+Ingeniería Electrónica y Telecomunicaciones
+
+Ingeniería Industrial
+
+Ingeniería Informática
+
+Ingeniería Mecánica
+
+Ingeniería Mecatrónica
+
+Ingeniería Multimedia
+
+Mercadeo Global
+
+Mercadeo y Negocios Internacionales
+
+Narrativas y Entretenimiento Digital
+
+Psicología
+
+Publicidad en Medios Digitales
+
+Tecnologías
+
+Tecnología en Contabilidad y Finanzas
+
+Tecnología en Diseño de Aplicaciones Móviles y Web
+
+Tecnología en Gestión Administrativa
+
+Tecnología en Gestión Ambiental y Turística
+
+Tecnología en Gestión Contable y de Costos
+
+Tecnología en Gestión Empresarial
+
+Tecnología en Informática Forense
+
+Tecnología en Logística
+
+Tecnología en Mercadeo y Ventas
+
+Tecnología en Procesos Agroindustriales
+
+Tecnología en Sistemas Electrónicos y de Automatización
+
+B. Especializaciones
+Especialización en Analítica de Big Data
+
+Especialización en Animación 3D para Entornos Transmedia
+
+Especialización en Argumentación Jurídica
+
+Especialización en Ciberseguridad
+
+Especialización en Comercio Exterior
+
+Especialización en Comunicación Estratégica
+
+Especialización en Comunicación Estratégica de Marca en Entornos Digitales
+
+Especialización en Comunicación Organizacional
+
+Especialización en Comunicación y Periodismo Digital
+
+Especialización en Derechos Humanos y Territorios
+
+Especialización en Diseño de Empaques
+
+Especialización en Diseño Publicitario en Contenidos Digitales
+
+Especialización en Economía Circular
+
+Especialización en Educación y Comunicación Ambiental
+
+Especialización en Eficiencia Energética
+
+Especialización en Energías Renovables
+
+Especialización en Escritura Creativa en Nuevos Medios
+
+Especialización en Estrategia Publicitaria de Marca en Entornos Digitales
+
+Especialización en Estrategias de Comunicación Transmedia
+
+Especialización en Finanzas
+
+Especialización en Gerencia de Mantenimiento y Confiabilidad
+
+Especialización en Gerencia de Negocios Digitales
+
+Especialización en Gerencia de Productividad e Innovación
+
+Especialización en Gerencia de Proyectos
+
+Especialización en Gerencia del Talento Humano
+
+Especialización en Gerencia Tributaria
+
+Especialización en Gestión Ambiental
+
+Especialización en Gestión Ambiental de Zonas Costeras
+
+Especialización en Gestión de Normas Internacionales de Información Financiera
+
+Especialización en Ingeniería Clínica
+
+Especialización en Innovación Educativa y Tecnologías
+
+Especialización en Inteligencia Artificial
+
+Especialización en Inteligencia de Negocios con Énfasis en Big Data
+
+Especialización en Interculturalidad y Estudios de Género
+
+Especialización en Internet de las Cosas (IoT)
+
+Especialización en Logística
+
+Especialización en Mercadeo
+
+Especialización en Periodismo Deportivo
+
+Especialización en Productos y Servicios Financieros
+
+Especialización en Seguridad Informática
+
+Especialización en Seguridad y Salud en el Trabajo
+
+Especialización en Telemática
+
+C. Maestrías
+Maestría en Administración de Empresas - MBA
+
+Maestría en Ciencias Ambientales
+
+Maestría en Comunicación Digital
+
+Maestría en Estudios Culturales
+
+Maestría en Gerencia de Ingeniería
+
+Maestría en Gestión Ambiental y Desarrollo Sostenible
+
+Maestría en Ingeniería de Desarrollo de Productos
+
+Maestría en Inteligencia Artificial y Ciencia de Datos
+
+Maestría en Logística Integral
+
+Maestría en Mercadeo Estratégico
+
+Maestría en Seguridad y Salud en el Trabajo
+
+Maestría en Sistemas Energéticos
+
+D. Doctorados
+Doctorado en Regiones Sostenibles
+
+Doctorado en Sostenibilidad
+
+Nota: Se eliminaron las opciones repetidas. Se conservaron nombres diferentes aunque puedan pertenecer a áreas académicas similares. La clasificación debe validarse con el catálogo institucional vigente antes de publicarla.
+
+3. Dependencias para usuarios administrativos
+25 opciones únicas
+Asesoría Jurídica
+
+Bienestar Universitario
+
+Centro de Innovación TIC
+
+Centro de Innovación y Emprendimiento
+
+Centro de Producción de Medios Audiovisuales
+
+CRAI - Centro de Recursos para el Aprendizaje y la Investigación
+
+Contraloría
+
+Departamento de Comunicaciones
+
+Departamento de Relaciones con Egresados
+
+Departamento de Extensión
+
+Departamento de Gestión Humana
+
+Departamento de Planeación y Efectividad Institucional
+
+Departamento de Registro Académico
+
+Departamento de Tecnologías de Información
+
+Dirección del Campus
+
+Dirección Financiera
+
+Facultad de Administración
+
+Facultad de Arquitectura, Urbanismo y Diseño
+
+Facultad de Comunicación Social, Humanidades y Artes
+
+Facultad de Ingeniería y Ciencias Básicas
+
+Gerencia de la Comunidad
+
+Instituto de Estudios para la Sostenibilidad
+
+Instituto de Idiomas
+
+Programa de Articulación con la Educación Media
+
+Rectoría
+
+Secretaría General
+
+Vicerrectoría Académica
+
+Vicerrectoría Administrativa y Financiera
+
+Vicerrectoría de Investigaciones, Innovación y Emprendimiento
+
+4. Facultad / Instituto de Idiomas
+6 opciones únicas
+Bienestar Universitario
+
+Facultad de Arquitectura, Urbanismo y Diseño
+
+Facultad de Ciencias Empresariales y Jurídicas
+
+Facultad de Comunicación Social, Humanidades y Artes
+
+Facultad de Ingeniería y Ciencias Básicas
+
+Instituto de Idiomas
+
+5. Perfil de invitado
+- Visitante
