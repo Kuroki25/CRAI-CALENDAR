@@ -76,6 +76,7 @@ Estas specs no agregan funcionalidad: hacen posible evolucionar sin perder compo
 | Spec | Capacidad | Funcionalidad | Estado de la spec | Implementación |
 |---|---|---|---|---|
 | [024-static-hosting](024-static-hosting/spec.md) | Prototipo servible como sitio estático y publicable en GitHub Pages, con control previo de datos personales | — (hace visible F-20 y el resto) | `PENDING` (ADR-013, Q-060) | IMPLEMENTED en [`../app/`](../app/README.md), `VERIFIED` (prototipo local): 25 de 25 |
+| [025-defect-corrections](025-defect-corrections/spec.md) | Corrección de cuatro defectos confirmados que hacían afirmar a la plataforma cosas falsas | F-08, F-18, F-21 | `PENDING` (textos por aprobar) | IMPLEMENTED en [`../app/js/correcciones.js`](../app/js/correcciones.js), `VERIFIED` (prototipo local): 7 de 7 |
 
 ## Tamaño del conjunto
 

@@ -28,6 +28,7 @@ img/il-zona-videojuegos.jpg
 img/logo.png
 index.html
 js/base.js
+js/correcciones.js
 js/datos-catalogo.js
 js/enc-general-def.js
 js/encuesta-general.js
