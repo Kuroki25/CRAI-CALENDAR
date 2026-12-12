@@ -76,3 +76,8 @@ Detalle en [docs/handoff/source-map.md](docs/handoff/source-map.md#fuentes-no-di
 - especificación de unificación truncada en la §11;
 - sin capturas de LibCal, hoja de ruta ni video;
 - documentación oficial de Anthropic no consultada en línea, porque la búsqueda web no estaba habilitada: validar el formato de `.claude/` contra la documentación vigente de Claude Code.
+
+## Ramas
+
+- `Master`: rama estable (producción).
+- `develop`: rama de integración para el desarrollo.
