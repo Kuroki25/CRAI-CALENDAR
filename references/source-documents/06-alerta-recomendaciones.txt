@@ -1,0 +1,83 @@
+PROMPT PARA CLAUDE: IMPLEMENTAR ALERTA DE RECOMENDACIONES ANTES DE RESERVAR EN EL CRAI
+
+Actúa como un desarrollador web senior, experto en UX/UI, diseño de interfaces y experiencia de usuario.
+
+Necesito que analices el sitio web actual del CRAI y realices una mejora en el proceso de reservas, incorporando un botón de alerta de recomendaciones y normas de uso, que se active antes de que el usuario pueda confirmar una reserva.
+
+1. Objetivo principal
+
+Implementar una pantalla emergente (modal) de advertencia y recomendaciones que aparezca antes de finalizar cualquier reserva de espacios del CRAI.
+
+El propósito es informar a los usuarios sobre las normas de uso de las instalaciones, evitar inconvenientes durante la entrega de los espacios y fomentar el buen comportamiento dentro de las instalaciones.
+
+2. Funcionamiento del botón de alerta
+Incorporar un botón visible con el texto "Antes de reservar: lee nuestras recomendaciones".
+Utilizar un ícono de alerta o información que permita identificar fácilmente esta opción.
+Al hacer clic, debe desplegarse una ventana modal con las recomendaciones.
+La ventana debe aparecer antes de confirmar la reserva.
+El usuario deberá leer las recomendaciones y marcar una casilla de aceptación: "He leído y acepto las recomendaciones de uso del CRAI".
+Solo después de aceptar las recomendaciones se habilitará el botón "Continuar con la reserva".
+Incluir un botón para cerrar la ventana y regresar al proceso de reserva.
+No permitir que el usuario omita la aceptación para finalizar la reserva.
+3. Contenido de la pantalla de recomendaciones
+
+Diseña una interfaz clara, amigable y visualmente atractiva con el siguiente contenido:
+
+RECOMENDACIONES PARA EL USO DE LOS ESPACIOS DEL CRAI
+
+¡Antes de reservar, ten en cuenta estas recomendaciones para disfrutar de nuestros espacios!
+
+Prohibido ingresar y consumir alimentos: No está permitido ingresar ni consumir alimentos dentro de las instalaciones del CRAI.
+Bebidas permitidas: Solo se permite el ingreso de líquidos en botellas debidamente cerradas.
+Salas grupales y Digicampus: Estos espacios se entregan únicamente cuando el grupo completo se encuentre presente.
+Presencia de todos los integrantes: Todos los integrantes deben estar presentes al momento de activar o recibir la sala.
+Puntualidad: Llega a la hora establecida en tu reserva para aprovechar el tiempo asignado.
+Cuidado de los espacios: Mantén el mobiliario, equipos y elementos tecnológicos en buen estado. Evita moverlos sin autorización.
+Uso adecuado de los recursos: Utiliza los equipos, computadores y herramientas disponibles exclusivamente para actividades académicas y autorizadas.
+Orden y limpieza: Al finalizar tu reserva, deja el espacio limpio y organizado, tal como lo encontraste.
+Respeto por los demás usuarios: Mantén un volumen de voz adecuado y evita generar ruidos que puedan afectar las actividades de otras personas.
+Cumplimiento del horario: Respeta los horarios de inicio y finalización de tu reserva. No excedas el tiempo asignado.
+Responsabilidad sobre los objetos personales: El CRAI no se hace responsable por objetos personales olvidados en los espacios.
+Reporte de novedades: Informa al personal del CRAI sobre cualquier daño, inconveniente o situación presentada durante el uso del espacio.
+4. Diseño y experiencia de usuario (UX/UI)
+
+Adapta el diseño al estilo visual que ya tiene el sitio web actual.
+
+Ten en cuenta:
+
+Mantener los colores institucionales y la identidad gráfica del CRAI.
+Utilizar un diseño moderno, limpio y profesional.
+Incorporar íconos representativos para cada recomendación.
+Destacar las prohibiciones y normas importantes mediante colores de advertencia.
+Utilizar tarjetas o bloques visuales para facilitar la lectura.
+Hacer que la ventana sea adaptable a computadores, tabletas y celulares.
+Incluir un encabezado destacado con el título "¡Importante antes de reservar!".
+Evitar que la pantalla sea demasiado extensa o difícil de leer.
+5. Flujo de funcionamiento
+
+El proceso debe quedar así:
+
+El usuario ingresa al sitio web del CRAI.
+Selecciona el espacio que desea reservar.
+Selecciona la fecha y el horario.
+Antes de confirmar la reserva, aparece el botón de recomendaciones.
+El usuario abre y consulta la pantalla de normas.
+Marca la casilla de aceptación.
+Se habilita el botón "Continuar con la reserva".
+El usuario puede finalizar el proceso de reserva.
+6. Consideraciones técnicas
+Primero analiza la estructura, tecnologías y componentes existentes en el proyecto.
+No modifiques funcionalidades que actualmente funcionan correctamente.
+Integra esta nueva funcionalidad en el flujo actual de reservas.
+Reutiliza los componentes y estilos existentes siempre que sea posible.
+Asegura que la aceptación sea obligatoria antes de confirmar una reserva.
+Evita duplicar pantallas o generar conflictos con el sistema actual.
+Mantén la compatibilidad con todos los dispositivos.
+Verifica que los botones, casillas y ventanas modales funcionen correctamente.
+7. Resultado esperado
+
+Quiero que implementes directamente esta funcionalidad en el proyecto existente, no solamente que me entregues una propuesta o una explicación.
+
+Al finalizar, verifica que el proceso de reserva funcione correctamente y que ningún usuario pueda confirmar una reserva sin haber aceptado previamente las recomendaciones del CRAI.
+
+IMPORTANTE: No rediseñes todo el sitio. Conserva su estructura, identidad visual y funcionalidades actuales. Esta debe ser una mejora integrada, intuitiva y profesional.

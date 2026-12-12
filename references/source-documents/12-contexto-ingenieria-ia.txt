@@ -1,0 +1,569 @@
+CRAI Reserva UAO — Preparación del contexto de ingeniería para desarrollo asistido por IA
+Contexto
+Actualmente contamos con un avance significativo en el proyecto CRAI Reserva UAO.
+Durante el trabajo realizado hemos definido y desarrollado elementos fundamentales:
+Contexto institucional y necesidades del CRAI.
+Modelo de negocio y contexto del producto.
+Identidad visual de la aplicación.
+Identidad de marca institucional UAO.
+Identidad de marca del CRAI.
+Sistema de diseño.
+Ilustraciones, fotografías y recursos gráficos.
+Arquitectura de información.
+Flujos de usuario.
+Reglas de negocio.
+Catálogo de espacios y recursos.
+Prototipo funcional desarrollado con HTML, CSS y JavaScript.
+Funcionalidades de reserva, disponibilidad y módulos complementarios.
+Propuesta de unificación de la experiencia de consulta y selección de espacios.
+Toda esta información representa un avance que debemos preservar y aprovechar.
+El siguiente objetivo es preparar el proyecto para escalar hacia un proceso profesional de desarrollo de software asistido por IA, utilizando Spec-Driven Development (SDD) y Context Engineering.
+No necesitamos reconstruir el producto ni iniciar nuevamente su conceptualización.
+Necesitamos convertir el conocimiento existente en documentación estructurada, instrucciones persistentes, especificaciones funcionales y referencias reutilizables por agentes de desarrollo.
+2. Rol
+Actúa como un equipo compuesto por:
+Software Architect.
+Product Manager.
+Business Analyst.
+Senior UX/UI Designer.
+Context Engineer.
+AI Engineering Specialist.
+Security Engineer.
+QA Engineer.
+Analiza críticamente la información existente.
+No asumas que todas las funcionalidades del prototipo están listas para producción.
+Diferencia claramente lo diseñado, lo implementado, lo probado, lo aprobado y lo pendiente.
+3. Objetivo principal
+Genera los archivos reales de contexto necesarios para continuar el desarrollo de CRAI Reserva UAO utilizando Claude Code y otros agentes de desarrollo asistido por IA.
+Utiliza como fuentes principales:
+Todas las conversaciones y archivos del proyecto que realmente tengas disponibles.
+Las decisiones aprobadas durante el desarrollo.
+El código fuente del prototipo funcional.
+Las referencias visuales existentes.
+Los recursos gráficos institucionales.
+Las reglas de negocio documentadas.
+Las propuestas de mejora UI/UX.
+El prototipo de consulta unificada.
+La documentación técnica existente.
+Inspecciona estas fuentes antes de generar los archivos.
+No inventes información que no esté respaldada por el proyecto.
+Si no tienes acceso a una fuente, registra esa limitación explícitamente.
+4. Metodología de Context Engineering
+Aplica las recomendaciones oficiales de Anthropic para preparar proyectos destinados a desarrollo con IA.
+Consulta como referencia:
+https://www.anthropic.com/research/effective-context-engineering-for-ai-agents
+https://code.claude.com/docs/en/best-practices
+https://code.claude.com/docs/en/memory
+https://code.claude.com/docs/en/skills
+https://code.claude.com/docs/en/sub-agents
+https://www.anthropic.com/research/effective-harnesses-for-long-running-agents
+Utiliza los siguientes principios:
+Contexto conciso y de alto valor informativo.
+Separación de responsabilidades.
+Recuperación de documentación bajo demanda.
+Divulgación progresiva de contexto.
+Instrucciones persistentes y verificables.
+Una única fuente de verdad para cada decisión.
+Continuidad entre sesiones.
+Trazabilidad de requisitos.
+Verificación mediante pruebas y evidencias.
+Procedimientos reutilizables mediante skills.
+Subagentes especializados únicamente cuando aporten valor.
+Protección de información sensible y permisos mínimos.
+No concentres toda la documentación en un único archivo excesivamente largo.
+Evita repetir información entre archivos.
+Cada documento debe tener una responsabilidad claramente definida.
+5. Extracción y clasificación del conocimiento
+Antes de generar la documentación, identifica y clasifica la información existente en:
+Hechos confirmados.
+Decisiones aprobadas.
+Funcionalidades implementadas.
+Funcionalidades verificadas mediante pruebas.
+Propuestas pendientes de aprobación.
+Supuestos técnicos.
+Restricciones institucionales.
+Riesgos.
+Dependencias.
+Preguntas pendientes.
+Utiliza estados explícitos cuando corresponda:
+APPROVED.
+IMPLEMENTED.
+VERIFIED.
+PROPOSED.
+PENDING.
+DEPRECATED.
+UNKNOWN.
+Una funcionalidad implementada no debe considerarse automáticamente aprobada, verificada o lista para producción.
+Registra la fuente de las decisiones relevantes.
+No confundas datos simulados del prototipo con datos operativos reales.
+6. Contexto del modelo de negocio y producto
+Genera los archivos:
+docs/product/business-context.md
+docs/product/product-context.md
+docs/product/scope.md
+docs/product/business-rules.md
+docs/product/product-decisions.md
+docs/product/project-status.md
+Documenta:
+Contexto institucional UAO y CRAI.
+Problemas que resuelve el producto.
+Objetivos institucionales.
+Propuesta de valor.
+Usuarios y actores involucrados.
+Necesidades por perfil de usuario.
+Procesos actuales.
+Servicios y espacios.
+Roles y responsabilidades.
+Modelo operativo.
+Módulos del producto.
+Alcance funcional.
+Elementos fuera del alcance.
+Reglas de negocio.
+Indicadores de éxito.
+Restricciones institucionales.
+Decisiones tomadas.
+Estado real de cada funcionalidad.
+Roadmap y dependencias conocidas.
+No inventes modelos comerciales, monetización o procesos institucionales que no correspondan al CRAI.
+Preserva la terminología original del proyecto.
+7. Identidad visual y sistema de diseño
+Genera:
+docs/design/brand-identity.md
+docs/design/design-system.md
+docs/design/ux-guidelines.md
+docs/design/user-flows.md
+docs/design/component-inventory.md
+Extrae directamente del diseño y código existente:
+Identidad de marca
+Identidad institucional UAO.
+Identidad del CRAI.
+Identidad propia de CRAI Reserva.
+Logotipos.
+Variantes autorizadas.
+Concepto creativo.
+Lenguaje visual.
+Tono de comunicación.
+Design tokens
+Colores institucionales.
+Colores semánticos.
+Tipografías.
+Tamaños tipográficos.
+Pesos.
+Espaciados.
+Radios.
+Bordes.
+Sombras.
+Breakpoints.
+Iconografía.
+Movimiento y transiciones.
+Componentes
+Navegación.
+Botones.
+Formularios.
+Selectores.
+Tarjetas.
+Grillas.
+Tablas.
+Modales.
+Indicadores.
+Filtros.
+Estados vacíos.
+Estados de carga.
+Mensajes de error.
+Fichas de espacios.
+Compromisos de uso.
+Documenta los componentes existentes y sus variantes.
+Registra sus estados interactivos y comportamiento responsive.
+Diferencia los valores extraídos del código de los establecidos en la documentación y de los propuestos posteriormente.
+No inventes una nueva identidad visual.
+No sustituyas las ilustraciones, fotografías o recursos gráficos existentes.
+Si hay inconsistencias entre la identidad documentada y la implementación, regístralas para revisión.
+8. Arquitectura de información y experiencia de usuario
+Documenta:
+Estructura de navegación.
+Jerarquía de información.
+Puntos de entrada.
+Flujos actuales.
+Flujos objetivo.
+Estados de interacción.
+Relaciones entre pantallas.
+Recorridos por tipo de usuario.
+Accesibilidad.
+Diseño adaptable.
+Problemas de usabilidad identificados.
+Propuestas de solución.
+Decisiones pendientes de validación.
+Incluye diagramas Mermaid cuando aporten claridad.
+Preserva los diseños y flujos existentes como referencia del estado actual.
+9. Especificación de consulta unificada de disponibilidad
+Crea una especificación independiente:
+specs/001-unified-availability/
+Debe contener:
+spec.md
+plan.md
+tasks.md
+acceptance-criteria.md
+test-cases.md
+Documenta la propuesta trabajada anteriormente:
+Múltiples puntos de entrada, una única experiencia de búsqueda, dos representaciones de disponibilidad y un único proceso de reserva.
+Incluye:
+Buscador de la página principal.
+Accesos rápidos por tipo de espacio.
+Consulta mediante filtros compartidos.
+Resultados agrupados por tipo de recurso.
+Expansión progresiva de computadores, cubículos y demás recursos.
+Vista de espacios disponibles.
+Vista de horario del día.
+Selección de franjas.
+Selección individual de recursos.
+Alternativas cuando no existe disponibilidad.
+Persistencia del contexto de búsqueda.
+Compromisos de uso después de seleccionar un espacio.
+Integración con el sistema de reserva existente.
+Documenta el flujo actual AS-IS y el flujo objetivo TO-BE.
+Incluye requisitos funcionales, no funcionales y criterios de aceptación verificables.
+No marques esta propuesta como implementada o aprobada definitivamente si no existe evidencia de ello.
+10. Estado compartido conceptual
+Genera:
+docs/architecture/shared-state.md
+Documenta el estado compartido necesario para la experiencia de consulta:
+Fecha.
+Hora inicial.
+Hora final.
+Cantidad de personas.
+Tipo de espacio.
+Piso.
+Equipamiento.
+Características.
+Categoría activa.
+Vista activa.
+Recurso seleccionado.
+Estado de disponibilidad.
+Estado de carga.
+Errores.
+Restricciones aplicables.
+Define:
+Responsabilidad de cada estado.
+Origen de los datos.
+Ciclo de vida.
+Eventos que producen cambios.
+Relaciones entre estados.
+Datos derivados.
+Condiciones de invalidación.
+Persistencia.
+Sincronización.
+Manejo de concurrencia.
+Comportamiento al navegar entre interfaces.
+Utiliza el estado conceptual como referencia de arquitectura, sin imponer todavía una biblioteca o framework determinado.
+11. Arquitectura técnica y análisis del prototipo
+Genera:
+docs/architecture/current-architecture.md
+docs/architecture/domain-model.md
+docs/architecture/data-model.md
+docs/architecture/technical-decisions.md
+docs/handoff/prototype-inventory.md
+Inspecciona el prototipo HTML, CSS y JavaScript.
+Documenta:
+Estructura de archivos.
+Arquitectura actual.
+Módulos.
+Componentes.
+Funciones principales.
+Dependencias.
+Gestión de estado.
+Sistema de navegación.
+Persistencia de datos.
+Integraciones.
+Catálogo.
+Entidades.
+Relaciones.
+Validaciones.
+Reglas de disponibilidad.
+Ciclo de vida de las reservas.
+Mecanismos de actualización.
+Manejo de errores.
+Limitaciones técnicas.
+Deuda técnica.
+Riesgos de escalabilidad.
+Identifica qué partes son:
+Reutilizables directamente.
+Referencias visuales.
+Referencias funcionales.
+Candidatas a refactorización.
+Simulaciones.
+Dependencias pendientes.
+Elementos que requieren una nueva implementación para producción.
+No confundas la arquitectura del prototipo con la arquitectura definitiva de producción.
+No selecciones todavía un nuevo stack tecnológico sin una evaluación posterior y aprobación del equipo.
+12. Estrategia de evolución del prototipo
+Genera:
+docs/engineering/migration-strategy.md
+El objetivo es preservar el conocimiento y valor del prototipo durante la transición hacia el desarrollo profesional.
+Documenta:
+Funcionalidades que deben mantenerse.
+Recursos gráficos reutilizables.
+Componentes que deben conservar su comportamiento.
+Reglas que deben trasladarse.
+Datos que requieren migración.
+Diferencias entre prototipo y producción.
+Dependencias institucionales.
+Riesgos de regresión.
+Estrategia de transición incremental.
+Criterios de equivalencia funcional.
+Decisiones de arquitectura pendientes.
+No realices todavía la migración ni modifiques el código funcional.
+13. Constitución del proyecto
+Genera:
+specs/constitution.md
+Define los principios fundamentales del desarrollo:
+Spec-Driven Development.
+Preservación del conocimiento existente.
+Respeto por la identidad institucional.
+Experiencia de usuario centrada en las personas.
+Accesibilidad.
+Seguridad desde el diseño.
+Privacidad.
+Separación de responsabilidades.
+Modularidad.
+Una única fuente de verdad.
+Prevención de duplicidades.
+Validación mediante pruebas.
+Cambios incrementales.
+Trazabilidad de decisiones.
+Documentación mantenible.
+Prohibición de inventar requisitos o datos.
+Revisión humana de decisiones críticas.
+Protección de la versión estable.
+Estos principios deben orientar las especificaciones y futuras decisiones técnicas.
+14. Forma de trabajo mediante Spec-Driven Development
+Genera:
+docs/engineering/development-workflow.md
+Define el flujo:
+Context → Specify → Clarify → Plan → Tasks → Implement → Verify → Review → Document.
+Para cada etapa establece:
+Objetivo.
+Entradas.
+Actividades.
+Entregables.
+Criterios de finalización.
+Responsabilidades.
+Validaciones necesarias.
+Cada funcionalidad debe contar con una especificación identificable.
+Utiliza identificadores trazables para requisitos, tareas, decisiones y casos de prueba.
+Ejemplos:
+FR-001: requisito funcional.
+NFR-001: requisito no funcional.
+BR-001: regla de negocio.
+AC-001: criterio de aceptación.
+TC-001: caso de prueba.
+ADR-001: decisión arquitectónica.
+PDR-001: decisión de producto.
+No avances hacia la implementación cuando existan ambigüedades críticas de negocio, seguridad o arquitectura.
+Las decisiones menores y reversibles pueden resolverse documentando el supuesto utilizado.
+15. Seguridad y estrategia de pruebas
+Genera:
+docs/engineering/security.md
+docs/engineering/testing-strategy.md
+Documenta los requisitos existentes y las recomendaciones pendientes de validación sobre:
+Autenticación.
+Autorización.
+Roles.
+Protección de datos personales.
+Validación de entradas.
+Seguridad de las reservas.
+Control de concurrencia.
+Prevención de reservas duplicadas.
+Gestión de secretos.
+Auditoría.
+Dependencias.
+Seguridad de frontend y backend.
+OWASP.
+Pruebas unitarias.
+Pruebas de integración.
+Pruebas end-to-end.
+Pruebas de regresión.
+Pruebas de accesibilidad.
+Pruebas de seguridad.
+Pruebas de usabilidad.
+Pruebas de concurrencia.
+Diferencia los controles ya implementados de los requerimientos futuros.
+No declares controles de seguridad como verificados sin evidencia.
+No incluyas credenciales, secretos ni datos personales reales en los archivos de contexto.
+16. Archivo principal CLAUDE.md
+Genera un archivo CLAUDE.md en la raíz del proyecto.
+Debe ser conciso, idealmente inferior a 200 líneas, y contener únicamente información transversal que los agentes necesiten conocer en cada sesión.
+Incluye:
+Descripción breve del proyecto.
+Objetivos.
+Estado actual.
+Prioridad de trabajo.
+Restricciones críticas.
+Principios de arquitectura.
+Metodología SDD.
+Identidad institucional.
+Reglas obligatorias.
+Convenciones verificadas.
+Comandos reales de desarrollo y pruebas, si existen.
+Instrucciones para localizar la documentación.
+Condiciones para considerar una tarea terminada.
+Instrucciones para mantener actualizado el contexto.
+El archivo debe funcionar como punto de entrada e índice del conocimiento del proyecto.
+No copies dentro de CLAUDE.md toda la documentación especializada.
+Referencia los archivos que cada agente debe consultar según la tarea.
+Evita importar automáticamente grandes cantidades de documentación innecesaria.
+17. Reglas específicas para agentes
+Genera reglas en:
+.claude/rules/
+Evalúa las siguientes áreas:
+sdd.md
+architecture.md
+frontend.md
+ui-ux.md
+business-rules.md
+security.md
+testing.md
+documentation.md
+Cada regla debe contener instrucciones concretas, accionables y verificables.
+Cuando corresponda, utiliza reglas limitadas a rutas o tipos de archivo mediante la configuración soportada oficialmente por Claude Code.
+No inventes rutas de código que todavía no existen.
+No dupliques las instrucciones globales.
+Diferencia las instrucciones obligatorias de las recomendaciones.
+18. Skills reutilizables
+Genera únicamente las skills que aporten valor real al flujo de trabajo.
+Utiliza la estructura oficial:
+.claude/skills/<nombre>/SKILL.md
+Evalúa como conjunto inicial:
+create-spec: crear una especificación SDD.
+plan-feature: generar un plan técnico a partir de una especificación.
+implement-feature: implementar una funcionalidad aprobada.
+verify-feature: verificar criterios de aceptación.
+review-ui-ux: revisar identidad visual, UX y accesibilidad.
+update-context: actualizar documentación y decisiones.
+prepare-handoff: preparar la continuidad entre sesiones.
+Cada skill debe incluir:
+Nombre.
+Descripción.
+Cuándo debe utilizarse.
+Entradas requeridas.
+Documentos que debe consultar.
+Procedimiento.
+Validaciones.
+Resultados esperados.
+Restricciones.
+Utiliza el formato y frontmatter compatible con Claude Code.
+Evita skills que únicamente repitan instrucciones de CLAUDE.md.
+19. Subagentes especializados
+Evalúa y genera un conjunto mínimo de subagentes en:
+.claude/agents/
+Considera las responsabilidades:
+Product y análisis de negocio.
+Arquitectura de software.
+Frontend y UI/UX.
+Backend y modelo de datos.
+Seguridad.
+QA y revisión funcional.
+Cada subagente debe tener:
+Nombre.
+Descripción.
+Responsabilidad concreta.
+Límites de actuación.
+Contexto que debe consultar.
+Herramientas necesarias.
+Permisos mínimos.
+Entregables.
+Criterios de calidad.
+Evita crear agentes redundantes o agentes sin una responsabilidad diferenciada.
+No configures permisos irrestrictos ni habilites herramientas innecesarias.
+No implementes integraciones MCP, hooks o automatizaciones complejas únicamente por incorporarlas al proyecto.
+Registra cuándo podrían aportar valor y qué dependencias reales necesitan.
+20. Continuidad y memoria del proyecto
+Genera:
+docs/handoff/source-map.md
+docs/handoff/open-questions.md
+docs/handoff/progress.md
+El registro de progreso debe contener:
+Estado actual.
+Última tarea completada.
+Funcionalidades verificadas.
+Decisiones recientes.
+Trabajo pendiente.
+Bloqueos.
+Próxima tarea recomendada.
+Archivos relevantes.
+Evidencias de validación.
+El mapa de fuentes debe permitir identificar de dónde proviene cada bloque importante de conocimiento.
+La continuidad del proyecto no debe depender exclusivamente del historial de conversaciones de Claude.
+Los archivos versionados deben ser la fuente compartida de conocimiento del equipo.
+No confundas la memoria automática de un agente con las decisiones oficiales del proyecto.
+21. Requisitos de calidad documental
+Todos los archivos deben:
+Estar escritos en Markdown.
+Utilizar nombres claros y consistentes.
+Tener una responsabilidad definida.
+Ser comprensibles para humanos y agentes de IA.
+Evitar contenido genérico sin relación con el proyecto.
+Diferenciar hechos de propuestas.
+Referenciar documentos relacionados.
+Utilizar ejemplos reales del proyecto cuando sea posible.
+Identificar información pendiente.
+Evitar contradicciones.
+Facilitar actualizaciones incrementales.
+No generes archivos vacíos, plantillas sin completar ni documentación artificialmente extensa.
+Cuando una información no esté disponible, registra exactamente qué falta y qué decisión depende de ella.
+Puedes consolidar documentos cuando exista solapamiento, siempre que se preserve todo el conocimiento requerido.
+22. Preservación de recursos existentes
+Organiza las referencias disponibles:
+references/
+original-prototype/
+brand-assets/
+screenshots/
+approved-designs/
+Conserva los archivos originales sin modificarlos.
+Incluye un inventario de los recursos existentes y su procedencia.
+No recrees logotipos ni ilustraciones si los originales están disponibles.
+No generes archivos ficticios para representar recursos que no puedes recuperar.
+Si algún archivo no está accesible, deja una referencia explícita en el inventario.
+23. Entregable final
+Genera físicamente los archivos correspondientes al contexto del proyecto.
+No quiero únicamente una explicación sobre cómo deberíamos organizarlos.
+El resultado debe incluir:
+CLAUDE.md.
+README.md.
+Documentación del producto.
+Documentación de identidad visual y UI/UX.
+Documentación técnica.
+Constitución del proyecto.
+Especificación inicial de consulta unificada.
+Metodología SDD.
+Reglas para agentes.
+Skills.
+Subagentes necesarios.
+Inventario del prototipo.
+Registro de decisiones.
+Estado del proyecto.
+Preguntas pendientes.
+Mapa de fuentes y referencias.
+Entrega todo organizado en una estructura de carpetas descargable, preferiblemente mediante un archivo ZIP, si el entorno lo permite.
+Si no puedes recuperar el código original o los recursos gráficos, genera los archivos documentales y señala claramente cuáles referencias deben incorporarse posteriormente.
+24. Validación final
+Antes de finalizar:
+Verifica que no existan contradicciones entre documentos.
+Comprueba que las referencias internas sean válidas.
+Verifica que las decisiones estén clasificadas correctamente.
+Comprueba que los requisitos sean trazables.
+Revisa que las skills y subagentes utilicen la estructura soportada por Claude Code.
+Verifica que CLAUDE.md sea conciso.
+Identifica duplicidades documentales.
+Comprueba que no se incluyan datos sensibles.
+Confirma que se preserve el conocimiento visual y funcional del prototipo.
+Registra los elementos que todavía requieren validación humana.
+25. Instrucción de ejecución
+Ejecuta directamente la generación del paquete de contexto.
+Aprovecha toda la información y el trabajo que ya tenemos desarrollado dentro del proyecto.
+No inicies nuevamente la conceptualización del producto.
+No rediseñes la interfaz.
+No implementes todavía una arquitectura nueva.
+No modifiques el prototipo funcional.
+Nuestro objetivo en esta fase es preparar el conocimiento, las especificaciones, las referencias y las instrucciones necesarias para que otro equipo de desarrollo o agente de IA pueda continuar el proyecto profesionalmente sin perder lo que hemos construido.
+Entrega los archivos reales, no solamente una propuesta de estructura.
+Al finalizar, presenta un resumen breve de los archivos generados, las fuentes utilizadas, las decisiones pendientes y las limitaciones encontradas.

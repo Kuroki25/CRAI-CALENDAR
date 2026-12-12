@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bienvenida CRAI · Propuesta celular</title>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#7B1C34}a:hover{color:#5C1426}
+</style>
+</head>
+<body style="background:#EFEAEC">
+<!-- Propuesta visual. Las cifras entre corchetes [n] se calculan en vivo al implementarla. -->
+<template id="tpl">
+
+<div style="width:390px;height:2600px;box-sizing:border-box;overflow:hidden;font-family:'Hanken Grotesk',system-ui,sans-serif;color:#1F1A1C;background:#FBFAF9">
+
+<header style="display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid #E7E1E3;background:#FFFFFF">
+<a href="#" aria-label="CRAI UAO, ir al inicio" style="display:flex"><img src="../recursos/imagenes/logo-uao-crai-color.png" alt="UAO · CRAI Centro de Recursos para el Aprendizaje y la Investigación" style="height:42px;width:auto;display:block"></a>
+<button aria-label="Notificaciones" style="margin-left:auto;width:44px;height:44px;border:1px solid #E7E1E3;background:#fff;border-radius:6px;display:flex;align-items:center;justify-content:center">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1F1A1C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"></path></svg>
+</button>
+<button aria-label="Abrir menú" style="width:44px;height:44px;border:1px solid #E7E1E3;background:#fff;border-radius:6px;display:flex;align-items:center;justify-content:center">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1F1A1C" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+</button>
+</header>
+<a href="#" style="display:flex;align-items:center;gap:10px;padding:10px 16px;background:#FDF1F3;border-bottom:1px solid #F3C9D2;text-decoration:none;color:#8E0F2C;font-size:13px">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B3123A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M7 8h10l-1.2 11.2a1 1 0 0 1-1 .8H9.2a1 1 0 0 1-1-.8z"></path><path d="M10 8l1-4h3"></path><path d="M3 3l18 18"></path></svg>
+<span style="flex:1"><b>Sin alimentos.</b> Solo agua en botella cerrada.</span>
+<span style="font-weight:700">Compromisos ›</span>
+</a>
+
+<section style="padding:28px 20px 0">
+<p style="margin:0 0 10px;font-size:11px;font-weight:700;letter-spacing:.08em;color:#D50032">TU ESPACIO PARA APRENDER, CREAR Y COMPARTIR</p>
+<h1 style="margin:0;font-size:36px;line-height:1.05;font-weight:800;letter-spacing:-.03em">Encuentra tu espacio. <span style="color:#7B1C34">Haz que las ideas sucedan.</span></h1>
+<p style="margin:14px 0 0;font-size:16px;line-height:1.5;color:#4A4246">Explora, descubre y reserva los espacios del CRAI-Biblioteca UAO.</p>
+<div style="display:flex;flex-direction:column;gap:10px;margin-top:20px">
+<a href="#" style="height:50px;display:flex;align-items:center;justify-content:center;border-radius:6px;background:#7B1C34;color:#fff;font-weight:800;text-decoration:none">EXPLORAR ESPACIOS</a>
+<a href="#" style="height:50px;display:flex;align-items:center;justify-content:center;border-radius:6px;border:1.5px solid #7B1C34;color:#7B1C34;font-weight:700;text-decoration:none">VER PLANOS INTERACTIVOS</a>
+</div>
+</section>
+<img src="../recursos/imagenes/ilustraciones/banner.jpg" alt="Ilustración del CRAI: estudiantes trabajando en grupo" style="display:block;margin:24px 0 0;width:390px;height:190px;object-fit:cover;object-position:46% center">
+
+<section style="margin:20px 20px 0;position:relative;background:#fff;border:1px solid #E7E1E3;border-radius:10px;padding:18px">
+<h2 style="margin:0 0 12px;font-size:19px;font-weight:800">Encuentra un espacio disponible</h2>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+<label style="grid-column:span 2;display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;color:#4A4246">Fecha<input type="date" value="2026-12-03" style="height:44px;border:1px solid #D8CFD3;border-radius:6px;padding:0 10px;font:inherit;font-weight:400"></label>
+<label style="display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;color:#4A4246">Inicio<select style="height:44px;border:1px solid #D8CFD3;border-radius:6px;font:inherit;background:#fff"><option>10:00</option></select></label>
+<label style="display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;color:#4A4246">Fin<select style="height:44px;border:1px solid #D8CFD3;border-radius:6px;font:inherit;background:#fff"><option>12:00</option></select></label>
+<label style="display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;color:#4A4246">Tipo de espacio<select style="height:44px;border:1px solid #D8CFD3;border-radius:6px;font:inherit;background:#fff"><option>Todos</option><option>Sala de lectura</option><option>Sala de capacitaciones</option><option>Sala de estudio en grupo</option><option>Cubículos individuales</option><option>Computadores</option><option>Zona Gamer/Videojuegos</option><option>Zona Audiovisual</option><option>Zona de Películas</option><option>Sala Digicampus</option></select></label>
+<label style="display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;color:#4A4246">Piso<select style="height:44px;border:1px solid #D8CFD3;border-radius:6px;font:inherit;background:#fff"><option>Todos</option><option>Piso 1</option><option>Piso 2</option><option>Piso 3</option></select></label>
+</div>
+<button type="button" style="margin-top:12px;width:100%;height:48px;border:0;border-radius:6px;background:#7B1C34;color:#fff;font:inherit;font-weight:800;letter-spacing:.03em">BUSCAR ESPACIOS</button>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px;text-align:center">
+<div style="padding:10px 4px;border-radius:8px;background:#EEF7F1;color:#155C39"><div style="font-size:22px;font-weight:800">[n]</div><div style="font-size:11px">disponibles</div></div>
+<div style="padding:10px 4px;border-radius:8px;background:#FBEAEE;color:#8E0F2C"><div style="font-size:22px;font-weight:800">[n]</div><div style="font-size:11px">reservados</div></div>
+<div style="padding:10px 4px;border-radius:8px;background:#F1EFEF;color:#4A4246"><div style="font-size:22px;font-weight:800">[n]</div><div style="font-size:11px">fuera de servicio</div></div>
+</div>
+</section>
+
+<a href="#" style="margin:16px 20px 0;display:flex;align-items:center;gap:10px;padding:12px 14px;border:1px solid #E7E1E3;border-radius:10px;background:#fff;text-decoration:none;color:#1F1A1C;font-size:13px">
+<span style="width:8px;height:8px;border-radius:50%;background:#1E7A4C;flex:none"></span>
+<span style="flex:1"><span style="display:block;color:#6B6166">Tu próxima reserva</span><b style="font-weight:700">[Espacio] · [Fecha] · [Hora]</b></span>
+<span style="color:#7B1C34;font-weight:700">Ver →</span>
+</a>
+
+<section style="margin:36px 20px 0">
+<h2 style="margin:0 0 14px;font-size:26px;font-weight:800;letter-spacing:-.02em">¿Qué necesitas hoy?</h2>
+<div style="display:flex;flex-direction:column">
+<sc-for list="{{ accesos }}" as="c" hint-placeholder-count="6">
+<a href="#" style="display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid #EFEAEC;text-decoration:none;color:#1F1A1C">
+<span style="width:76px;height:60px;border-radius:6px;overflow:hidden;background:#F1EDEE;flex:none;display:block">
+<sc-if value="{{ c.foto }}" hint-placeholder-val="{{ true }}"><img src="{{ c.foto }}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if>
+</span>
+<span style="flex:1;display:block"><b style="display:block;font-size:16px;font-weight:700">{{ c.titulo }}</b><span style="display:block;font-size:13px;color:#6B6166;margin-top:2px">{{ c.texto }}</span></span>
+<span aria-hidden="true" style="color:#7B1C34;font-size:18px">›</span>
+</a>
+</sc-for>
+</div>
+</section>
+
+<section style="margin:36px 20px 0">
+<h2 style="margin:0 0 14px;font-size:26px;font-weight:800;letter-spacing:-.02em">Explora por pisos</h2>
+<div role="tablist" aria-label="Pisos" style="display:flex;gap:8px;overflow-x:auto">
+<sc-for list="{{ pisos }}" as="p" hint-placeholder-count="3">
+<sc-if value="{{ p.on }}" hint-placeholder-val="{{ false }}"><button role="tab" aria-selected="true" onClick="{{ p.pick }}" style="flex:none;height:44px;padding:0 16px;border-radius:6px;border:1px solid #7B1C34;background:#7B1C34;color:#fff;font:inherit;font-weight:700">{{ p.label }}</button></sc-if>
+<sc-if value="{{ p.off }}" hint-placeholder-val="{{ true }}"><button role="tab" aria-selected="false" onClick="{{ p.pick }}" style="flex:none;height:44px;padding:0 16px;border-radius:6px;border:1px solid #D8CFD3;background:#fff;color:#1F1A1C;font:inherit;font-weight:600">{{ p.label }}</button></sc-if>
+</sc-for>
+</div>
+<div style="margin-top:12px;border:1px solid #E7E1E3;border-radius:10px;background:#fff;padding:14px">
+<sc-if value="{{ foto }}" hint-placeholder-val="{{ true }}"><img src="{{ foto }}" alt="{{ alt }}" style="width:100%;height:150px;object-fit:cover;border-radius:6px;display:block;margin-bottom:10px"></sc-if>
+<sc-if value="{{ vista }}" hint-placeholder-val="{{ false }}"><img src="{{ vista }}" alt="{{ vistaAlt }}" style="width:100%;height:150px;object-fit:cover;border-radius:6px;display:block"></sc-if>
+<sc-if value="{{ sinVista }}" hint-placeholder-val="{{ true }}"><div style="height:150px;border:1.5px dashed #C9BEC3;border-radius:6px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:13px;color:#6B6166;padding:16px;box-sizing:border-box">Miniatura del plano real · {{ piso }}</div></sc-if>
+<p style="margin:12px 0 0;font-size:14px;color:#4A4246">[Descripción del piso] · <b style="color:#7B1C34">[n]</b> espacios habilitados</p>
+<a href="#" style="margin-top:12px;height:48px;display:flex;align-items:center;justify-content:center;border-radius:6px;background:#7B1C34;color:#fff;font-weight:800;text-decoration:none;font-size:14px">EXPLORAR PLANO INTERACTIVO</a>
+</div>
+</section>
+
+<section style="margin:36px 20px 0">
+<h2 style="margin:0 0 14px;font-size:26px;font-weight:800;letter-spacing:-.02em">Cuéntanos qué vas a hacer</h2>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<button style="min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #D8CFD3;background:#fff;font:inherit;font-size:14px">Necesito estudiar solo</button>
+<button aria-pressed="true" style="min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid #7B1C34;background:#F6E9EC;color:#7B1C34;font:inherit;font-size:14px;font-weight:700">Queremos trabajar en equipo</button>
+<button style="min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #D8CFD3;background:#fff;font:inherit;font-size:14px">Una capacitación</button>
+<button style="min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #D8CFD3;background:#fff;font:inherit;font-size:14px">Busco equipos</button>
+<button style="min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #D8CFD3;background:#fff;font:inherit;font-size:14px">Organizar un evento</button>
+</div>
+</section>
+
+<section style="margin:36px 20px 0;border-radius:10px;background:#1F1A1C;color:#fff;padding:22px">
+<h2 style="margin:0 0 16px;font-size:20px;font-weight:800">El CRAI en cifras</h2>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px">
+<div><div style="font-size:32px;font-weight:800;color:#FF8AA3">[n]</div><div style="font-size:13px;color:#D9CFD3">Espacios disponibles</div></div>
+<div><div style="font-size:32px;font-weight:800;color:#FF8AA3">[n]</div><div style="font-size:13px;color:#D9CFD3">Pisos</div></div>
+<div><div style="font-size:32px;font-weight:800;color:#FF8AA3">[n]</div><div style="font-size:13px;color:#D9CFD3">Tipos de espacios</div></div>
+<div><div style="font-size:32px;font-weight:800;color:#FF8AA3">[n]</div><div style="font-size:13px;color:#D9CFD3">Recursos tecnológicos</div></div>
+</div>
+</section>
+
+<footer style="margin:36px 20px 0;border-top:3px solid #7B1C34;padding-top:18px">
+<p style="margin:0;font-size:22px;font-weight:800;line-height:1.2">CRAI-Biblioteca UAO. <span style="color:#D50032">Un espacio para aprender, crear y conectar.</span></p>
+</footer>
+</div>
+</template>
+<div style="max-width:392px;margin:24px auto;border:1px solid #E7E1E3;border-radius:24px;overflow:hidden;background:#fff"><div id="raiz"></div></div>
+<script src="dc-lite.js"></script>
+<script>
+class Component extends DCLogic {
+  constructor(p){super(p);this.state={piso:'2'}}
+  renderVals(){
+    const P=[['1','Piso 1'],['2','Piso 2'],['3','Piso 3']];
+    const A=[['../recursos/imagenes/ilustraciones/grupo.jpg','Salas de estudio en grupo','Para estudiar en grupo.'],['../recursos/imagenes/ilustraciones/cubiculos.jpg','Cubículos individuales','Un lugar tranquilo para concentrarte.'],['../recursos/imagenes/ilustraciones/capacitacion.jpg','Sala de capacitaciones','Para aprender y enseñar.'],['../recursos/imagenes/ilustraciones/computadores.jpg','Computadores','40 equipos para tus actividades.'],['../recursos/imagenes/ilustraciones/lectura.jpg','Sala de lectura','Para leer y descubrir la colección.'],['../recursos/imagenes/ilustraciones/zona-videojuegos.jpg','Zona Gamer/Videojuegos, Zona Audiovisual y Zona de Películas','Para jugar, ver y escuchar.']];
+    return {accesos:A.map(([foto,titulo,texto])=>({foto,titulo,texto})),pisos:P.map(([id,label])=>({label,on:this.state.piso===id,off:this.state.piso!==id,pick:()=>this.setState({piso:id})})),piso:(P.find(p=>p[0]===this.state.piso)||P[0])[1],vista:({'1':'../recursos/imagenes/ilustraciones/estudio-academico-p1.jpg','2':'../recursos/imagenes/ilustraciones/referencia-p2.jpg','3':'../recursos/imagenes/ilustraciones/hemeroteca-p3.jpg'}[this.state.piso]||''),sinVista:!['1','2','3'].includes(this.state.piso),vistaAlt:({'1':'Sala de estudio académico · Piso 1','2':'Referencia y equipos de cómputo · Piso 2','3':'Hemeroteca · Piso 3'}[this.state.piso]||''),...({'1':{foto:'../recursos/imagenes/ilustraciones/lectura.jpg',alt:'Sala de lectura · Piso 1'},'2':{foto:'../recursos/imagenes/ilustraciones/computadores.jpg',alt:'Computadores · Piso 2'},'3':{foto:'../recursos/imagenes/ilustraciones/zona-videojuegos.jpg',alt:'Zona Gamer/Videojuegos · Piso 3'}}[this.state.piso]||{foto:'',alt:''})};
+  }
+}
+dcMontar(document.getElementById('tpl'),document.getElementById('raiz'),Component);
+</script>
+</body>
+</html>

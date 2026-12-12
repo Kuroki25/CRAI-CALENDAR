@@ -1,0 +1,33 @@
+# Spec 004 · Criterios de aceptación
+
+> Formato Dado / Cuando / Entonces. Estado de verificación:
+> - **VERIFIED (prototipo)**: con evidencia reproducible en `references/verification-evidence/`.
+> - **No verificado**: implementado, sin evidencia conservada.
+>
+> F-03 figura «Reportada» en [../../docs/product/project-status.md](../../docs/product/project-status.md): se probó según la documentación, pero **no se conservaron los scripts**. El único script que menciona `requiereAprobacion` es `t20.js`, y lo hace para **excluir** esos recursos (`find(x=>!x.requiereAprobacion…)`): no verifica esta spec. Por eso ningún criterio está verificado.
+>
+> Los casos de prueba están en [test-cases.md](test-cases.md).
+
+| ID | FR | Criterio | Verificación |
+|---|---|---|---|
+| AC-001 | FR-001, FR-003 | **Dado** un recurso de Sala de capacitaciones o Sala Digicampus, **cuando** completo el formulario y pulso «Enviar solicitud», **entonces** la reserva se guarda con `estado:'pendiente'`, código `CR-AAMMDD-XXXXX` y una primera entrada de historial «Solicitud recibida» | No verificado |
+| AC-002 | FR-001 | **Dado** un recurso de cualquiera de los otros 7 tipos, **cuando** confirmo, **entonces** la reserva queda `confirmada` sin pasar por la bandeja de solicitudes | No verificado |
+| AC-003 | FR-002 | **Dado** el menú «Reservar espacio» y los resultados de búsqueda, **entonces** Sala de capacitaciones y Sala Digicampus muestran la etiqueta de aprobación («con aprobación», «Requiere aprobación»), su ficha dice «Requiere autorización del personal CRAI» y el formulario muestra «Este recurso requiere aprobación del personal CRAI» con el botón «Enviar solicitud» | No verificado |
+| AC-004 | FR-004 | **Dado** una solicitud pendiente de 10:00 a 11:00 en Digicampus, **cuando** otro usuario consulta esa fecha, **entonces** esas franjas aparecen como «Pendiente de aprobación», no son seleccionables (celda `disabled`) y el recurso no figura como disponible para ese rango | No verificado |
+| AC-005 | FR-004 | **Dado** una solicitud pendiente sobre una franja, **cuando** otro usuario intenta confirmar sobre la misma franja, **entonces** recibe «Otra persona acaba de reservar ese horario. Elige otra franja.» y no se crea la segunda reserva | No verificado (requiere dos sesiones) |
+| AC-006 | FR-005 | **Dado** una solicitud recién enviada, **entonces** el panel se titula «Solicitud recibida», **no** muestra QR y dice «El personal CRAI revisará tu solicitud. Verás el cambio de estado en Mis reservas.» | No verificado |
+| AC-007 | FR-006 | **Dado** un estudiante con una solicitud pendiente y una reserva confirmada el mismo día (máximo 2), **cuando** intenta una tercera reserva, **entonces** recibe «Alcanzaste el máximo de 2 reservas por día para tu tipo de usuario.» | No verificado |
+| AC-008 | FR-007 | **Dado** un rol de personal de atención, **entonces** la pestaña «Solicitudes pendientes» no aparece en `#snav`; **dado** un rol de administrador o superadministrador con 1 solicitud pendiente, **entonces** aparece con la insignia «1» | No verificado |
+| AC-009 | FR-008 | **Dado** dos solicitudes pendientes en fechas distintas, **entonces** la tabla las lista de la más próxima a la más lejana con código, recurso, fecha y hora, solicitante con su tipo de usuario, personas y motivo; **dado** ninguna solicitud, **entonces** se lee «No hay solicitudes pendientes.» | No verificado |
+| AC-010 | FR-009, FR-014 | **Dado** una solicitud pendiente, **cuando** pulso «Aprobar», **entonces** la reserva pasa a `confirmada`, las franjas de `ocupacion/{recursoId}__{fecha}` quedan con `estado:'reservado'` y el mismo `rid`, se agrega al historial «Reserva aprobada», la auditoría registra «Aprobó reserva» y aparece el aviso «Reserva CR-… aprobada.» | No verificado |
+| AC-011 | FR-010, FR-014 | **Dado** una solicitud pendiente, **cuando** pulso «Rechazar», escribo un motivo y confirmo, **entonces** las franjas quedan libres (`stBase` devuelve `ok`), la reserva pasa a `rechazada` con ese `motivoRechazo`, el historial dice «Reserva rechazada», la auditoría registra «Rechazó reserva» con el motivo y aparece «Solicitud CR-… rechazada.» | No verificado |
+| AC-012 | FR-010 | **Dado** el diálogo de rechazo abierto, **cuando** pulso «Volver», **entonces** la solicitud sigue `pendiente`, la franja sigue tomada y no se escribe nada en la auditoría | No verificado |
+| AC-013 | FR-011 | **Dado** el diálogo de rechazo con el motivo vacío, **cuando** pulso «Rechazar», **entonces** hoy la solicitud se rechaza con `motivoRechazo:''` (comportamiento actual; obligatoriedad PENDIENTE sin Q asignada) | No verificado |
+| AC-014 | FR-012 | **Dado** el usuario en «Mis reservas», **entonces** la solicitud pendiente muestra «Pendiente de aprobación» sin QR; tras aprobarse muestra «Confirmada» con QR; tras rechazarse muestra «Rechazada» en el historial con el motivo escrito por el personal | No verificado |
+| AC-015 | FR-013 | **Dado** una solicitud pendiente que empieza en más de 30 minutos, **cuando** el usuario pulsa «Cancelar reserva» y confirma, **entonces** la reserva pasa a `cancelada`, la franja queda libre y se lee «Reserva cancelada. El horario quedó libre.» | No verificado |
+| AC-016 | FR-015 | **Dado** el personal en «Calendario de reservas», **cuando** abre una franja pendiente, **entonces** ve el detalle de la reserva y solo las acciones «Cancelar» y «Novedad»; Aprobar y Rechazar únicamente están en «Solicitudes pendientes» | No verificado |
+| AC-017 | FR-016 | **Dado** `cfg/general` con `correo.estado = 'no_configurado'`, **cuando** se aprueba o se rechaza una solicitud, **entonces** no se envía, no se simula ni se marca como enviado ningún correo | No verificado |
+| AC-018 | NFR-001 | **Dado** una solicitud pendiente de otra persona, **entonces** ninguna vista de usuario muestra su nombre, identificación, correo ni motivo: solo «Pendiente de aprobación» | No verificado |
+| AC-019 | NFR-002 | **Dado** la grilla con una franja pendiente, **entonces** la celda tiene `aria-label` que termina en «pendiente de aprobación» y la leyenda incluye «Pendiente de aprobación» | No verificado |
+| AC-020 | NFR-005 | **Dado** una solicitud pendiente, **cuando** pulso «Aprobar» dos veces seguidas, **entonces** el botón queda deshabilitado tras el primer clic y la reserva se aprueba una sola vez | No verificado |
+| AC-021 | NFR-006 | **Dado** la pestaña «Solicitudes pendientes», **cuando** abro el diálogo de rechazo con el teclado y lo cierro, **entonces** no hay violaciones serias de WCAG 2.1 A/AA en la pantalla ni en el diálogo y el foco vuelve al botón «Rechazar» de origen | No verificado (sin auditoría) |

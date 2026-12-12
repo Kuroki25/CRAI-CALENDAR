@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CRAI Reserva · Documentación del proyecto</title>
+<link rel="stylesheet" href="recursos/documentacion.css">
+</head>
+<body>
+<header class="cab">
+  <div class="cont">
+    <img src="recursos/imagenes/logo-uao-crai-color.png" alt="UAO · CRAI Centro de Recursos para el Aprendizaje y la Investigación" class="logo">
+    <p class="eyebrow">Documentación del proyecto · versión del 3 de diciembre de 2026</p>
+    <h1>CRAI Reserva y Experiencia del Usuario</h1>
+    <p class="lead">Plataforma web del CRAI-Biblioteca de la Universidad Autónoma de Occidente para reservar espacios y equipos, y para medir y gestionar la experiencia de los usuarios.</p>
+  </div>
+</header>
+
+<div class="cont dos">
+<nav class="indice" aria-label="Contenido">
+  <p class="eyebrow">Contenido</p>
+  <ol>
+    <li><a href="#abrir">Cómo abrir el proyecto</a></li>
+    <li><a href="#contexto">Contexto y objetivos</a></li>
+    <li><a href="#estructura">Estructura de carpetas</a></li>
+    <li><a href="#modulos">Módulos y funciones</a></li>
+    <li><a href="#catalogo">Catálogo vigente</a></li>
+    <li><a href="#computadores">Computadores y códigos de barras</a></li>
+    <li><a href="#usuarios">Usuarios, roles y programas</a></li>
+    <li><a href="#datos">Modelo de datos</a></li>
+    <li><a href="#tecnica">Arquitectura técnica</a></li>
+    <li><a href="#propuestas">Propuestas en diseño</a></li>
+    <li><a href="#despliegue">Despliegue institucional</a></li>
+    <li><a href="#principios">Principios y cumplimiento</a></li>
+    <li><a href="#pendientes">Pendientes</a></li>
+    <li><a href="#enlaces">Versiones publicadas</a></li>
+  </ol>
+</nav>
+
+<main class="cuerpo">
+
+<section id="abrir">
+<h2>1. Cómo abrir el proyecto</h2>
+<p>No necesita instalación. Descomprime la carpeta y abre con doble clic cualquiera de estas páginas en Chrome, Edge o Firefox:</p>
+<table>
+<thead><tr><th>Página</th><th>Qué es</th></tr></thead>
+<tbody>
+<tr><td><a href="plataforma/index.html">plataforma/index.html</a></td><td>La plataforma completa con el catálogo real del CRAI y sin reservas. Sirve para revisar la administración, cargar datos y probar reservas.</td></tr>
+<tr><td><a href="demo/index.html">demo/index.html</a></td><td>La misma plataforma con datos ficticios de demostración: reservas, encuestas, quejas y estadísticas generadas alrededor de la fecha de hoy. Incluye el selector «Vista del usuario / Vista de administración» para presentaciones.</td></tr>
+<tr><td><a href="propuesta-bienvenida/index.html">propuesta-bienvenida/index.html</a></td><td>Propuesta visual de la nueva página de entrada (versión computador). La versión celular está en <a href="propuesta-bienvenida/movil.html">movil.html</a>.</td></tr>
+</tbody>
+</table>
+<div class="aviso">
+<p><b>Importante: el modo local guarda los datos solo en tu navegador.</b> La versión publicada usa la base de datos compartida del entorno de artefactos de Claude. En esta descarga, el archivo <code>js/runtime-local.js</code> reemplaza esa base de datos por el almacenamiento del navegador (<code>localStorage</code>). Por eso:</p>
+<ul>
+<li>cada computador y cada navegador tiene sus propios datos; no se comparten;</li>
+<li>no hay inicio de sesión real: una barra en la esquina inferior derecha permite cambiar entre «Administración» y «Usuario», exportar los datos y reiniciar;</li>
+<li>no se envían correos: las notificaciones quedan en cola, igual que en la versión publicada.</li>
+</ul>
+<p>Para el uso real con estudiantes y personal se requiere el despliegue institucional descrito en la <a href="#despliegue">sección 11</a>.</p>
+</div>
+<p>Algunas funciones usan librerías externas que se cargan desde internet (códigos QR, exportación a Excel y PDF) y la tipografía Hanken Grotesk de Google Fonts. Sin conexión, la plataforma funciona, pero esas funciones no estarán disponibles y el texto se verá con la tipografía del sistema.</p>
+</section>
+
+<section id="contexto">
+<h2>2. Contexto y objetivos</h2>
+<p>El CRAI-Biblioteca de la UAO necesitaba una plataforma propia, funcional y con base de datos real, para:</p>
+<ul>
+<li>reservar salas, cubículos, computadores y zonas por franja horaria, con reglas, aprobación, registro de llegada con QR, control de inasistencias, estadísticas y exportaciones;</li>
+<li>medir la experiencia del usuario: encuestas dinámicas con indicadores CSAT, NPS y CES, y gestionar quejas, peticiones, reclamos, sugerencias y felicitaciones (PQRSF) con número de radicado, seguimiento y conversación continua en el mismo caso;</li>
+<li>reportar fallas de los computadores señalando posibles causas de hardware o software, identificando cada equipo por su código de barras;</li>
+<li>conocer cuántas personas solicitan las salas en grupo y cuántas realmente las usan.</li>
+</ul>
+<p>Requisitos que guiaron todo el desarrollo: mantener la identidad institucional de la UAO (vinotinto <code>#7B1C34</code>, rojo <code>#D50032</code>, blanco y grises), no usar botones decorativos, no inventar datos presentados como reales, proteger los datos personales según la Ley 1581 de 2012, y no simular integraciones (correo, SSO) que todavía no tienen credenciales institucionales.</p>
+<h3>Historia del proyecto</h3>
+<ol>
+<li><b>CRAI Reserva:</b> catálogo configurable (grupos, categorías, ubicaciones, características), disponibilidad en franjas de 15 minutos, reservas con aprobación, check-in con QR, panel administrativo, auditoría y exportaciones.</li>
+<li><b>Estadísticas de usabilidad y experiencia del usuario:</b> servicios evaluables, encuestas, indicadores, casos PQRSF con radicado <code>CRAI-AAAA-NNNNN</code>, escalamiento, cola de correos, análisis de comentarios, planes de acción e informes.</li>
+<li><b>Hoja de ruta:</b> recomendaciones de mejora frente al mercado, en un tablero colaborativo.</li>
+<li><b>Computadores 1 a 40:</b> código de barras por equipo, etiquetas imprimibles y solicitudes de mantenimiento con causas de hardware o software.</li>
+<li><b>Salas en grupo:</b> el usuario declara cuántas personas usarán la sala (máximo según capacidad), se registran los asistentes al llegar y las estadísticas comparan solicitado frente a usado.</li>
+<li><b>Demo de presentación:</b> versión con datos ficticios y un video corto.</li>
+<li><b>Plano interactivo:</b> fase 1 de análisis presentada; pendiente de validación y de los planos reales.</li>
+<li><b>Página de bienvenida:</b> propuesta visual con logo, ilustraciones y fotografías del CRAI, compromisos de uso y lista de espacios por piso.</li>
+<li><b>Catálogo real:</b> 9 tipos de espacio, 63 recursos, tiempos de reserva, 75 programas académicos, 4 facultades, 6 tipos de usuario y códigos de barras reales de 32 computadores.</li>
+</ol>
+</section>
+
+<section id="estructura">
+<h2>3. Estructura de carpetas</h2>
+<pre class="arbol">CRAI-Reserva-UAO/
+├── documentacion.html          ← este documento
+├── LEEME.md                    ← resumen en texto
+├── plataforma/                 ← plataforma con el catálogo real
+│   ├── index.html              ← estructura de la página
+│   ├── css/estilos.css         ← estilos (identidad UAO)
+│   └── js/
+│       ├── runtime-local.js    ← base de datos, usuario, archivos y descargas en el navegador
+│       ├── datos-catalogo.js   ← catálogo inicial (sin datos personales)
+│       ├── base.js             ← reservas, administración y utilidades
+│       └── modulos.js          ← experiencia del usuario, computadores, salas en grupo
+├── demo/                       ← misma estructura, con generador de datos ficticios
+├── propuesta-bienvenida/       ← página de entrada propuesta (computador y celular)
+│   ├── index.html · movil.html
+│   └── dc-lite.js              ← intérprete de las plantillas de la propuesta
+├── datos/
+│   ├── catalogo.json           ← el mismo catálogo en JSON, para importarlo a otra base
+│   └── computadores-codigos.csv
+├── despliegue/
+│   ├── crai_reserva_schema.sql        ← PostgreSQL: reservas, catálogo, seguridad por fila
+│   ├── crai_experiencia_schema.sql    ← PostgreSQL: encuestas, casos, radicados
+│   └── crai_notificaciones_worker.js  ← envío real de correos por SMTP o Microsoft Graph
+└── recursos/
+    ├── documentacion.css
+    └── imagenes/  (logo, fotografías e ilustraciones del CRAI)</pre>
+</section>
+
+<section id="modulos">
+<h2>4. Módulos y funciones</h2>
+<h3>4.1 Reservas (usuario)</h3>
+<ul>
+<li>Portada «Reserva tu espacio en el CRAI» con buscador, fecha, ubicación y número de personas.</li>
+<li>Filtro «Tipo de espacio o recurso» agrupado por piso; al elegir un tipo se muestran su tiempo máximo de reserva y su capacidad, la hora final se completa sola y no se permite superar el límite.</li>
+<li>Grilla de disponibilidad por franjas con estados: disponible, pendiente, reservado, bloqueado, mantenimiento y no disponible.</li>
+<li>Ficha de cada espacio con capacidad, equipamiento, reglas y tiempo de reserva.</li>
+<li>Formulario de reserva con validaciones: capacidad, cupos por día y por semana según tipo de usuario, anticipación, horario, duración y cruces.</li>
+<li>Salas en grupo: el usuario indica cuántas personas usarán la sala, incluyéndose (1 a la capacidad).</li>
+<li>Mis reservas, cancelación según la regla de tiempo, QR para registrar la llegada, Mis datos.</li>
+<li>Identificación sin puntos (se limpian automáticamente), programa académico desde lista desplegable (pregrado, posgrado u otra dependencia).</li>
+</ul>
+<h3>4.2 Administración de reservas</h3>
+<p>Resumen general · Calendario de reservas · Solicitudes pendientes · Reservas y asistencia (registro de llegada y devolución, inasistencias) · Espacios, puestos y equipos · Bloqueos y mantenimiento · Catálogo y formularios · Políticas de reserva · Usuarios y roles · Configuración · Auditoría. Exportaciones en CSV y Excel.</p>
+<h3>4.3 Experiencia del usuario</h3>
+<p>Dashboard de experiencia · Indicadores y fórmulas (CSAT, NPS, CES) · Encuestas dinámicas por servicio · Servicios evaluables · Usuarios y caracterización · Quejas y solicitudes (PQRSF con radicado, responsables, escalamiento por niveles y conversación con el usuario en el mismo caso) · Respuestas abiertas (clasificación sugerida que revisa el personal) · Planes de acción · Informes · Correo y escalamiento.</p>
+<p>El usuario consulta sus solicitudes en «Mis solicitudes», responde dentro del mismo caso y recibe las actualizaciones sin crear una solicitud nueva.</p>
+<h3>4.4 Computadores y mantenimiento</h3>
+<ul>
+<li>40 computadores en el segundo piso, cada uno con código de barras y etiqueta imprimible (PDF).</li>
+<li>Reporte de falla: el usuario elige el equipo («Computador 1 · Código de barras 115327») o escanea su etiqueta, indica si cree que la falla es de hardware, software o ambos, y marca las posibles causas.</li>
+<li>El caso queda como solicitud de mantenimiento con radicado y el correo al CRAI incluye equipo, código y causas.</li>
+</ul>
+<h3>4.5 Estadísticas de salas en grupo</h3>
+<p>Cuántos usuarios solicitaron sala en grupo, cuántas reservas se usaron, personas declaradas frente a personas que asistieron y distribución por tamaño de grupo.</p>
+<h3>4.6 Roles</h3>
+<table>
+<thead><tr><th>Rol</th><th>Qué puede hacer</th></tr></thead>
+<tbody>
+<tr><td>Superadministrador</td><td>Todo, incluidas políticas, usuarios y roles, configuración y auditoría.</td></tr>
+<tr><td>Administrador</td><td>Catálogo, reservas, solicitudes, bloqueos y módulo de experiencia.</td></tr>
+<tr><td>Atención</td><td>Calendario, reservas y asistencia, atención de casos.</td></tr>
+<tr><td>Responsable</td><td>Casos que se le asignan.</td></tr>
+<tr><td>Analista</td><td>Dashboard, indicadores e informes de experiencia.</td></tr>
+<tr><td>Usuario</td><td>Reservar, ver sus reservas, responder encuestas y crear y seguir sus solicitudes.</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="catalogo">
+<h2>5. Catálogo vigente</h2>
+<table>
+<thead><tr><th>Tipo de espacio o recurso</th><th>Piso</th><th>Cantidad</th><th>Capacidad máxima</th><th>Tiempo de reserva</th><th>Equipamiento y notas</th></tr></thead>
+<tbody>
+<tr><td>Sala de lectura</td><td>1</td><td>1 sala</td><td>10 personas</td><td>2 horas</td><td>Televisor y DVD. También llamada sala audiovisual.</td></tr>
+<tr><td>Sala de capacitaciones</td><td>2</td><td>1 sala</td><td>35 personas</td><td>1 hora y 30 minutos</td><td>Computador y videobeam. Requiere aprobación.</td></tr>
+<tr><td>Sala de estudio en grupo</td><td>2</td><td>5 salas</td><td>8 personas</td><td>2 horas</td><td>Televisor, tablero, cable HDMI y wifi. Traer marcadores borrables.</td></tr>
+<tr><td>Cubículos individuales</td><td>2</td><td>8 cubículos</td><td>1 persona</td><td>2 horas</td><td></td></tr>
+<tr><td>Computadores</td><td>2</td><td>40 equipos</td><td>1 persona</td><td>2 horas</td><td>Para actividades académicas.</td></tr>
+<tr><td>Zona Gamer/Videojuegos</td><td>3</td><td>1 zona</td><td>2 personas</td><td>1 hora y 30 minutos</td><td></td></tr>
+<tr><td>Zona Audiovisual</td><td>3</td><td>4 zonas</td><td>2 personas</td><td>2 horas</td><td>Televisor, DVD y diademas.</td></tr>
+<tr><td>Zona de Películas</td><td>3</td><td>1 zona</td><td>5 personas</td><td>2 horas</td><td></td></tr>
+<tr><td>Sala Digicampus</td><td>3</td><td>2 salas</td><td>20 personas</td><td>1 hora y 30 minutos</td><td>Tecnología de punta. Requiere aprobación.</td></tr>
+</tbody>
+</table>
+<p>Total: 63 recursos activos. Tiempo mínimo de reserva: 30 minutos en cubículos, computadores y zonas; 1 hora en salas. Horario general: 7:00 a 21:00, lunes a sábado, con tolerancia de llegada de 15 minutos.</p>
+<p>Grupos de la portada: Salas · Uso individual · Capacitaciones · Zonas de entretenimiento. La Sala CELEE quedó por fuera por decisión del CRAI. Los tipos anteriores (portátil, televisor, audífonos, consola, sala individual, sala especializada, puesto de lectura y espacio para actividades) están desactivados, no borrados, para conservar el historial.</p>
+</section>
+
+<section id="computadores">
+<h2>6. Computadores y códigos de barras</h2>
+<p>Se cargaron los códigos reales de 32 equipos (lista completa en <code>datos/computadores-codigos.csv</code>).</p>
+<ul>
+<li><b>Código repetido:</b> el 115329 aparece en los computadores 9 y 11. Se asignó al 9; el 11 queda pendiente.</li>
+<li><b>Sin código en la lista:</b> computadores 4, 13, 23, 25, 28, 31 y 38. Muestran «Código de barras pendiente».</li>
+</ul>
+</section>
+
+<section id="usuarios">
+<h2>7. Usuarios, roles y programas</h2>
+<p><b>Tipos de usuario:</b> Estudiante, Profesor, Administrativo, Egresado, Invitado, Investigador. Cada tipo tiene sus propios límites de reservas por día y por semana y su anticipación máxima, editables en Políticas de reserva.</p>
+<p><b>Programas académicos:</b> 36 de pregrado y 39 de posgrado, con la opción «Dependencia administrativa u otro programa». Se administran en la pestaña Programas.</p>
+<p><b>Facultades:</b> Facultad de Ingeniería y Ciencias Básicas · Facultad de Arquitectura, Urbanismo y Diseño · Facultad de Ciencias Empresariales y Jurídicas · Facultad de Comunicación Social, Humanidades y Artes.</p>
+<p>Pendiente: la relación de cada programa con su facultad. Con ella, la facultad se completa sola y las estadísticas por facultad quedan completas.</p>
+</section>
+
+<section id="datos">
+<h2>8. Modelo de datos</h2>
+<p>Base de datos documental organizada en colecciones. Cada documento tiene un identificador y campos JSON.</p>
+<table>
+<thead><tr><th>Colección</th><th>Contenido</th><th>Quién escribe</th></tr></thead>
+<tbody>
+<tr><td><code>cfg/general</code>, <code>cfg/experiencia</code></td><td>Horario, tolerancia, motivos, logo, correo; parámetros del módulo de experiencia, causas de falla, tiempos de escalamiento.</td><td>Administración</td></tr>
+<tr><td><code>grupos</code>, <code>categorias</code>, <code>ubicaciones</code>, <code>caracteristicas</code></td><td>Catálogo configurable: grupos de la portada, tipos de espacio, pisos y características.</td><td>Administración</td></tr>
+<tr><td><code>recursos</code></td><td>Cada espacio o equipo: nombre, código, código de barras, categoría, ubicación, capacidad, duración mínima y máxima, anticipación, aprobación, estado, equipamiento, reglas, foto.</td><td>Administración</td></tr>
+<tr><td><code>tiposUsuario</code>, <code>roles</code>, <code>bloqueos</code></td><td>Límites por tipo de usuario, roles del personal, bloqueos y mantenimientos programados.</td><td>Administración</td></tr>
+<tr><td><code>ocupacion/{recurso}__{fecha}</code></td><td>Franjas de 15 minutos ocupadas de cada recurso por día (sin datos personales). Se escribe con bloqueo cooperativo para evitar dobles reservas.</td><td>Usuarios autenticados</td></tr>
+<tr><td><code>reservas/{usuario}</code></td><td>Reservas de cada usuario, con código, estado, personas, asistentes y registro de llegada.</td><td>El propio usuario y administración</td></tr>
+<tr><td><code>perfiles/{usuario}</code></td><td>Nombre, identificación, correo, tipo de usuario, programa.</td><td>El propio usuario y administración</td></tr>
+<tr><td><code>servicios</code>, <code>servCategorias</code>, <code>programas</code>, <code>encuestas</code></td><td>Servicios evaluables, programas académicos y encuestas dinámicas.</td><td>Administración</td></tr>
+<tr><td><code>respuestas/{usuario}</code>, <code>casos/{usuario}</code>, <code>cola/{usuario}</code></td><td>Respuestas a encuestas, casos PQRSF y correos en cola de cada usuario.</td><td>El propio usuario y administración</td></tr>
+<tr><td><code>contadores/casos-AAAA</code></td><td>Consecutivo del radicado por año.</td><td>Usuarios autenticados (con bloqueo)</td></tr>
+<tr><td><code>casosInternos</code>, <code>directorio</code>, <code>clasificacion</code>, <code>planes</code>, <code>auditoria</code></td><td>Notas internas de casos, directorio de usuarios, clasificación de comentarios, planes de acción y auditoría.</td><td>Solo administración</td></tr>
+</tbody>
+</table>
+<p>Las reglas de acceso de la versión publicada (18 en total) impiden que un usuario lea datos de otros: los datos personales viven en documentos por usuario que solo él y el personal pueden abrir, y la disponibilidad pública solo contiene franjas ocupadas.</p>
+<p>El catálogo completo está en <code>datos/catalogo.json</code> (formato: <code>{"coleccion/id": {campos}}</code>). No incluye perfiles, reservas ni casos.</p>
+</section>
+
+<section id="tecnica">
+<h2>9. Arquitectura técnica</h2>
+<ul>
+<li><b>Aplicación de una sola página</b> en HTML, CSS y JavaScript sin framework ni compilación. La navegación usa el fragmento de la URL: <code>#inicio</code>, <code>#mis-reservas</code>, <code>#admin</code>, <code>#experiencia</code>, <code>#solicitud</code>, <code>#mis-solicitudes</code>, <code>#encuesta-&lt;id&gt;</code>, <code>#caso-&lt;radicado&gt;</code>.</li>
+<li><b><code>base.js</code></b> contiene el estado global <code>S</code>, la suscripción a colecciones, la disponibilidad (<code>stBase</code>, <code>rangeFree</code>), la grilla, el formulario de reserva, el check-in y la administración.</li>
+<li><b><code>modulos.js</code></b> extiende la base sin modificarla, envolviendo funciones existentes (por ejemplo <code>ficha</code>, <code>renderMis</code>, <code>validarCodigo</code>) y agregando pestañas a <code>TABS</code>. Contiene la experiencia del usuario, computadores y mantenimiento, salas en grupo, listas de programas y facultades.</li>
+<li><b>Servicios del entorno:</b> la aplicación pide <code>claude.use('db' | 'user' | 'assets' | 'downloads')</code>. En la versión publicada los entrega Claude; en esta descarga los entrega <code>runtime-local.js</code>. Para un servidor propio basta con implementar esa misma interfaz sobre la API institucional.</li>
+<li><b>Librerías externas</b> (CDN, versiones fijas): qrcodejs 1.0.0, SheetJS xlsx 0.18.5, jsPDF 2.5.1 y jsPDF-AutoTable 3.8.2. Los códigos de barras Code 128 se generan con código propio (verificado con un lector).</li>
+<li><b>Pruebas</b> automáticas con jsdom durante el desarrollo: reservas, experiencia del usuario, computadores y mantenimiento, salas en grupo, tiempos de reserva, identificación, programas, agrupación por piso y demo.</li>
+</ul>
+</section>
+
+<section id="propuestas">
+<h2>10. Propuestas en diseño</h2>
+<h3>Página de bienvenida</h3>
+<p>Portada clara con el lema «Encuentra tu espacio. Haz que las ideas sucedan.», buscador de disponibilidad, accesos rápidos con ilustraciones, exploración por pisos, «Cuéntanos qué vas a hacer», cifras del CRAI calculadas en vivo y botón «Reservar espacio» con la lista de espacios por piso. Incluye «Compromisos de uso»: antes de reservar, el usuario lee y acepta los compromisos (no consumir alimentos, respetar la capacidad, llegar a tiempo y, en salas en grupo, traer marcadores); el botón pasa de rojo a verde al aceptarlos. Las cifras entre corchetes se reemplazan por datos reales al implementarla.</p>
+<h3>Plano interactivo por piso</h3>
+<p>Fase 1 presentada: colecciones <code>pisos</code>, <code>planos/{piso}</code> (figuras con coordenadas normalizadas, borrador y publicado) y <code>zonas</code> de libre acceso; vista «Plano» con colores de estado según fecha y hora; editor de administración (rectángulos, polígonos, mover, redimensionar, rotar) que vincula cada figura con un recurso existente. Pendiente de validación y de los planos arquitectónicos reales.</p>
+</section>
+
+<section id="despliegue">
+<h2>11. Despliegue institucional</h2>
+<ol>
+<li><b>Base de datos:</b> PostgreSQL (o Supabase) con <code>despliegue/crai_reserva_schema.sql</code> y <code>crai_experiencia_schema.sql</code>. La regla contra dobles reservas la impone el motor con <code>EXCLUDE USING gist</code>; la seguridad por fila limita a cada usuario a sus propios datos; el radicado se genera con <code>siguiente_radicado()</code>; las inasistencias se procesan con <code>pg_cron</code>.</li>
+<li><b>Autenticación:</b> inicio de sesión institucional (SSO de la UAO, por ejemplo Microsoft Entra ID) autorizado por TI.</li>
+<li><b>Correo:</b> <code>crai_notificaciones_worker.js</code> envía la cola por SMTP autenticado o Microsoft Graph. Solo marca «enviado» cuando el servidor acepta el mensaje. Requiere la cuenta de servicio y las credenciales de TI.</li>
+<li><b>Adaptador:</b> implementar la interfaz <code>claude.use(...)</code> (o reemplazar las llamadas a <code>S.db</code>) sobre la API del servidor, tomando <code>runtime-local.js</code> como referencia.</li>
+<li><b>Importar el catálogo</b> desde <code>datos/catalogo.json</code>.</li>
+</ol>
+</section>
+
+<section id="principios">
+<h2>12. Principios y cumplimiento</h2>
+<ul>
+<li>Ley 1581 de 2012: datos personales visibles solo para su titular y el personal autorizado; la disponibilidad pública no muestra nombres.</li>
+<li>No se simulan envíos de correo ni integraciones sin credenciales y autorización institucional.</li>
+<li>No se inventan tiempos legales de respuesta, versiones del logotipo, ubicaciones en los planos ni datos presentados como reales. Los datos ficticios existen solo en la demo y están identificados.</li>
+<li>La clasificación automática de comentarios es solo una sugerencia que revisa el personal.</li>
+<li>Accesibilidad: navegación por teclado, etiquetas en formularios, contraste suficiente y respeto por la preferencia de movimiento reducido.</li>
+</ul>
+</section>
+
+<section id="pendientes">
+<h2>13. Pendientes</h2>
+<ul>
+<li>Códigos de barras de los computadores 4, 11, 13, 23, 25, 28, 31 y 38.</li>
+<li>Relación programa académico → facultad.</li>
+<li>Planos arquitectónicos de cada piso y validación de la propuesta del plano interactivo.</li>
+<li>Validación de la propuesta de bienvenida y del color rojo definitivo (<code>#D50032</code> de la interfaz o <code>#FF051E</code> del logo).</li>
+<li>Equipamiento concreto de las salas Digicampus y numeración real de salas, cubículos y zonas.</li>
+<li>Credenciales de correo, inicio de sesión institucional y servidor PostgreSQL (TI UAO).</li>
+<li>Corrección de detalles en dos ilustraciones: «DIGICAMPU» sin S y números repetidos en los cubículos.</li>
+</ul>
+</section>
+
+<section id="enlaces">
+<h2>14. Versiones publicadas</h2>
+<p>Se abren con la cuenta de Claude que las creó o con quienes se hayan compartido.</p>
+<ul>
+<li>Plataforma: https://claude.ai/artifact/6yThw1JHbXWktPi4c4AULZ</li>
+<li>Demo: https://claude.ai/artifact/3ghBUkib68vaVyfqgJwmjd</li>
+<li>Propuesta de bienvenida: https://claude.ai/artifact/QLDduBpJa8MroL5kQKB3vr</li>
+<li>Hoja de ruta: https://claude.ai/artifact/E6xTsVrJzunYLVza3JAeys</li>
+<li>Video de presentación: https://claude.ai/artifact/E7SY1aervVunt83xFrqd3T</li>
+</ul>
+</section>
+
+</main>
+</div>
+<footer class="pie"><div class="cont"><p>CRAI-Biblioteca UAO. Un espacio para aprender, crear y conectar.</p></div></footer>
+</body>
+</html>

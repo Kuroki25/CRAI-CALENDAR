@@ -1,0 +1,314 @@
+ACTUALIZACIÓN DE LA ENCUESTA DE SATISFACCIÓN GENERAL DEL CRAI-BIBLIOTECA
+
+Actúa como desarrollador senior y especialista en diseño UX/UI, formularios institucionales, bases de datos y análisis de encuestas.
+
+Necesito que actualices la encuesta de satisfacción general del CRAI-Biblioteca en el proyecto existente.
+
+1. UBICACIÓN DE LAS NUEVAS PREGUNTAS
+
+A partir del botón «Comenzar encuesta», incorporar las preguntas que se describen a continuación.
+
+Organizar la encuesta en secciones temáticas para que sea fácil de responder, visualmente agradable y no resulte demasiado extensa en una sola pantalla.
+
+Mantener las preguntas obligatorias, los tipos de respuesta y las opciones indicadas.
+
+2. PREGUNTAS DE LA ENCUESTA
+SECCIÓN 1. FRECUENCIA Y USO DE LOS SERVICIOS
+
+Pregunta 1. ¿Con qué frecuencia utiliza usted los recursos y servicios del CRAI-Biblioteca?
+
+Tipo de respuesta: opción única. Obligatoria: Sí.
+
+Opciones:
+
+Más de dos veces por semana.
+Al menos una vez por semana.
+Al menos una vez cada quince días.
+Al menos una vez al mes.
+Dos veces por semestre.
+Temporalmente (época de exámenes).
+No la visito. ¿Por qué?
+
+Si el usuario selecciona «No la visito», habilitar un campo adicional de texto para que explique el motivo.
+
+Pregunta 2. Indícanos los motivos por los cuales utilizas el CRAI.
+
+Tipo de respuesta: selección múltiple. Obligatoria: Sí.
+
+Permitir seleccionar varias opciones:
+
+Para estudiar usando el material del CRAI.
+Para hacer consultas sobre un tema determinado.
+Para leer.
+Para participar de las actividades culturales.
+Para encontrarme con amigos y compañeros.
+Para utilizar los computadores.
+Para utilizar los iPad.
+Para utilizar los videojuegos.
+Para pasar tiempo libre.
+Para ver películas.
+Para hacer trabajos en grupo.
+Para préstamo de libros.
+Para escuchar música.
+Para descansar.
+Para capacitaciones.
+Para asesorías.
+Para consultar los recursos.
+Para estudiar usando materiales propios.
+Uso de sala de estudio.
+Uso de cubículos individuales.
+Otro. ¿Cuál?
+
+Si selecciona «Otro», habilitar un campo de texto para especificar la respuesta.
+
+SECCIÓN 2. RECURSOS BIBLIOGRÁFICOS
+
+Pregunta 3. ¿Cómo considera el nivel de actualización y variedad de los materiales disponibles en el CRAI-Biblioteca?
+
+Tipo de respuesta: escala Likert. Obligatoria: Sí.
+
+Aspecto a evaluar: Material bibliográfico (libros, películas, revistas, periódicos y diccionarios).
+
+Pregunta 4. ¿El material físico y digital disponible en la biblioteca es de alta calidad y responde a los programas de sus asignaturas?
+
+Tipo de respuesta: escala Likert. Obligatoria: Sí.
+
+SECCIÓN 3. RECURSOS, SERVICIOS Y ACTIVIDADES
+
+Pregunta 5. ¿Cómo calificas la calidad de los recursos, servicios y actividades ofrecidas por el CRAI-Biblioteca?
+
+Tipo de respuesta: escala Likert.
+
+Aspectos a evaluar:
+
+Préstamo de computadores.
+Cubículos audiovisuales.
+Escaneo de documentos.
+Préstamo de iPad.
+Revisión de trabajos de grado.
+Videojuegos.
+Servicios culturales (clubes de lectura y Vive el CRAI).
+
+Obligatoria: Sí.
+
+SECCIÓN 4. RECURSOS DIGITALES
+
+Pregunta 6. ¿Cómo calificas nuestros recursos digitales?
+
+Tipo de respuesta: escala Likert. Obligatoria: Sí.
+
+Aspectos a evaluar:
+
+Bases de datos.
+Catálogo en línea.
+Contenidos digitales.
+Libros electrónicos.
+Literatura en línea.
+Repositorio institucional.
+Tutorías y guías CRAI.
+
+Pregunta 7. ¿Con qué frecuencia utiliza las bases de datos del CRAI-Biblioteca para sus trabajos e investigaciones académicas?
+
+Tipo de respuesta: escala de frecuencia. Obligatoria: Sí.
+
+Pregunta 8. Con base en su experiencia, ¿cómo califica la facilidad de acceso y uso de los recursos digitales del CRAI?
+
+Tipo de respuesta: escala Likert. Obligatoria: Sí.
+
+Aspectos a evaluar:
+
+Bases de datos.
+Catálogo en línea.
+Contenidos digitales.
+Libros electrónicos.
+Literatura en línea.
+Repositorio institucional.
+Tutorías y guías CRAI.
+SECCIÓN 5. ATENCIÓN Y ACOMPAÑAMIENTO
+
+Pregunta 9. ¿Cómo califica la orientación y apoyo brindados por el personal del CRAI?
+
+Tipo de respuesta: escala Likert. Obligatoria: Sí.
+
+Aspectos a evaluar:
+
+Actitud de servicio.
+Agilidad.
+Amabilidad.
+Respeto.
+Atención personalizada.
+Cumplimiento del horario.
+Información clara y completa.
+Manifiesta voluntad de ayudar.
+SECCIÓN 6. IMPACTO ACADÉMICO E INSTITUCIONAL
+
+Pregunta 10. ¿Los servicios del CRAI-Biblioteca han facilitado que sus equipos de trabajo consoliden liderazgos académicos claros?
+
+Tipo de respuesta: escala Likert. Obligatoria: Sí.
+
+Pregunta 11. En general, los servicios del CRAI favorecen el desarrollo académico, investigativo y cultural de la institución.
+
+Tipo de respuesta: escala Likert. Obligatoria: Sí.
+
+SECCIÓN 7. ESPACIOS E INFRAESTRUCTURA
+
+Pregunta 12. El espacio del CRAI estimula el estudio, el aprendizaje, la investigación y la cultura.
+
+Tipo de respuesta: escala Likert. Obligatoria: Sí.
+
+Aspectos a evaluar:
+
+Espacio físico.
+Iluminación.
+Señalización.
+Ventilación.
+Conectividad.
+Limpieza.
+Nivel de ruido.
+Comodidad.
+Horario 24/7.
+Sala de capacitaciones.
+Cubículos de estudio.
+Sala de estudio.
+Sala de lectura.
+Salones de Digicampus.
+
+Pregunta 13. ¿Se siente corresponsable del cuidado de los equipos tecnológicos y del silencio en las zonas de estudio?
+
+Tipo de respuesta: escala Likert. Obligatoria: Sí.
+
+SECCIÓN 8. COMUNICACIÓN INSTITUCIONAL
+
+Pregunta 14. ¿Cómo califica las herramientas de comunicación que ofrece el CRAI?
+
+Tipo de respuesta: escala Likert. Obligatoria: Sí.
+
+Valora los contenidos que ofrecemos a través de nuestras redes sociales:
+
+Facebook.
+Instagram.
+WhatsApp.
+SECCIÓN 9. OPINIONES Y SUGERENCIAS
+
+Pregunta 15. ¿Cómo podemos mejorar los espacios para que tengas una mejor experiencia en el CRAI-Biblioteca?
+
+Tipo de respuesta: texto de varias líneas. Obligatoria: Sí.
+
+Texto de ayuda: «Escriba su respuesta».
+
+Pregunta 16. Si tienes alguna sugerencia, queja o felicitación que nos ayude a mejorar nuestros servicios, déjala aquí.
+
+Tipo de respuesta: texto de varias líneas. Obligatoria: Sí.
+
+Texto de ayuda: «Escriba su respuesta».
+
+SECCIÓN 10. BIBLIOTECA ABIERTA 24 HORAS
+
+Pregunta 17. ¿Conoces o has utilizado la iniciativa de Biblioteca abierta 24 horas?
+
+Tipo de respuesta: opción única. Obligatoria: Sí.
+
+Opciones:
+
+Sí.
+No.
+
+Pregunta 18. ¿Qué tanto valoras tener el espacio de la Biblioteca disponible 24 horas?
+
+Tipo de respuesta: escala de calificación. Obligatoria: Sí.
+
+Permitir calificar de 1 a 5, donde:
+
+1: Nada valioso.
+2: Poco valioso.
+3: Moderadamente valioso.
+4: Muy valioso.
+5: Extremadamente valioso.
+3. ESCALAS DE VALORACIÓN
+
+Para mantener uniformidad en la encuesta, utilizar las siguientes escalas:
+
+Escala Likert de satisfacción:
+
+Muy malo.
+Malo.
+Regular.
+Bueno.
+Excelente.
+No aplica / No sabe (cuando corresponda).
+
+Escala de frecuencia:
+
+Nunca.
+Casi nunca.
+Algunas veces.
+Casi siempre.
+Siempre.
+
+IMPORTANTE: Las preguntas que evalúan frecuencia deben utilizar la escala de frecuencia y no la escala de satisfacción.
+
+En las preguntas que contienen varios aspectos por evaluar, implementar una matriz Likert donde cada aspecto sea una fila y las opciones de valoración sean columnas.
+
+En dispositivos móviles, convertir las matrices en tarjetas individuales para evitar desplazamientos horizontales incómodos.
+
+4. ORGANIZACIÓN Y EXPERIENCIA DE USUARIO
+
+Distribuir las preguntas en secciones visuales.
+
+Implementar:
+
+Indicador de progreso de la encuesta.
+Numeración de las preguntas.
+Diseño responsive.
+Botones «Anterior» y «Siguiente».
+Validación de preguntas obligatorias.
+Mensajes claros cuando falte responder una pregunta.
+Conservación de respuestas al regresar a secciones anteriores.
+Posibilidad de guardar el avance si la arquitectura actual lo permite.
+
+Evitar mostrar todas las preguntas simultáneamente.
+
+5. MENSAJE FINAL
+
+Crear una última sección denominada:
+
+«¡Muchas gracias por participar en nuestra encuesta de satisfacción!»
+
+Mensaje:
+
+«Tu opinión es muy importante para nosotros. Gracias por ayudarnos a mejorar continuamente los espacios, recursos y servicios del CRAI-Biblioteca».
+
+Incluir un botón «Finalizar encuesta».
+
+Después de enviar las respuestas, mostrar una confirmación de envío exitoso.
+
+6. ALMACENAMIENTO Y REPORTES
+
+Guardar todas las respuestas en la base de datos existente, asociándolas al usuario, perfil y fecha de respuesta.
+
+Permitir que el personal autorizado consulte los resultados y genere reportes estadísticos.
+
+Los reportes deben permitir:
+
+Consultar resultados por pregunta.
+Comparar resultados por tipo de usuario.
+Filtrar por programa académico.
+Filtrar por facultad y dependencia.
+Identificar motivos de uso del CRAI.
+Analizar frecuencia de visitas.
+Evaluar la satisfacción de recursos, servicios y espacios.
+Identificar oportunidades de mejora.
+Exportar resultados a Excel o CSV, si la plataforma lo permite.
+7. INSTRUCCIONES FINALES
+
+Implementa directamente las nuevas preguntas en el sitio web actual.
+
+Conserva los perfiles de usuarios, programas académicos, facultades y dependencias que ya se incorporaron anteriormente.
+
+No elimines ni dupliques preguntas o funcionalidades existentes.
+
+Respeta la numeración, el carácter obligatorio y las opciones de respuesta.
+
+Verifica el correcto funcionamiento de las validaciones, matrices Likert, campos condicionales, almacenamiento y envío final de la encuesta.
+
+El resultado debe ser una encuesta institucional moderna, organizada, fácil de responder y que permita al CRAI obtener información útil para la toma de decisiones y el mejoramiento continuo.

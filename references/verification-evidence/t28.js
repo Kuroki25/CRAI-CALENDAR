@@ -1,0 +1,23 @@
+const {chromium,devices}=require('playwright');
+const [,,URL,tag]=process.argv;
+(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1366,height:900}});
+const errs=[];p.on('pageerror',e=>errs.push('PAGEERR '+e.message));
+await p.route(/googleapis|gstatic|cdnjs/,r=>r.abort());
+await p.goto(URL+'#inicio');await p.waitForTimeout(4000);
+const close=()=>p.evaluate(()=>{for(const d of document.querySelectorAll('dialog[open]'))if(d.id!=='uRec')d.close()});await close();
+console.log(tag,'marca',await p.$eval('.brand-t',e=>e.innerText),'| logo',await p.$eval('#logoSlot img',i=>i.naturalWidth>0),'| hero',await p.$eval('#app h1',e=>e.innerText),'| demobar',!!(await p.$('.demobar')),'| nav',await p.$$eval('#nav a',a=>a.map(x=>x.innerText.trim()).join(',')));
+await p.screenshot({path:`shots/${tag}-home.png`});
+await p.selectOption('#ufTipo','c-cubiculo');await p.click('.u-go');await p.waitForTimeout(700);await close();
+const s1=await p.$('[data-exp="c-cubiculo"]');if(s1)await s1.click();await p.click('.u-type [data-sel]');await p.waitForTimeout(300);
+await p.click('#uSbGo',{force:true});await p.waitForTimeout(300);console.log(tag,'recomendaciones',await p.$eval('#uRec',d=>d.open));
+await p.check('#uRecA');await p.click('#uRecGo');await p.waitForTimeout(500);
+await p.fill('#pNom','Ana Prueba');await p.fill('#pCod','123456');await p.fill('#pMail','ana@uao.edu.co');
+await p.selectOption('#pTipo',{label:'Estudiante'});await p.waitForTimeout(150);await p.fill('#prProg','derecho');await p.waitForTimeout(150);await p.keyboard.press('ArrowDown');await p.keyboard.press('Enter');
+await p.selectOption('#rMot',{index:1});await p.check('#pLey');await p.click('#rgo',{force:true});await p.waitForTimeout(2500);
+console.log(tag,'reserva',await p.evaluate(()=>{const x=Object.values(S.mis)[0];return x?`${x.codigo} ${x.estado} ${x.datos.programa} rec:${!!x.recomendaciones}`:'ninguna'}),'| perfil',await p.evaluate(()=>S.perfil?.programa+' / '+S.perfil?.tipoUsuario));
+await p.click('#dx').catch(()=>{});
+for(const h of ['#mis-reservas','#experiencia','#admin']){await p.evaluate(x=>location.hash=x,h);await p.waitForTimeout(900);await close();console.log(tag,h,await p.$eval('#app h1',e=>e.innerText).catch(()=>'-'))}
+const m=await b.newPage({...devices['iPhone 13']});m.on('pageerror',e=>errs.push('M '+e.message));await m.route(/googleapis|gstatic|cdnjs/,r=>r.abort());
+await m.goto(URL+'#inicio');await m.waitForTimeout(3500);await m.evaluate(()=>{for(const d of document.querySelectorAll('dialog[open]'))d.close()});
+console.log(tag,'móvil sin scroll horizontal',await m.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+console.log(tag,errs.length?errs.join('\n'):'sin errores');await b.close()})();

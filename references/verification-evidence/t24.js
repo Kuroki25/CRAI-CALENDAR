@@ -1,0 +1,17 @@
+const {chromium}=require('playwright');const fs=require('fs');
+const V=process.cwd()+'/vend/node_modules/';
+(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1280,height:1000},acceptDownloads:true});const errs=[];p.on('pageerror',e=>errs.push(e.message));
+await p.route(/googleapis|gstatic/,r=>r.abort());await p.route(/cdnjs/,r=>r.abort());
+await p.route(/cdnjs.*jspdf\.umd/,r=>r.fulfill({contentType:'text/javascript',body:fs.readFileSync(V+'jspdf/dist/jspdf.umd.min.js')}));
+await p.route(/cdnjs.*autotable/,r=>r.fulfill({contentType:'text/javascript',body:fs.readFileSync(V+'jspdf-autotable/dist/jspdf.plugin.autotable.min.js')}));
+await p.goto('file://'+process.cwd()+'/paquete/CRAI-Reserva-UAO/demo/index.html');await p.waitForTimeout(3500);const close=()=>p.evaluate(()=>{for(const d of document.querySelectorAll('dialog[open]'))d.close()});await close();
+await p.click('.demobar button[data-v="admin"]');await p.waitForTimeout(800);await p.evaluate(()=>{location.hash='#admin'});await p.waitForTimeout(1200);await close();
+await p.click('#snav button[data-t="xinformes"]');await p.waitForTimeout(700);await close();
+await p.selectOption('#xdP','anio');await p.waitForTimeout(400);
+await p.selectOption('#xdPr',{label:'Ingeniería Informática'});await p.waitForTimeout(300);
+await p.selectOption('#xdF',{label:'Facultad de Ingeniería y Ciencias Básicas'});await p.waitForTimeout(300);
+await p.selectOption('#xdDep',{label:'Vicerrectoría Académica'});await p.waitForTimeout(300);
+await p.evaluate(()=>{window.__pdf=null;S.downloads={save:async o=>{window.__pdf=Array.from(new Uint8Array(o.data))}}});
+console.log("jspdf",await p.evaluate(()=>!!window.jspdf),await p.$$eval("button",b=>b.filter(x=>/PDF/.test(x.innerText)).map(x=>x.id+":"+x.innerText)));await p.evaluate(()=>{const b=[...document.querySelectorAll("button")].find(x=>/Descargar PDF/.test(x.innerText));b.click()});await p.waitForTimeout(2500);
+const arr=await p.evaluate(()=>window.__pdf);if(!arr)throw new Error('sin pdf');fs.writeFileSync('shots/inf.pdf',Buffer.from(arr));
+console.log('d after:',JSON.stringify(await p.evaluate(()=>({prog:S.x.d.prog,fac:S.x.d.fac,dep:S.x.d.dep}))),errs);await b.close()})();

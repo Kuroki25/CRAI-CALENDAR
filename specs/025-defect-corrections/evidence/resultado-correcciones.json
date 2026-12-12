@@ -1,0 +1,138 @@
+{
+  "fecha": "2026-12-07T21:15:48.585Z",
+  "base": "http://127.0.0.1:8765",
+  "pasan": 7,
+  "total": 7,
+  "R": [
+    {
+      "id": "G0",
+      "ok": true,
+      "det": "sin errores de pagina con el modulo nuevo cargado"
+    },
+    {
+      "id": "G1",
+      "ok": true,
+      "det": "248 comentarios en todo el historico; al limitar a 2026-12-05 quedan 7 y 0 fuera del periodo"
+    },
+    {
+      "id": "G2",
+      "ok": true,
+      "det": "horas por nivel=[,,] · nota: \"No hay tiempos de respuesta configurados, así que la plataforma no puede decir si un caso está …\""
+    },
+    {
+      "id": "G3",
+      "ok": true,
+      "det": "12 informes revisados · 3 avisados como no agregados (quejas, casos, mantenimiento) · 9 rotulados como agregados"
+    },
+    {
+      "id": "G4",
+      "ok": true,
+      "det": "0 pendientes pasadas en la demo (+1 creada para la prueba) · 1 fila(s) marcada(s) · fondo de la insignia rgb(201, 51, 63)"
+    },
+    {
+      "id": "G5",
+      "ok": true,
+      "det": "la insignia NO usa el rojo reservado (--rojo #D50032); usa rgb(201, 51, 63)"
+    },
+    {
+      "id": "G6",
+      "ok": true,
+      "det": "exceso horizontal 0px en 390px · 0 errores"
+    }
+  ],
+  "c1": {
+    "total": 248,
+    "dia": "2026-12-05",
+    "enDia": 7,
+    "fuera": 0
+  },
+  "c2": {
+    "txt": "No hay tiempos de respuesta configurados, así que la plataforma no puede decir si un caso está vencido. Los tres niveles de escalamiento tienen su tiempo objetivo sin definir (Q-011). Configúralos para que este panel sirva.",
+    "niveles": [
+      null,
+      null,
+      null
+    ]
+  },
+  "c3": [
+    {
+      "t": "ejecutivo",
+      "aviso": true,
+      "dice": "Este informe es agregado: ninguna de sus columnas identifica",
+      "pers": 0
+    },
+    {
+      "t": "general",
+      "aviso": true,
+      "dice": "Este informe es agregado: ninguna de sus columnas identifica",
+      "pers": 0
+    },
+    {
+      "t": "servicio",
+      "aviso": true,
+      "dice": "Este informe es agregado: ninguna de sus columnas identifica",
+      "pers": 0
+    },
+    {
+      "t": "tipo",
+      "aviso": true,
+      "dice": "Este informe es agregado: ninguna de sus columnas identifica",
+      "pers": 0
+    },
+    {
+      "t": "programa",
+      "aviso": true,
+      "dice": "Este informe es agregado: ninguna de sus columnas identifica",
+      "pers": 0
+    },
+    {
+      "t": "nps",
+      "aviso": true,
+      "dice": "Este informe es agregado: ninguna de sus columnas identifica",
+      "pers": 0
+    },
+    {
+      "t": "ces",
+      "aviso": true,
+      "dice": "Este informe es agregado: ninguna de sus columnas identifica",
+      "pers": 0
+    },
+    {
+      "t": "quejas",
+      "aviso": true,
+      "dice": "Este informe no es del todo agregadoIncluye «Radicado»: una ",
+      "pers": 1
+    },
+    {
+      "t": "casos",
+      "aviso": true,
+      "dice": "Este informe no es del todo agregadoIncluye «Radicado»: una ",
+      "pers": 1
+    },
+    {
+      "t": "planes",
+      "aviso": true,
+      "dice": "Este informe es agregado: ninguna de sus columnas identifica",
+      "pers": 0
+    },
+    {
+      "t": "historico",
+      "aviso": true,
+      "dice": "Este informe es agregado: ninguna de sus columnas identifica",
+      "pers": 0
+    },
+    {
+      "t": "mantenimiento",
+      "aviso": true,
+      "dice": "Este informe no es del todo agregadoIncluye «Radicado»: una ",
+      "pers": 1
+    }
+  ],
+  "c4": {
+    "creada": "CR-261206-TEST1",
+    "previas": 0,
+    "aviso": "1 solicitud(es) sin resolver cuya fecha ya pasóSiguen ocupando su franja, así que ese espa",
+    "marcadas": 1,
+    "rojo": "rgb(201, 51, 63)"
+  }
+}

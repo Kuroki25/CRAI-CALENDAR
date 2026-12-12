@@ -1,0 +1,343 @@
+# PROYECTO: PLANO INTERACTIVO DEL CRAI-BIBLIOTECA UAO
+## Módulo de visualización, selección y reserva de espacios por piso
+
+### 1. ROL Y OBJETIVO
+
+Actúa como un arquitecto de software, diseñador UX/UI especializado en plataformas de gestión de espacios y desarrollador Full Stack.
+
+Necesito desarrollar un módulo de **planos interactivos por piso del CRAI-Biblioteca de la Universidad Autónoma de Occidente (UAO)**, que se integre con la plataforma de reservas de espacios existente.
+
+El objetivo es representar gráficamente la distribución física de cada piso del CRAI, permitiendo que los usuarios visualicen los espacios, consulten sus características, identifiquen su disponibilidad y realicen reservas directamente desde el plano.
+
+No quiero un plano estático ni una simple imagen. Necesito una herramienta visual, dinámica, administrable y conectada con el sistema de reservas.
+
+### 2. ESTRUCTURA DEL PLANO POR PISOS
+
+Crear una interfaz que permita navegar entre los diferentes pisos del CRAI.
+
+Cada piso debe tener su propio plano independiente.
+
+Ejemplo de estructura:
+
+- Sótano (si aplica).
+- Primer piso.
+- Segundo piso.
+- Tercer piso.
+- Otros niveles que se configuren desde el administrador.
+
+La cantidad de pisos no debe estar limitada a los ejemplos anteriores. El administrador debe poder crear, editar, activar o desactivar pisos.
+
+Cada piso debe permitir representar:
+- Salas de estudio.
+- Cubículos individuales.
+- Cubículos grupales.
+- Puestos individuales.
+- Salas de capacitación.
+- Salas de reuniones.
+- Zonas de lectura.
+- Poltronas y zonas de descanso.
+- Equipos de cómputo.
+- Espacios para eventos.
+- Espacios especiales.
+- Zonas de circulación y servicios.
+
+### 3. DISEÑO VISUAL DEL PLANO
+
+Crear un plano gráfico interactivo con una distribución visual clara, moderna y profesional.
+
+El diseño debe permitir:
+
+- Visualizar la distribución de los espacios de cada piso.
+- Representar cada espacio mediante figuras geométricas o polígonos.
+- Diferenciar los espacios por categorías mediante colores e iconografía.
+- Mostrar el nombre o código de cada espacio.
+- Permitir acercar y alejar el plano (Zoom).
+- Desplazarse por el plano (Pan).
+- Adaptarse a computadores, tabletas y celulares.
+- Mantener las proporciones y la ubicación de los espacios.
+
+El plano debe tener una apariencia similar a los sistemas profesionales de gestión de espacios y reservas, como Skedda, Affluences o LibCal.
+
+### 4. INTERACCIÓN CON LOS ESPACIOS
+
+Cada espacio representado en el plano debe ser seleccionable.
+
+Al hacer clic sobre un espacio, abrir una ventana lateral o modal con la siguiente información:
+
+- Nombre del espacio.
+- Código o identificador.
+- Piso.
+- Categoría.
+- Fotografía del espacio.
+- Descripción.
+- Capacidad máxima.
+- Equipamiento disponible.
+- Horarios de funcionamiento.
+- Normas de uso.
+- Duración máxima de reserva.
+- Disponibilidad según fecha y hora.
+- Botón para reservar.
+
+Ejemplo:
+
+**Sala de estudio grupal 301**
+
+Capacidad: 6 personas.
+
+Equipamiento: Mesa, sillas, tablero y conexión eléctrica.
+
+Ubicación: Tercer piso del CRAI.
+
+Estado: Disponible.
+
+Botón: RESERVAR ESPACIO.
+
+### 5. ESTADOS DE DISPONIBILIDAD
+
+El plano debe mostrar visualmente los estados de cada espacio en tiempo real, consultando la información de la base de datos de reservas.
+
+Utilizar una leyenda de colores:
+
+- Verde: Disponible.
+- Rojo: Ocupado o reservado.
+- Amarillo: Pendiente de aprobación.
+- Gris: Fuera de servicio.
+- Azul: Espacio seleccionado.
+- Naranja: Disponibilidad restringida.
+
+Los colores deben actualizarse automáticamente cuando se realice, modifique o cancele una reserva.
+
+Incluir una leyenda visible para que los usuarios comprendan los estados.
+
+IMPORTANTE: La disponibilidad debe depender de la fecha y franja horaria seleccionadas. No mostrar un espacio como ocupado permanentemente porque tenga una reserva en otro horario.
+
+### 6. INTEGRACIÓN CON EL SISTEMA DE RESERVAS
+
+El plano debe conectarse con el módulo de reservas existente.
+
+Flujo de funcionamiento:
+
+1. El usuario ingresa a la sección Reservar espacios.
+2. Selecciona la fecha.
+3. Selecciona la hora de inicio y finalización.
+4. Selecciona el piso que desea consultar.
+5. El sistema consulta la disponibilidad de los espacios.
+6. El plano actualiza los colores de acuerdo con la disponibilidad.
+7. El usuario hace clic sobre el espacio que desea reservar.
+8. Consulta sus características.
+9. Selecciona la opción Reservar.
+10. El sistema abre el formulario de reserva con el espacio y piso previamente seleccionados.
+11. El usuario completa los datos requeridos.
+12. Confirma la solicitud.
+13. El sistema registra la reserva y actualiza el plano.
+
+Evitar que el usuario tenga que seleccionar nuevamente el espacio en el formulario de reservas.
+
+Implementar validación para evitar reservas simultáneas del mismo espacio en horarios coincidentes.
+
+### 7. PANEL ADMINISTRATIVO: CONSTRUCTOR DE PLANOS
+
+Crear un módulo exclusivo para administradores del CRAI que permita construir y modificar los planos sin necesidad de programar.
+
+Funciones requeridas:
+
+**A. Administración de pisos**
+- Crear pisos.
+- Editar nombre y descripción.
+- Asignar número o identificación.
+- Cargar una imagen de referencia del plano.
+- Activar o desactivar pisos.
+
+**B. Constructor visual de espacios**
+
+Implementar un editor gráfico que permita:
+
+- Agregar espacios al plano mediante arrastrar y soltar.
+- Dibujar rectángulos, cuadrados y polígonos.
+- Cambiar dimensiones.
+- Cambiar ubicación.
+- Modificar orientación.
+- Ajustar colores.
+- Asignar nombres y códigos.
+- Asociar cada figura con un espacio existente en la base de datos.
+- Eliminar o modificar espacios.
+- Guardar cambios.
+- Previsualizar el resultado antes de publicarlo.
+
+**C. Administración de recursos**
+
+Cada figura del plano debe estar vinculada a un registro de espacio en la base de datos.
+
+No crear espacios duplicados cuando se dibuje una nueva figura. El administrador debe poder seleccionar un espacio existente o crear uno nuevo.
+
+**D. Carga de planos**
+
+Permitir cargar planos en formatos:
+- PNG.
+- JPG.
+- SVG.
+- PDF como referencia visual.
+
+Si se carga una imagen del plano arquitectónico, utilizarla como fondo y permitir ubicar sobre ella las figuras interactivas correspondientes a cada espacio.
+
+El plano original no debe modificarse.
+
+### 8. INFORMACIÓN Y BASE DE DATOS
+
+Diseñar una estructura de datos que permita relacionar:
+
+- Pisos.
+- Planos.
+- Espacios.
+- Categorías.
+- Equipamientos.
+- Ubicaciones.
+- Reservas.
+- Usuarios.
+- Disponibilidad.
+- Restricciones de uso.
+
+Cada espacio debe tener un identificador único que permita relacionarlo con el módulo de reservas.
+
+Guardar las coordenadas y dimensiones de cada espacio de manera independiente de la resolución de pantalla, preferiblemente utilizando coordenadas normalizadas o porcentuales.
+
+Esto permitirá que el plano se adapte a diferentes dispositivos sin perder la ubicación de los espacios.
+
+### 9. EXPERIENCIA DEL USUARIO (UX/UI)
+
+Diseñar una interfaz intuitiva con esta distribución:
+
+**Encabezado:**
+Plano interactivo del CRAI-Biblioteca.
+
+**Barra superior:**
+- Selector de piso.
+- Selector de fecha.
+- Selector de horario.
+- Filtro por tipo de espacio.
+
+**Área central:**
+Plano gráfico interactivo del piso seleccionado.
+
+**Panel lateral:**
+Información del espacio seleccionado y botón para reservar.
+
+**Parte inferior:**
+Leyenda de disponibilidad y resumen de espacios.
+
+Incluir indicadores:
+- Total de espacios.
+- Espacios disponibles.
+- Espacios ocupados.
+- Espacios fuera de servicio.
+
+### 10. FILTROS DE BÚSQUEDA
+
+Permitir filtrar los espacios por:
+
+- Piso.
+- Tipo de espacio.
+- Capacidad.
+- Equipamiento.
+- Disponibilidad.
+- Nombre o código.
+
+Cuando el usuario seleccione un filtro, destacar en el plano los espacios que cumplen las condiciones.
+
+### 11. ESTADÍSTICAS Y ANALÍTICA
+
+Preparar la arquitectura para que posteriormente el CRAI pueda consultar:
+
+- Espacios más reservados.
+- Espacios menos utilizados.
+- Porcentaje de ocupación por piso.
+- Horarios de mayor demanda.
+- Número de reservas por categoría.
+- Tiempo promedio de utilización.
+- Cancelaciones.
+- Demanda por tipo de usuario.
+
+### 12. REQUISITOS TÉCNICOS
+
+Antes de desarrollar, revisar el proyecto actual y comprender:
+
+- Framework utilizado.
+- Arquitectura del sistema.
+- Base de datos existente.
+- Sistema de autenticación.
+- Módulo de reservas.
+- Estructura de usuarios y roles.
+- Componentes visuales existentes.
+- APIs disponibles.
+
+No crear una aplicación independiente ni duplicar funcionalidades existentes.
+
+El módulo debe integrarse con la arquitectura actual y reutilizar los componentes, tablas, servicios y autenticación disponibles.
+
+Utilizar una biblioteca gráfica apropiada para planos interactivos, por ejemplo:
+- SVG para planos vectoriales.
+- Konva.js o Fabric.js para el editor visual.
+- D3.js cuando sea necesario para interacciones gráficas adicionales.
+
+Priorizar una solución ligera, escalable y de fácil mantenimiento.
+
+### 13. SEGURIDAD Y PERMISOS
+
+Definir dos niveles de acceso:
+
+**Usuario:**
+- Consultar planos.
+- Ver espacios.
+- Consultar disponibilidad.
+- Realizar reservas.
+
+**Administrador CRAI:**
+- Crear y editar pisos.
+- Diseñar planos.
+- Crear y editar espacios.
+- Asociar recursos.
+- Administrar características.
+- Publicar modificaciones.
+
+Los usuarios normales no deben poder modificar los planos ni la información administrativa.
+
+### 14. RESULTADO ESPERADO
+
+Desarrollar un módulo completamente funcional que permita:
+
+1. Visualizar el CRAI mediante planos independientes por piso.
+2. Identificar cada espacio de manera gráfica.
+3. Consultar características y fotografías.
+4. Ver disponibilidad según fecha y horario.
+5. Seleccionar espacios directamente sobre el plano.
+6. Realizar reservas desde el espacio seleccionado.
+7. Administrar los planos sin conocimientos de programación.
+8. Crear nuevos pisos y espacios cuando el CRAI amplíe su infraestructura.
+
+### 15. CONSIDERACIONES IMPORTANTES PARA EL DESARROLLO
+
+- No utilizar planos genéricos que no correspondan a la infraestructura real.
+- No inventar la ubicación de los espacios.
+- Permitir que el CRAI cargue sus propios planos arquitectónicos.
+- No asumir que todos los espacios son reservables.
+- Diferenciar espacios de libre acceso y espacios sujetos a reserva.
+- Mantener sincronizada la información con la base de datos.
+- No alterar el funcionamiento actual del módulo de reservas.
+- Implementar validaciones y manejo de errores.
+- Incluir datos de demostración únicamente en un entorno de pruebas.
+- Documentar el proceso de creación y edición de los planos.
+
+**PRIMERA FASE DE DESARROLLO:**
+
+Antes de implementar, analiza el proyecto existente y presenta:
+
+1. Diagnóstico de la arquitectura actual.
+2. Propuesta de integración.
+3. Estructura de base de datos necesaria.
+4. Diseño preliminar de la interfaz.
+5. Componentes que se deben desarrollar.
+6. Posibles modificaciones al módulo de reservas.
+
+Después de validar la arquitectura, desarrolla el módulo completo sin afectar las funcionalidades existentes.
+
+El resultado debe ser una experiencia visual moderna, intuitiva y profesional, que permita a los usuarios del CRAI-Biblioteca UAO encontrar, consultar y reservar espacios de manera sencilla desde un plano interactivo.

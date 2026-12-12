@@ -1,0 +1,729 @@
+# PROYECTO: CRAI RESERVA
+## Plataforma inteligente de gestión y reserva de espacios, puestos, equipos y eventos del CRAI-Biblioteca UAO
+
+### 1. ROL Y OBJETIVO
+
+Actúa como un equipo multidisciplinario integrado por:
+
+- Arquitecto de software especializado en plataformas de reservas.
+- Desarrollador full-stack experto en aplicaciones web.
+- Diseñador UX/UI especializado en experiencias digitales universitarias.
+- Especialista en sistemas de gestión bibliotecaria.
+- Analista de datos e indicadores de ocupación.
+- Especialista en accesibilidad digital y seguridad de la información.
+
+Tu misión es diseñar y desarrollar una plataforma web denominada **CRAI Reserva**, para la Universidad Autónoma de Occidente (UAO), que permita gestionar integralmente las reservas de espacios físicos, puestos individuales, salas de estudio, equipos tecnológicos, recursos y eventos del CRAI-Biblioteca.
+
+La solución debe inspirarse en las funcionalidades de:
+
+- LibCal de Springshare.
+- Skedda.
+- Affluences.
+- Whatspot.
+- Robin.
+- LibreBooking.
+
+No debes copiar sus interfaces. Debes integrar sus mejores características en una solución propia, moderna, intuitiva, adaptable y escalable.
+
+El resultado debe ser una aplicación funcional, con base de datos, gestión de usuarios, disponibilidad en tiempo real, reglas de reserva, administración y reportes.
+
+---
+
+### 2. CONTEXTO INSTITUCIONAL
+
+Institución: Universidad Autónoma de Occidente.
+
+Dependencia: CRAI-Biblioteca.
+
+Nombre de la plataforma: CRAI Reserva.
+
+Público objetivo:
+
+- Estudiantes.
+- Profesores.
+- Investigadores.
+- Egresados.
+- Colaboradores administrativos.
+- Usuarios externos autorizados.
+
+La plataforma debe permitir que los usuarios consulten los espacios disponibles antes de desplazarse al CRAI y realicen sus reservas desde computadores, tabletas o teléfonos celulares.
+
+El equipo del CRAI debe contar con un panel administrativo centralizado para gestionar todos los recursos y controlar su utilización.
+
+### 3. REFERENCIAS VISUALES OBLIGATORIAS
+
+Analiza las tres imágenes adjuntas correspondientes al sistema actual LibCal del CRAI.
+
+Utilízalas como referencia funcional para comprender:
+
+1. La selección de ubicación.
+2. La selección de categoría.
+3. El filtro de capacidad.
+4. El calendario de disponibilidad.
+5. Las franjas horarias.
+6. La identificación visual de espacios disponibles, reservados y no disponibles.
+7. Las características de los recursos mediante iconos.
+8. La visualización de las reservas confirmadas.
+
+Conserva la lógica de consulta por ubicación, categoría y capacidad, pero mejora considerablemente la experiencia visual y la facilidad de navegación.
+
+No reproduzcas el diseño antiguo de LibCal. Diseña una interfaz contemporánea.
+
+### 4. IDENTIDAD VISUAL
+
+Crear una interfaz institucional con identidad UAO.
+
+Características:
+
+- Color vinotinto institucional como color principal.
+- Rojo UAO para elementos destacados.
+- Blanco como fondo predominante.
+- Grises suaves para superficies y divisiones.
+- Tipografía moderna y legible.
+- Iconografía intuitiva.
+- Diseño limpio y profesional.
+
+Ubicar el logotipo UAO y la identificación CRAI en el encabezado, utilizando los archivos institucionales que se proporcionen.
+
+No inventar versiones del logotipo.
+
+La plataforma debe transmitir modernidad, confianza, innovación y facilidad de uso.
+
+---
+
+### 5. MÓDULO PÚBLICO: RESERVA DE ESPACIOS
+
+Crear una página principal que permita realizar reservas sin necesidad de conocimientos técnicos.
+
+Incluir cuatro grandes categorías:
+
+**A. Salas de estudio**
+- Salas individuales.
+- Salas grupales.
+- Salas especializadas.
+- Salas de capacitación.
+- Salas DigiCampus.
+- Otros espacios configurables.
+
+**B. Puestos individuales**
+- Cubículos de estudio.
+- Puestos de lectura.
+- Estaciones individuales.
+- Puestos con computador.
+- Otros puestos configurables.
+
+**C. Equipos y recursos tecnológicos**
+- Televisores.
+- Computadores.
+- Portátiles.
+- Consolas de videojuegos.
+- Reproductores DVD.
+- Audífonos.
+- Equipos audiovisuales.
+- Cables y adaptadores.
+- Otros recursos tecnológicos.
+
+**D. Eventos y actividades**
+- Talleres.
+- Capacitaciones.
+- Actividades culturales.
+- Encuentros académicos.
+- Conferencias.
+- Asesorías.
+- Reuniones.
+- Eventos institucionales.
+
+Todas las categorías deben poder modificarse y ampliarse desde el administrador.
+
+### 6. FILTROS DE BÚSQUEDA
+
+Incorporar filtros dinámicos:
+
+- Ubicación.
+- Piso.
+- Categoría.
+- Tipo de espacio.
+- Capacidad mínima y máxima.
+- Fecha.
+- Hora de inicio.
+- Hora de finalización.
+- Características del espacio.
+- Disponibilidad.
+
+Ejemplos de características:
+
+- Accesibilidad para personas con movilidad reducida.
+- Conexión wifi.
+- Computador.
+- Televisor.
+- Tomas eléctricas.
+- Conexión HDMI.
+- Equipamiento audiovisual.
+- Capacidad para trabajo grupal.
+
+Los resultados deben actualizarse según los filtros seleccionados.
+
+Mostrar solamente recursos que cumplan las condiciones solicitadas.
+
+### 7. CALENDARIO INTELIGENTE DE DISPONIBILIDAD
+
+Este es uno de los módulos más importantes.
+
+Desarrollar un calendario visual inspirado en LibCal y Skedda.
+
+Incluir tres modalidades:
+
+**Vista calendario**
+- Día.
+- Semana.
+- Mes.
+
+**Vista de horarios**
+- Filas con los espacios disponibles.
+- Columnas con las horas del día.
+- Intervalos configurables de 15, 30 o 60 minutos.
+- Desplazamiento horizontal.
+- Selección de franjas horarias.
+
+**Vista de plano interactivo**
+- Plano del CRAI por piso.
+- Ubicación visual de cada sala y cubículo.
+- Selección directa del recurso.
+- Información emergente al seleccionar un espacio.
+- Disponibilidad según fecha y hora.
+- Diferenciación por colores.
+
+Estados visuales:
+
+- Verde: disponible.
+- Amarillo: pendiente de aprobación.
+- Naranja: reservado.
+- Rojo: bloqueado o no disponible.
+- Gris: mantenimiento.
+
+Incluir una leyenda visible.
+
+Cuando un usuario seleccione una franja, debe visualizar el horario elegido y poder modificarlo antes de confirmar.
+
+IMPORTANTE: La disponibilidad debe calcularse desde la base de datos y actualizarse después de cada operación. No utilizar horarios simulados como solución definitiva.
+
+### 8. FICHAS INDIVIDUALES DE LOS RECURSOS
+
+Cada espacio o equipo debe tener una ficha propia.
+
+Campos:
+
+- Código del recurso.
+- Nombre.
+- Categoría.
+- Descripción.
+- Ubicación.
+- Piso.
+- Fotografía.
+- Capacidad.
+- Características.
+- Equipamiento.
+- Horario de funcionamiento.
+- Duración máxima de reserva.
+- Anticipación permitida.
+- Tiempo mínimo de reserva.
+- Estado.
+- Reglas particulares.
+- Responsable del recurso.
+
+Permitir agregar fotografías y varias características.
+
+Cada recurso debe tener un identificador único.
+
+### 9. PROCESO DE RESERVA
+
+Crear un formulario dinámico según el tipo de recurso.
+
+Datos generales:
+
+- Nombre completo.
+- Código o identificación institucional.
+- Correo electrónico.
+- Tipo de usuario.
+- Programa académico o dependencia.
+- Recurso solicitado.
+- Fecha.
+- Hora de inicio.
+- Hora de finalización.
+- Número de personas.
+- Motivo de la reserva.
+- Observaciones.
+
+Campos adicionales según la categoría.
+
+Ejemplos:
+
+Para salas grupales:
+- Cantidad de participantes.
+- Actividad que realizarán.
+- Necesidades tecnológicas.
+
+Para equipos:
+- Tipo de equipo.
+- Tiempo de utilización.
+- Responsable de recibirlo.
+
+Para eventos:
+- Nombre de la actividad.
+- Objetivo.
+- Cantidad de asistentes.
+- Responsable.
+- Necesidades logísticas.
+- Equipos requeridos.
+
+El formulario debe adaptarse automáticamente a cada categoría.
+
+Al finalizar, generar un código único de reserva.
+
+Enviar una notificación con:
+- Código de reserva.
+- Espacio asignado.
+- Fecha.
+- Horario.
+- Ubicación.
+- Estado de la solicitud.
+- Instrucciones de uso.
+
+---
+
+### 10. REGLAS Y POLÍTICAS DE RESERVA
+
+Desarrollar un motor de reglas configurable.
+
+El administrador debe poder establecer:
+
+- Duración máxima por reserva.
+- Duración mínima.
+- Anticipación máxima para reservar.
+- Número máximo de reservas por día.
+- Número máximo de reservas por semana.
+- Tiempo mínimo entre reservas.
+- Horarios permitidos.
+- Días habilitados.
+- Capacidad máxima.
+- Reservas recurrentes.
+- Políticas de cancelación.
+- Tiempo límite para cancelar.
+- Restricciones por tipo de usuario.
+
+Evitar dobles reservas.
+
+Validar los conflictos de disponibilidad en el servidor y en la base de datos, no solamente en la interfaz.
+
+Permitir que algunos recursos se reserven directamente y otros requieran autorización del personal CRAI.
+
+### 11. CHECK-IN Y PREVENCIÓN DE RESERVAS FANTASMA
+
+Implementar un sistema de confirmación de asistencia.
+
+Cada reserva confirmada puede generar un código QR único.
+
+El usuario escanea el QR al llegar al CRAI o el personal valida su asistencia desde el panel administrativo.
+
+Configuraciones:
+
+- Tiempo de tolerancia de 10, 15 o 20 minutos.
+- Confirmación de llegada.
+- Registro de hora de ingreso.
+- Registro de finalización.
+- Liberación automática cuando no se presenta el usuario, según las reglas configuradas.
+- Registro de inasistencias.
+- Historial de cumplimiento.
+
+No liberar reservas automáticamente sin verificar que se haya cumplido el tiempo de tolerancia.
+
+Permitir excepciones administrativas.
+
+### 12. MÓDULO DE ADMINISTRACIÓN
+
+Crear un panel privado con acceso según roles.
+
+Roles:
+
+**Superadministrador**
+- Control total.
+- Configuración general.
+- Administración de usuarios.
+- Administración de espacios.
+- Configuración de políticas.
+- Reportes y auditoría.
+
+**Administrador CRAI**
+- Gestión de recursos.
+- Gestión de reservas.
+- Aprobaciones.
+- Bloqueos.
+- Mantenimiento.
+- Estadísticas.
+
+**Personal de atención**
+- Consulta de reservas.
+- Registro de asistencia.
+- Validación de QR.
+- Entrega y devolución de equipos.
+- Reporte de novedades.
+
+**Usuario**
+- Consulta de disponibilidad.
+- Creación de reservas.
+- Consulta de sus reservas.
+- Modificación y cancelación según las políticas.
+- Historial de solicitudes.
+
+### 13. DASHBOARD ADMINISTRATIVO
+
+Diseñar un dashboard con indicadores actualizados.
+
+Indicadores principales:
+
+- Total de reservas.
+- Reservas confirmadas.
+- Reservas pendientes.
+- Reservas canceladas.
+- Inasistencias.
+- Espacios disponibles.
+- Espacios ocupados.
+- Porcentaje de utilización.
+- Total de usuarios.
+- Recursos más reservados.
+
+Gráficas:
+
+1. Reservas por día.
+2. Reservas por semana.
+3. Reservas por mes.
+4. Utilización por piso.
+5. Utilización por categoría.
+6. Espacios con mayor demanda.
+7. Espacios con menor utilización.
+8. Horarios de mayor ocupación.
+9. Reservas por tipo de usuario.
+10. Cancelaciones e inasistencias.
+
+Permitir filtros por:
+
+- Fecha inicial y final.
+- Año.
+- Semestre.
+- Piso.
+- Categoría.
+- Recurso.
+- Tipo de usuario.
+
+Permitir exportar información a Excel y CSV.
+
+Los indicadores deben calcularse a partir de las reservas reales y no de datos ficticios.
+
+### 14. GESTIÓN DE EVENTOS Y ACTIVIDADES
+
+Crear un módulo independiente para organizar actividades del CRAI.
+
+Debe permitir:
+
+- Crear actividades.
+- Publicar convocatorias.
+- Configurar cupos.
+- Registrar participantes.
+- Administrar listas de espera.
+- Generar formularios de inscripción.
+- Enviar confirmaciones.
+- Registrar asistencia.
+- Consultar participantes.
+- Exportar listados.
+
+Permitir que una actividad tenga varias sesiones.
+
+Ejemplo:
+
+Taller de bases de datos:
+- Fecha.
+- Hora.
+- Sala.
+- Capacidad.
+- Facilitador.
+- Modalidad.
+- Inscripciones.
+- Lista de asistentes.
+
+Una reserva de evento debe poder ocupar simultáneamente una sala y los equipos necesarios, sin generar conflictos.
+
+### 15. GESTIÓN DE EQUIPOS E INVENTARIO
+
+Incorporar un módulo para administrar los equipos tecnológicos.
+
+Cada equipo debe tener:
+
+- Código de inventario.
+- Nombre.
+- Marca.
+- Modelo.
+- Número de serie, si corresponde.
+- Ubicación.
+- Estado.
+- Disponibilidad.
+- Responsable.
+- Fotografía.
+- Historial de utilización.
+
+Estados:
+- Disponible.
+- Reservado.
+- Prestado.
+- En mantenimiento.
+- Fuera de servicio.
+
+Registrar entrega y devolución, responsable, fecha y observaciones.
+
+Permitir asociar varios equipos a una misma reserva.
+
+### 16. NOTIFICACIONES AUTOMÁTICAS
+
+Implementar notificaciones por correo electrónico.
+
+Eventos que generan notificación:
+
+- Solicitud recibida.
+- Reserva aprobada.
+- Reserva rechazada.
+- Reserva modificada.
+- Reserva cancelada.
+- Recordatorio previo.
+- Confirmación de asistencia.
+- Devolución pendiente.
+- Liberación de espacio.
+- Lista de espera con cupo disponible.
+
+Crear plantillas editables desde administración.
+
+No simular el envío de correos. Si todavía no existe configuración SMTP o integración institucional, construir el módulo preparado para conectarse y mostrar claramente su estado.
+
+### 17. CONFIGURACIÓN DINÁMICA DEL SISTEMA
+
+El sistema debe ser administrable sin conocimientos de programación.
+
+Permitir crear, modificar, desactivar y eliminar lógicamente:
+
+- Ubicaciones.
+- Pisos.
+- Categorías.
+- Subcategorías.
+- Espacios.
+- Equipos.
+- Características.
+- Tipos de usuarios.
+- Formularios.
+- Campos personalizados.
+- Horarios.
+- Políticas.
+- Motivos de reserva.
+
+Por ejemplo, si el CRAI incorpora una nueva sala en el cuarto piso, el administrador debe poder crearla desde el panel y habilitarla inmediatamente para reservas.
+
+No dejar categorías o recursos escritos directamente en el código.
+
+### 18. INTEGRACIONES FUTURAS
+
+Diseñar una arquitectura que permita integrar posteriormente:
+
+- Inicio de sesión institucional UAO (SSO).
+- Directorio institucional de usuarios.
+- Microsoft 365.
+- Google Calendar.
+- Correo institucional.
+- Códigos QR.
+- Sistemas de control de acceso.
+- Dispositivos de medición de aforo.
+- Sistemas de información institucional.
+
+No afirmar que una integración funciona hasta contar con sus credenciales, API y autorización institucional.
+
+### 19. SEGURIDAD Y PROTECCIÓN DE DATOS
+
+Implementar:
+
+- Autenticación segura.
+- Control de acceso por roles.
+- Protección de datos personales.
+- Validación de formularios.
+- Protección contra inyección SQL.
+- Protección contra ataques XSS y CSRF.
+- Registro de actividades administrativas.
+- Cifrado de contraseñas.
+- Copias de seguridad.
+- Control de sesiones.
+- Registro de cambios y auditoría.
+
+Cumplir las disposiciones aplicables de protección de datos personales en Colombia, incluyendo la Ley 1581 de 2012.
+
+No mostrar públicamente los datos personales de quienes realizan reservas.
+
+---
+
+### 20. ARQUITECTURA Y DESARROLLO
+
+Antes de programar:
+
+1. Analiza las tecnologías disponibles y el entorno de ejecución.
+2. Propón una arquitectura adecuada.
+3. Define la estructura de base de datos.
+4. Identifica las relaciones entre usuarios, recursos, reservas, horarios y eventos.
+5. Establece las reglas de integridad para evitar reservas simultáneas.
+6. Diseña la estructura de los módulos.
+7. Presenta un plan de implementación.
+
+Si existe un proyecto previo, inspecciona su código y conserva las tecnologías y funcionalidades que sean aprovechables.
+
+Si se parte de cero, propone una arquitectura moderna, mantenible y segura.
+
+La solución debe separar:
+- Frontend.
+- Backend.
+- Base de datos.
+- Autenticación.
+- Servicios de notificación.
+- Lógica de disponibilidad.
+- Reportes.
+
+No utilizar almacenamiento local del navegador como base de datos definitiva.
+
+La aplicación debe contar con persistencia real y permitir varios usuarios simultáneos.
+
+---
+
+### 21. DISEÑO DE EXPERIENCIA DE USUARIO
+
+Crear dos experiencias diferenciadas:
+
+**Experiencia pública**
+
+Una interfaz sencilla para reservar en pocos pasos.
+
+Pantalla inicial:
+- Encabezado UAO – CRAI.
+- Título: Programa tus actividades en el CRAI.
+- Buscador de espacios.
+- Accesos a las cuatro categorías.
+- Filtros.
+- Calendario.
+- Plano interactivo.
+- Espacios destacados.
+- Botón Mis reservas.
+
+**Experiencia administrativa**
+
+Un dashboard profesional con menú lateral:
+
+1. Resumen general.
+2. Calendario de reservas.
+3. Solicitudes pendientes.
+4. Gestión de espacios.
+5. Puestos y cubículos.
+6. Equipos e inventario.
+7. Eventos y actividades.
+8. Usuarios.
+9. Políticas de reserva.
+10. Estadísticas e informes.
+11. Configuración.
+12. Auditoría.
+
+El diseño debe ser responsive, accesible y compatible con navegadores modernos.
+
+---
+
+### 22. FASES DE IMPLEMENTACIÓN
+
+Desarrolla el proyecto por etapas.
+
+**FASE 1. MVP FUNCIONAL**
+- Autenticación y roles.
+- Gestión de ubicaciones y categorías.
+- Creación de recursos.
+- Consulta de disponibilidad.
+- Calendario.
+- Creación y cancelación de reservas.
+- Prevención de conflictos.
+- Panel administrativo básico.
+
+**FASE 2. AUTOMATIZACIÓN**
+- Aprobaciones.
+- Notificaciones.
+- QR y check-in.
+- Liberación por inasistencia.
+- Reglas de reserva.
+- Historial.
+
+**FASE 3. GESTIÓN AVANZADA**
+- Eventos e inscripciones.
+- Inventario.
+- Planos interactivos.
+- Listas de espera.
+- Reservas recurrentes.
+
+**FASE 4. INTELIGENCIA Y ANALÍTICA**
+- Dashboard avanzado.
+- Indicadores de utilización.
+- Exportaciones.
+- Análisis de demanda.
+- Integraciones institucionales.
+
+No desarrollar todos los módulos de manera superficial. Prioriza un MVP que realmente permita realizar, almacenar, administrar y consultar reservas.
+
+---
+
+### 23. PRUEBAS Y CRITERIOS DE ACEPTACIÓN
+
+Verifica como mínimo estos escenarios:
+
+1. Un estudiante reserva un cubículo disponible.
+2. Otro estudiante intenta reservar el mismo cubículo en el mismo horario y el sistema impide el conflicto.
+3. Un usuario reserva una sala grupal según su capacidad.
+4. Un administrador bloquea un espacio por mantenimiento.
+5. Un usuario cancela una reserva.
+6. Una reserva requiere aprobación.
+7. El administrador aprueba o rechaza la solicitud.
+8. Un usuario confirma su llegada mediante QR.
+9. El sistema registra una inasistencia.
+10. Se genera un evento con cupos limitados.
+11. Se administra la entrega y devolución de un equipo.
+12. Se genera un reporte de reservas por período.
+13. Se agrega una nueva categoría sin modificar código.
+14. Dos usuarios intentan reservar simultáneamente el mismo recurso.
+
+Todos los escenarios deben funcionar con persistencia real.
+
+---
+
+### 24. ENTREGA FINAL
+
+Quiero una plataforma funcional y no solamente un prototipo.
+
+Entregar:
+
+- Código fuente organizado.
+- Base de datos y esquema de relaciones.
+- Instrucciones de instalación.
+- Variables de entorno documentadas.
+- Sistema de autenticación.
+- Panel administrativo.
+- Interfaz pública.
+- Módulo de reservas.
+- Documentación técnica.
+- Datos de demostración claramente identificados.
+- Pruebas funcionales.
+
+Si alguna integración depende de servicios externos, documentar qué falta para activarla.
+
+### INSTRUCCIÓN FINAL
+
+Piensa en CRAI Reserva como una plataforma institucional que pueda crecer con las necesidades del CRAI-Biblioteca.
+
+La prioridad es que un estudiante pueda encontrar un espacio, visualizar su disponibilidad y reservarlo fácilmente, mientras el equipo CRAI tenga el control completo de los recursos, horarios, autorizaciones, asistencia y estadísticas.
+
+Diseña una experiencia superior al calendario tradicional de LibCal, combinando la facilidad de uso de Skedda con las funcionalidades especializadas de las plataformas de gestión bibliotecaria.
+
+**Comienza presentando la arquitectura propuesta, el modelo de datos y las pantallas principales. Después desarrolla la primera fase funcional, verifica sus operaciones y continúa con las siguientes fases sin dejar botones decorativos o funcionalidades simuladas.**

@@ -1,0 +1,223 @@
+{
+  "fecha": "2026-12-07T23:07:58.987Z",
+  "base": "https://kuroki25.github.io/CRAI-Calendar-Test",
+  "R": [
+    {
+      "id": "ruta #inicio",
+      "estado": "FUNCIONA",
+      "det": "1611 caracteres · «Reserva tu espacio en el CRAI»"
+    },
+    {
+      "id": "ruta #buscar",
+      "estado": "FUNCIONA",
+      "det": "1914 caracteres · «Espacios para tu búsqueda»"
+    },
+    {
+      "id": "ruta #mis-reservas",
+      "estado": "FUNCIONA",
+      "det": "1681 caracteres · «Mis reservas»"
+    },
+    {
+      "id": "ruta #experiencia",
+      "estado": "FUNCIONA",
+      "det": "1523 caracteres · «Conocemos tu experiencia, mejoramos nuestros»"
+    },
+    {
+      "id": "ruta #mis-solicitudes",
+      "estado": "FUNCIONA",
+      "det": "1061 caracteres · «Mis solicitudes y seguimiento»"
+    },
+    {
+      "id": "flujo reserva completo",
+      "estado": "FUNCIONA",
+      "det": "buscar → #buscar · desplegar → 4 recursos · seleccionar → S.u.sel fijado · recomendaciones → aceptadas, continuar habilitado · formulario abierto · confirmar → reserva CR-261207-N9MA3"
+    },
+    {
+      "id": "persistencia tras recargar",
+      "estado": "FUNCIONA",
+      "det": "la reserva CR-261207-N9MA3 sigue ahí"
+    },
+    {
+      "id": "reserva visible en Mis reservas",
+      "estado": "FUNCIONA",
+      "det": "CR-261207-N9MA3 listada · con QR"
+    },
+    {
+      "id": "panel resumen",
+      "estado": "FUNCIONA",
+      "det": "«Resumen general» 3554 caracteres · 0 botones"
+    },
+    {
+      "id": "panel calendario",
+      "estado": "FUNCIONA",
+      "det": "«Calendario de reservas» 6170 caracteres · 3591 botones"
+    },
+    {
+      "id": "panel solicitudes",
+      "estado": "FUNCIONA",
+      "det": "«Solicitudes pendientes6» 1080 caracteres · 12 botones"
+    },
+    {
+      "id": "panel reservas",
+      "estado": "FUNCIONA",
+      "det": "«Reservas y asistencia» 42185 caracteres · 871 botones"
+    },
+    {
+      "id": "panel recursos",
+      "estado": "FUNCIONA",
+      "det": "«Espacios, puestos y equipo» 6523 caracteres · 192 botones"
+    },
+    {
+      "id": "panel bloqueos",
+      "estado": "FUNCIONA",
+      "det": "«Bloqueos y mantenimiento» 167 caracteres · 1 botones"
+    },
+    {
+      "id": "panel catalogo",
+      "estado": "FUNCIONA",
+      "det": "«Catálogo y formularios» 2539 caracteres · 122 botones"
+    },
+    {
+      "id": "panel politicas",
+      "estado": "FUNCIONA",
+      "det": "«Políticas de reserva» 775 caracteres · 20 botones"
+    },
+    {
+      "id": "panel usuarios",
+      "estado": "FUNCIONA",
+      "det": "«Usuarios y roles» 3075 caracteres · 2 botones"
+    },
+    {
+      "id": "panel configuracion",
+      "estado": "FUNCIONA",
+      "det": "«Configuración» 1596 caracteres · 3 botones"
+    },
+    {
+      "id": "panel auditoria",
+      "estado": "FUNCIONA",
+      "det": "«Auditoría» 275 caracteres · 0 botones"
+    },
+    {
+      "id": "panel xresumen",
+      "estado": "FUNCIONA",
+      "det": "«Dashboard de experiencia» 5498 caracteres · 0 botones"
+    },
+    {
+      "id": "panel xindicadores",
+      "estado": "FUNCIONA",
+      "det": "«Indicadores y fórmulas» 3039 caracteres · 0 botones"
+    },
+    {
+      "id": "panel xencuestas",
+      "estado": "FUNCIONA",
+      "det": "«Encuestas» 2379 caracteres · 57 botones"
+    },
+    {
+      "id": "panel xservicios",
+      "estado": "FUNCIONA",
+      "det": "«Servicios evaluables» 6670 caracteres · 141 botones"
+    },
+    {
+      "id": "panel xusuarios",
+      "estado": "FUNCIONA",
+      "det": "«Usuarios y caracterización» 15656 caracteres · 287 botones"
+    },
+    {
+      "id": "panel xcasos",
+      "estado": "FUNCIONA",
+      "det": "«Quejas y solicitudes2» 2235 caracteres · 15 botones"
+    },
+    {
+      "id": "panel xcomentarios",
+      "estado": "FUNCIONA",
+      "det": "«Respuestas abiertas» 88213 caracteres · 251 botones"
+    },
+    {
+      "id": "panel xplanes",
+      "estado": "FUNCIONA",
+      "det": "«Planes de acción» 3600 caracteres · 23 botones"
+    },
+    {
+      "id": "panel xinformes",
+      "estado": "FUNCIONA",
+      "det": "«Informes» 3047 caracteres · 0 botones"
+    },
+    {
+      "id": "panel xcorreo",
+      "estado": "FUNCIONA",
+      "det": "«Correo y escalamiento» 3482 caracteres · 2 botones"
+    },
+    {
+      "id": "panel xevalres",
+      "estado": "FUNCIONA",
+      "det": "«Resultados de experiencia » 32128 caracteres · 15 botones · estado vacío"
+    },
+    {
+      "id": "panel xperfiles",
+      "estado": "FUNCIONA",
+      "det": "«Resultados de la encuesta » 7150 caracteres · 8 botones"
+    },
+    {
+      "id": "función multiples",
+      "estado": "AUSENTE",
+      "det": "no existe en lo publicado"
+    },
+    {
+      "id": "función recurrencia",
+      "estado": "AUSENTE",
+      "det": "no existe en lo publicado"
+    },
+    {
+      "id": "función aNombreDe",
+      "estado": "AUSENTE",
+      "det": "no existe en lo publicado"
+    },
+    {
+      "id": "función calSemana",
+      "estado": "AUSENTE",
+      "det": "no existe en lo publicado"
+    },
+    {
+      "id": "función renovar",
+      "estado": "AUSENTE",
+      "det": "no existe en lo publicado"
+    },
+    {
+      "id": "función idiomas",
+      "estado": "AUSENTE",
+      "det": "no existe en lo publicado"
+    },
+    {
+      "id": "función oscuro",
+      "estado": "AUSENTE",
+      "det": "no existe en lo publicado"
+    },
+    {
+      "id": "función festivos",
+      "estado": "AUSENTE",
+      "det": "no existe en lo publicado"
+    }
+  ],
+  "flujo": {
+    "paso": [
+      "buscar → #buscar",
+      "desplegar → 4 recursos",
+      "seleccionar → S.u.sel fijado",
+      "recomendaciones → aceptadas, continuar habilitado",
+      "formulario abierto",
+      "confirmar → reserva CR-261207-N9MA3"
+    ],
+    "codigo": "CR-261207-N9MA3",
+    "total": 8
+  },
+  "busca": {
+    "multiples": false,
+    "recurrencia": false,
+    "aNombreDe": false,
+    "calSemana": false,
+    "renovar": false,
+    "idiomas": false,
+    "oscuro": false,
+    "festivos": false
+  }
+}
