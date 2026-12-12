@@ -43,3 +43,28 @@ prueban es el cuerpo: el aviso, la fila marcada y el rótulo del informe.
 - **Los 17 módulos ausentes** (Q-059): no están en el repositorio.
 - **Accesibilidad completa.** No se ejecutó axe-core; NFR-002 solo comprueba el color
   reservado. La revisión completa es de la spec [022](../022-regression-suite/spec.md).
+
+## Las 8 funciones ausentes, comprobadas por comportamiento
+
+No se dedujeron de una lista de archivos: se buscaron en la aplicación en ejecución, por
+texto visible y por función global. Ninguna respondió.
+
+| Función | Qué pide el encargo del 2026-12-07 | Estado |
+|---|---|---|
+| Reservas múltiples | «Añadir a mi lista», consultar, quitar, confirmación consolidada (§6) | No existe |
+| Repetir en otras fechas | Fechas sueltas, rangos, días de semana, conflictos (§6) | No existe |
+| Recurrencias del personal | Series, edición con alcance sobre la serie (§7) | No existe |
+| Reservar a nombre de otro | Solicitantes registrados y no registrados (§7) | No existe |
+| Calendario semana y mes | Navegación temporal, leyendas, crear desde un hueco (§7) | No existe |
+| Renovación | Solo si está habilitada y autorizada (§5) | No existe |
+| Idiomas | «Los idiomas existentes» (§12) | No existe |
+| Tema oscuro | «Tema oscuro» (§12) | No existe |
+
+Sí existen, y funcionan: **bloqueos y mantenimiento**, el calendario diario del personal,
+las políticas de reserva, el catálogo y los formularios configurables, usuarios y roles,
+auditoría, los 12 informes, los planes de acción, las encuestas y los casos con radicado.
+
+Implementarlas es la spec que falta, y depende de Q-059: el ZIP del equipo las trae. El
+encargo prohíbe expresamente escribirlas desde cero («no amplíes el proyecto con módulos
+nuevos que no estén respaldados por el ZIP»), y hacerlo crearía la aplicación paralela que
+`CLAUDE.md` prohíbe.

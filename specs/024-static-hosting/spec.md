@@ -2,9 +2,9 @@
 
 | | |
 |---|---|
-| **Estado de la spec** | `PENDING` · falta la aprobación del equipo CRAI para que el prototipo tenga una URL pública |
+| **Estado de la spec** | `PENDING` · publicado el 2026-12-07 por instrucción del equipo en https://kuroki25.github.io/CRAI-Calendar-Test/ ; la aprobación formal del CRAI sigue pendiente (Q-060) |
 | **Implementación** | Sí, en [`../../app/`](../../app/README.md) |
-| **Verificación** | `VERIFIED` (prototipo servido por HTTP en local, 2026-12-07): 25 de 25 comprobaciones. Evidencia en [`evidence/`](evidence/) |
+| **Verificación** | `VERIFIED` (local **y GitHub Pages**, 2026-12-07): 25 de 25 en los dos entornos. Evidencia local en [`evidence/`](evidence/); del sitio publicado, en [`evidence/publicado/`](evidence/publicado/) |
 | **Aprobación** | Pendiente |
 | **Fuente** | Petición del equipo el 2026-12-07: «un prototipo completamente funcional … poder subirlo a GitHub Pages y generar la URL para realizar pruebas en vivo … debe respetar la identidad visual» |
 

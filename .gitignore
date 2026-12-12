@@ -36,3 +36,8 @@ secrets.json
 
 # Configuración local de agentes (la compartida sí se versiona)
 .claude/settings.local.json
+
+# Capturas con fotografías reales del personal del CRAI: no se publican hasta tener la
+# constancia escrita de autorización de imagen (Q-062, .claude/rules/security.md).
+specs/026-fusion-calendario/evidence/a-asesorias.png
+specs/026-fusion-calendario/evidence/t-reserva-oscuro.png

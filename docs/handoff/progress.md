@@ -2,7 +2,7 @@
 
 > Responsabilidad: continuidad entre sesiones. Se lee al empezar y se actualiza al terminar (skill `prepare-handoff`). Entradas en orden cronológico inverso. No reemplaza a [../product/project-status.md](../product/project-status.md), que es el estado por funcionalidad.
 
-## Estado actual (2026-12-07)
+## Estado actual (2026-12-09)
 
 - **Prototipo funcional publicado** con el diseño unificado en las versiones plataforma estable, demo, prototipo y paquete. No hay producción institucional.
 - **Paquete de contexto de ingeniería** creado: este repositorio, ahora bajo control de versiones local (sin remoto). Es la nueva fuente de verdad documental; `documentacion.html` del paquete queda como histórica (TD-010).
@@ -32,6 +32,223 @@ Son artefactos privados del entorno de Claude, salvo la demo, compartida con la 
 Los snapshots de la última versión están en `references/original-prototype/version-publicada/`.
 
 ## Entradas
+
+### 2026-12-11 · Calendario de actividades, dos áreas y fotos en administración
+
+**Spec:** `specs/028-calendario-actividades/` · **Estado:** implementada y verificada en local, **sin aprobar**
+
+- **Asesorías:** la sección «Servicios que atiende el área» se reemplazó por el «Calendario de actividades» (`fusion/actividades-reserva.js`). Muestra capacitaciones publicadas y eventos públicos del Calendario. Hoy está vacío porque no hay actividades programadas; no se inventaron.
+- **Áreas:** quedan dos, «Servicios para el aprendizaje» y «Servicio de investigación» (siembra v6). Las anteriores pasan a inactivas, sin borrarse. Q-068 queda abierta.
+- **Fotos** en «Mi calendario» (integrantes) y en «Áreas y profesionales».
+- **Corregido:** la agenda pública del Calendario mostraba capacitaciones en borrador.
+- **Verificación:** 198/198 en 10 suites, 41 de ellas nuevas. SEC-15 registrada.
+
+### 2026-12-10 (3) · Directorio del CRAI: 14 personas con fotografía
+
+- **Fuente:** «Equipo CRAI fotos y perfiles.zip», entregado por el CRAI el 2026-12-10 (`equipo_crai.csv`, `perfiles_calendario_crai.csv`, «fotos recortadas» 320 × 320). El zip **no** se copió a ningún repositorio.
+- **Cambios en `CRAI-App-Local`:** `fusion/datos-crai.js` pasa a 14 personas con nombre, cargo y temas del directorio, y `versionSemilla: 5`; 14 fotos en `calendario/fotos/` (sin metadatos); retirada la foto anterior de Jhon, que no era la del directorio. `fusion-calendario.js` lee la versión de la siembra de los datos y deja vacía la descripción del perfil (el cargo salía dos veces). `puente.js` superpone, solo en lectura, los campos de la siembra cuando lo guardado es de una versión anterior: sin eso Reserva mostraba nombres viejos y una foto retirada.
+- **Identificadores sin cambio** (`eq-alex`, `eq-irlendi`, perfil `irlendi`…): están en enlaces publicados y reservas.
+- **Datos personales:** correos y teléfonos del directorio no se copiaron. Supuesto reversible: Leidy Yuliana Galeano y Marlyn Adriana Perdomo van al área «Desarrollo de colecciones» porque su cargo la nombra tal cual.
+- **Preguntas:** Q-061 resuelta; Q-062 y Q-065 resueltas en parte (constancia de autorización de imagen; «Lasso» o «Lazo Navarrete»; área de tres personas).
+- **Verificación (prototipo local, 127.0.0.1:8777):** suite `a` 24/24, con 7 pruebas nuevas (J-1…J-4: 14 nombres, 14 fotos de 320 px, sin correos ni teléfonos en la fuente, foto retirada da 404; A-P1…A-P3: siembra v4 guardada → Reserva ve el directorio nuevo, respeta ediciones y no escribe). Evidencia: `specs/027-cuentas-sesiones-equipos/evidence/probar_a.js` y `resultados.txt`.
+
+### 2026-12-10 (2) · Correcciones de 027 y autorización de nombres
+
+**Spec:** `specs/027-cuentas-sesiones-equipos/` · **Estado:** implementada y verificada en local, **sin aprobar**
+
+El equipo pidió corregir los defectos que quedaron listados («todo debe quedar bien») e
+informó que sus integrantes **autorizan publicar sus nombres**; las fotografías llegarán
+después. Q-062 queda resuelta en parte.
+
+**Corregido** (detalle y causas en `027/spec.md`):
+
+- adjuntos hasta 5 MB, como anuncia el formulario (antes, tope de 3 MB), y su apertura
+  (antes, 404): `fusion/adjuntos-local.js`, en IndexedDB;
+- la pantalla del equipo carga el inventario sola;
+- un computador en uso queda ocupado para Reserva (antes se podía reservar encima);
+- la sesión sobre la reserva propia registra llegada y salida (antes, quien usaba su equipo
+  quedaba como inasistente);
+- una reserva pendiente ya no da el turno;
+- el personal que abría `#caso-…` veía «pide que te asignen un rol»;
+- el personal puede finalizar una sesión desde el monitoreo.
+
+**Retirado de la lista de defectos:** «`esEquipo` y `xEquipos` no coinciden». No era un
+defecto: `esEquipo` distingue préstamos (entrega y devolución) de puestos fijos.
+
+**Completado del proceso:** `plan.md`, `tasks.md`, `acceptance-criteria.md` (33 AC) y
+`test-cases.md` de 027; SEC-11 a SEC-14 en `docs/engineering/security.md`, con su
+validación en servidor. Con esto desaparece la desviación anotada en la entrada anterior.
+
+**Verificación:** 150 pruebas en 9 suites, todas pasan (`probar_g.js` nueva, 18 de 18);
+salida en `specs/027-cuentas-sesiones-equipos/evidence/resultados.txt`.
+
+**Pendiente:** fotografías (Q-061, Q-062), reglas de sesión (Q-066), nombres completos
+(Q-065), grafía de BREAK cultural (Q-067), cámara con etiqueta física (`027/T-022`).
+
+### 2026-12-10 · Cuentas, sesiones de uso de equipos y reporte de fallos
+
+**Spec:** `specs/027-cuentas-sesiones-equipos/` · **Estado:** implementada y verificada en local, **sin aprobar**
+
+Completa el encargo A–L sobre la aplicación local de 026, sin editar las aplicaciones
+originales (ADR-005): siete archivos nuevos en `CRAI-App-Local/fusion/` y la pantalla
+`CRAI-App-Local/equipo/`.
+
+- **Identidad:** cuatro cuentas de demostración rotuladas (usuario, funcionario,
+  administrador), contraseñas con PBKDF2, vencimiento a los 120 min, regreso al destino.
+  Valentina deja de ser la identidad fija y el selector de vista ya no da permisos. Sin SSO.
+- **Sesiones de uso:** servicio **simulado** con hora de fin autoritativa, renovación atómica
+  y concurrencia entre pestañas; simulador de la pantalla del equipo que dice que **no
+  bloquea** el computador; monitoreo para el personal donde «sin conexión» nunca es «libre».
+- **Reporte de fallo:** reutiliza el formulario de solicitudes con precarga desde el equipo,
+  anonimato, tipo real del adjunto, contradicción equipo/código, cámara a demanda, sin
+  duplicados. No retira el equipo.
+- **Datos:** una sola fuente (`fusion/datos-crai.js`) con identificadores estables y
+  migración no destructiva; directorio con indicadores calculados e invitaciones de un solo
+  uso; «BREAK cultural».
+- **Contrato** del agente y el servicio para producción: `CRAI-App-Local/CONTRATO-AGENTE.md`.
+
+**Verificación:** 132 pruebas en 8 suites, todas pasan; salida y capturas en
+`specs/027-cuentas-sesiones-equipos/evidence/`.
+
+**Preguntas nuevas:** Q-065 (nombres), **Q-066** (reglas de sesión, prioridad A), Q-067
+(grafía de BREAK cultural).
+
+**Desviación del proceso:** como en 026, la spec solo tiene `spec.md` y evidencia; faltan
+`plan.md`, `tasks.md`, `acceptance-criteria.md` y `test-cases.md`. Tampoco se actualizó
+`docs/engineering/security.md` con la validación en servidor de cada regla nueva: el
+contrato la describe, pero falta llevarla allí.
+
+
+### 2026-12-09 · Fusión de Reserva de espacios y Calendario CRAI
+
+**Spec:** `specs/026-fusion-calendario/` · **Estado:** implementada y verificada en local, **sin aprobar**
+
+#### Qué llegó
+
+El equipo entregó los dos proyectos en ZIP. Esto **resuelve Q-059**: el ZIP de Reserva trae
+los **26 módulos JS** que faltaban, y es una versión más reciente que la del repositorio
+(difieren `base.js`, `modulos.js`, `unificado.js`, `fin-reserva.js`, `datos-catalogo.js` y
+`css/unificado.css`). El segundo ZIP es el Calendario CRAI: un `index.html` autocontenido de
+901 KB más cuatro fotografías.
+
+#### Qué se hizo
+
+Una aplicación local en `CRAI-App-Local/`, en el escritorio, que corre las dos y las enlaza.
+**Ninguna de las dos se modificó**: la fusión son cuatro archivos nuevos que envuelven
+funciones (ADR-005).
+
+- **Asesorías** en Reserva: el equipo con su fotografía y sus servicios; un clic lleva a
+  elegir fecha en el Calendario. Dos pasos para quien pide: con quién, y cuándo.
+- **Confirmación por correo a quien solicita**, con servicio, quién atiende, fecha y
+  duración. No se envía —un navegador no puede—, pero se redacta entera, queda en
+  **Constancia de correos** dentro de Administración, y se abre lista para enviar en el
+  programa de correo. Nunca se afirma que salió (ADR-008).
+- **Navegación entre los dos paneles**, en ambos sentidos. Los paneles existentes no se
+  tocaron: se añadió una entrada y un enlace.
+- Las 4 personas y los 5 servicios que el equipo indicó, como datos editables en
+  `fusion/equipo.js`.
+
+#### Verificación
+
+**19 de 19 comprobaciones pasan** · Playwright, Chromium, local, 2026-12-09 ·
+`specs/026-fusion-calendario/evidence/`
+
+No demuestra que un correo llegue (no se envía ninguno), ni el comportamiento con dos
+personas a la vez (cada navegador tiene sus propios datos).
+
+#### Defectos encontrados en el camino
+
+- `reserva/index.html` traía un **`</body></html>` suelto** después de que el documento ya
+  cerraba. Corregido en la copia local.
+- `base.js:105` registra el oyente de `hashchange` con la **referencia original** de `route`.
+  Reasignar la global no basta para extender el enrutado: hay que intercambiar el oyente.
+  Queda anotado porque afecta a cualquier módulo futuro que añada una ruta.
+- El menú del Calendario se pinta antes de que `ES_ADMIN` sea verdadero, y su render no emite
+  entradas añadidas a `NAV` aunque `navVisible()` sí las devuelva. La entrada nueva se inserta
+  en el DOM y un observador la repone si el menú se repinta.
+
+#### Lo que falta decidir
+
+**Q-061** de quién son dos de las fotografías · **Q-062** autorización de datos e imagen,
+que **bloquea publicar** · **Q-063** qué servidor despachará los correos · **Q-064** si esta
+copia reemplaza a `app/` en el repositorio.
+
+GitHub queda aplazado por decisión del equipo.
+
+
+### 2026-12-07 (auditoría) · Qué funciona de verdad en el sitio publicado
+
+Ante la petición de «todo lo importante para que todo funcione correctamente y de forma
+completa», se auditó la aplicación **recorriéndola**, no leyendo el código: 39
+comprobaciones contra https://kuroki25.github.io/CRAI-Calendar-Test/.
+
+**31 funcionan · 0 fallan · 8 ausentes.**
+
+**El recorrido crítico funciona completo:** buscar → desplegar un tipo → seleccionar un
+recurso → aceptar las recomendaciones → llenar el formulario → **confirmar**. La reserva se
+crea, **sobrevive a recargar la página** y aparece en «Mis reservas» con su QR. Las 5 rutas
+del usuario y los **20 paneles del personal** renderizan sin un solo error.
+
+**Apareció un fallo que leyendo el código no se veía: TD-017.** El panel «Configuración»
+pedía `../recursos/imagenes/logo-uao-crai-color.png`, una ruta que **sale de la carpeta
+publicada**, así que bajo `/CRAI-Calendar-Test/` se iba a la raíz del dominio y daba 404:
+el logotipo institucional salía roto. `app/img/logo.png` es byte a byte ese mismo archivo,
+así que `025/FR-007` lo repunta en ejecución, sin tocar el original ni sustituir ninguna
+imagen. Corregido, publicado y comprobado en vivo: 0 peticiones fallidas.
+
+**El guardarraíl tenía el hueco que lo dejó pasar:** miraba rutas absolutas pero no las que
+llevan `..`. Ahora mira las dos y, como los originales no se pueden editar, exige que
+exista el repunte que las neutraliza. Probado en los dos sentidos: con él pasa 6/6; sin él,
+bloquea la publicación.
+
+**Las 8 ausencias no son fallos: son funciones que no están en el código.** Reservas
+múltiples, repetir en otras fechas, recurrencias del personal, reservar a nombre de otro,
+calendario de semana y mes, renovación, idiomas y tema oscuro. Se comprobaron por
+comportamiento, no por lista de archivos. Sí existen y funcionan bloqueos y mantenimiento,
+el calendario diario, las políticas, el catálogo, usuarios y roles, auditoría, los 12
+informes, los planes de acción, las encuestas y los casos.
+
+Esas 8 son **Q-059**: el ZIP del equipo las trae. Escribirlas desde cero crearía la
+aplicación paralela que `CLAUDE.md` prohíbe, y el propio encargo lo descarta.
+
+---
+
+
+### 2026-12-07 (publicación) · El prototipo ya tiene URL
+
+**https://kuroki25.github.io/CRAI-Calendar-Test/**
+
+Publicado por instrucción del equipo en `Kuroki25/CRAI-Calendar-Test`, repositorio
+**público** y hasta entonces vacío.
+
+**Qué se subió, y qué no.** Preguntado antes de publicar, el equipo eligió subir **solo
+la aplicación**: `app/`, el flujo de Actions, `.gitattributes` y un README propio. 41
+archivos, 2 MB. **No se subieron** `references/` (45 MB con los originales del CRAI, entre
+ellos los dos archivos donde está escrito el nombre real de SEC-09), ni `docs/` (que
+incluye `security.md` con SEC-01 a SEC-10), ni `specs/`. Comprobado contra la URL:
+`/docs/`, `/specs/` y `/references/` responden **404**.
+
+Por eso el repositorio publicado tiene **historial propio**, sin los seis commits de este
+repositorio: subir el historial completo habría expuesto lo mismo que se quería dejar
+fuera. Este repositorio sigue **sin remoto**.
+
+**El guardarraíl corrió dentro del despliegue.** `app/verificar-publicacion.sh` es un paso
+del flujo y pasó sus 6 controles antes de empaquetar. En la carpeta publicada solo hay dos
+correos: `crai@uao.edu.co` y una dirección ficticia del dominio `demo.uao.edu.co`.
+
+**Verificado en vivo, no en local:** 25 de 25 de la spec 024 y 7 de 7 de la 025, contra la
+URL pública, en escritorio y celular. Con eso `024/TC-028` y `024/TC-030`, que estaban
+«pendientes: requiere la URL», quedan `VERIFIED (GitHub Pages)`. Evidencia en
+`specs/024-static-hosting/evidence/publicado/`.
+
+**Queda pendiente `024/TC-029`:** subir un adjunto y pulsar su enlace en el sitio
+publicado, que es lo único que prueba de verdad la corrección de TD-016.
+
+**Q-060 queda resuelta.** Sigue abierta la aprobación formal del CRAI para que el
+prototipo sea público (ADR-013), que es una decisión distinta de la técnica.
+
+---
+
 
 ### 2026-12-07 (noche) · Corrección de cuatro defectos confirmados
 

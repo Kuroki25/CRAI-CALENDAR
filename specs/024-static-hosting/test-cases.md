@@ -47,9 +47,9 @@ integran allí y dejan de depender de una ruta externa.
 | TC-025 | AC-025 | `bash app/verificar-publicacion.sh` | Los 6 controles pasan | 6/6, «Se puede publicar» |
 | TC-026 | AC-026 | Dejar un archivo sin declarar y volver a ejecutar | Falla y no publica | Falló con `MANIFIESTO.txt.tmp` y detuvo la publicación |
 | TC-027 | AC-030 | Buscar rutas absolutas en `app/` | Solo `/_blob/` | Solo `/_blob/` |
-| TC-028 | AC-027 | Publicar y revisar el artefacto subido | Solo `app/`; nada de `docs/`, `specs/` ni `references/` | **Pendiente:** requiere la URL |
-| TC-029 | AC-028 | Subir un adjunto en un caso y pulsar su enlace en el sitio publicado | Se abre el archivo | **Pendiente:** requiere la URL |
-| TC-030 | AC-027 | Abrir la URL publicada en escritorio y celular y repetir TC-002 a TC-024 | Mismos resultados que en local | **Pendiente:** requiere la URL |
+| TC-028 | AC-027 | Publicar y pedir rutas de `docs/`, `specs/` y `references/` a la URL | 404 en las tres; 200 en los recursos de `app/` | **404** en las tres; 200 en `/`, `/plataforma.html`, `/js/correcciones.js`, `/css/estilos.css`, `/img/logo.png` |
+| TC-029 | AC-028 | Subir un adjunto en un caso y pulsar su enlace en el sitio publicado | Se abre el archivo | **Pendiente** (`024/T-018`): el sitio ya está publicado; falta ejecutar este caso |
+| TC-030 | AC-027 | Abrir la URL publicada en escritorio y celular y repetir TC-002 a TC-024 | Mismos resultados que en local | **25 de 25**, iguales que en local, contra `https://kuroki25.github.io/CRAI-Calendar-Test/`. Evidencia en `evidence/publicado/` |
 
 ## Lo que estos casos no prueban
 

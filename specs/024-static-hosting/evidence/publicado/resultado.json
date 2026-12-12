@@ -1,0 +1,131 @@
+{
+  "base": "https://kuroki25.github.io/CRAI-Calendar-Test",
+  "fecha": "2026-12-07T22:53:50.073Z",
+  "res": [
+    {
+      "id": "A1 carga sin errores de página",
+      "ok": true,
+      "detalle": "sin excepciones"
+    },
+    {
+      "id": "A2 navegación renderizada",
+      "ok": true,
+      "detalle": "Inicio · Mis reservas · Tu experiencia · Mis solicitudes 1"
+    },
+    {
+      "id": "A3 hero con título, bajada e ilustración",
+      "ok": true,
+      "detalle": "«Reserva tu espacio en el CRAI» · img/il-banner.jpg cargada=true · 537px de alto"
+    },
+    {
+      "id": "A4 logotipo cargado",
+      "ok": true,
+      "detalle": "img/logo.png visible"
+    },
+    {
+      "id": "A5 tokens de identidad",
+      "ok": true,
+      "detalle": "--vino #7B1C34 · --rojo #D50032"
+    },
+    {
+      "id": "A6 tipografía Hanken Grotesk",
+      "ok": true,
+      "detalle": "\"Hanken Grotesk\", system-ui, -apple-system, \"Segoe UI\", Robo · cargada=false"
+    },
+    {
+      "id": "A7 sin desplazamiento horizontal (1366)",
+      "ok": true,
+      "detalle": "exceso 0px"
+    },
+    {
+      "id": "B1 el buscador lleva a resultados",
+      "ok": true,
+      "detalle": "9 tipos · personas 1 · ruta #buscar"
+    },
+    {
+      "id": "B2 indicadores de disponibilidad",
+      "ok": true,
+      "detalle": "45Disponibles 17Ocupados o pendientes 1No operativos Lunes, 7 de diciembre de 2026, de 18:00 a 19:00 · 63 recursos de to"
+    },
+    {
+      "id": "B3 tipos de espacio listados",
+      "ok": true,
+      "detalle": "7 artículos .u-type · 0 sin cupo · Sala de capacitaciones Piso 2Requiere apro / Sala de estudio en grupo Piso 2 Hasta 8 pe / Cubículos individuales Piso 2 1 personaHas / Computadores Piso 2 Una persona por equipo"
+    },
+    {
+      "id": "B4 al desplegar un tipo aparecen los recursos numerados",
+      "ok": true,
+      "detalle": "«Ver 5 salas» → 5 botones .u-tile, 5 seleccionables · ej. Sala de estudio en grupo 1 · Disponible"
+    },
+    {
+      "id": "B5 el estado de cada recurso no depende solo del color",
+      "ok": true,
+      "detalle": "5/5 con texto de estado en title · 5 con aria-pressed"
+    },
+    {
+      "id": "C1 la demo generó datos de ejemplo",
+      "ok": true,
+      "detalle": "766 documentos · recursos 64 · reservas 37 · ocupación 352 · casos 14"
+    },
+    {
+      "id": "C2 rótulo del entorno local",
+      "ok": true,
+      "detalle": "Datos de ejemplo ficticios"
+    },
+    {
+      "id": "C3 aviso PROTOTIPO visible",
+      "ok": true,
+      "detalle": "PROTOTIPOBúsqueda y disponibilidad unificadas · Viendo como Valentina "
+    },
+    {
+      "id": "C4 adaptación estática activa",
+      "ok": true,
+      "detalle": "js/pages-adaptacion.js cargado (ver consola abajo)"
+    },
+    {
+      "id": "D1 sin desplazamiento horizontal (390)",
+      "ok": true,
+      "detalle": "exceso 0px"
+    },
+    {
+      "id": "D2 carga sin errores en celular",
+      "ok": true,
+      "detalle": "sin excepciones"
+    },
+    {
+      "id": "E1 plataforma.html carga sin errores",
+      "ok": true,
+      "detalle": "sin excepciones"
+    },
+    {
+      "id": "E2 almacenamiento separado del de la demo",
+      "ok": true,
+      "detalle": "crai-pages-plataforma-db"
+    },
+    {
+      "id": "E3 rótulo honesto en modo plataforma",
+      "ok": true,
+      "detalle": "Catálogo real · datos de este navegador"
+    },
+    {
+      "id": "E4 sin reservas ficticias en plataforma",
+      "ok": true,
+      "detalle": "reservas sembradas: 0"
+    },
+    {
+      "id": "F1 la aplicación funciona sin CDN",
+      "ok": true,
+      "detalle": "1812 caracteres renderizados · errores 0"
+    },
+    {
+      "id": "F2 dependencias externas identificadas",
+      "ok": true,
+      "detalle": "5 peticiones externas bloqueadas"
+    },
+    {
+      "id": "F3 respaldo tipográfico",
+      "ok": true,
+      "detalle": "\"Hanken Grotesk\", system-ui, -apple-system, \"Segoe UI\", Robo"
+    }
+  ]
+}

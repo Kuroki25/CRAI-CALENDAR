@@ -4,7 +4,7 @@
 |---|---|
 | **Estado de la spec** | `PENDING` · tres de las cuatro correcciones tocan textos que ve el personal del CRAI y conviene que los apruebe |
 | **Implementación** | Sí, en [`../../app/js/correcciones.js`](../../app/js/correcciones.js) |
-| **Verificación** | `VERIFIED` (prototipo local, 2026-12-07): 7 de 7. Evidencia en [`evidence/`](evidence/) |
+| **Verificación** | `VERIFIED` (local **y GitHub Pages**, 2026-12-07): 7 de 7 en los dos entornos. Evidencia en [`evidence/`](evidence/); los resultados del sitio publicado, en [`evidence/resultado-correcciones-publicado.json`](evidence/resultado-correcciones-publicado.json) |
 | **Aprobación** | Pendiente |
 | **Fuente** | Encargo del equipo del 2026-12-07: «completa las funcionalidades existentes y sus conexiones … no entregues recomendaciones». Cada defecto estaba ya registrado como `Q-xxx` o `TD-xxx` antes de esta spec |
 
@@ -54,6 +54,20 @@ Además, la casilla «Incluir datos personales en la exportación» (`S.dash.per
 pero **solo la lee `bResumen`**, es decir el CSV y el Excel del dashboard: los informes en
 PDF no la consultan, así que no hay forma de desactivar esa columna.
 
+### D5 · El logotipo de «Configuración» apunta fuera del sitio (TD-017)
+
+`datos-catalogo.js:3` declara el logotipo institucional como
+`"../recursos/imagenes/logo-uao-crai-color.png"`. Ese `..` **sale de la carpeta que se
+publica**, así que bajo `https://usuario.github.io/<repo>/` la petición se va a la raíz del
+dominio y responde **404**: el panel «Configuración» mostraba el logotipo roto.
+
+No se detectó leyendo el código sino **auditando el sitio ya publicado**. El guardarraíl
+miraba rutas absolutas y no las que llevan `..`; ahora mira las dos y exige que alguien
+neutralice las segundas.
+
+Comprobado: `app/img/logo.png` es **byte a byte** ese mismo archivo (73 676 bytes), así que
+repuntarlo no cambia la imagen que ve nadie.
+
 ### D4 · Las solicitudes pendientes retienen la franja (Q-028)
 
 Una solicitud que nadie aprueba ni rechaza mantiene su franja marcada como `pendiente`
@@ -70,7 +84,8 @@ están reteniendo una franja del pasado.
 | FR-003 | La vista previa de un informe indica si incluye columnas que identifican casos o personas, nombrándolas, antes de que se descargue | D3 | SEC-10, Ley 1581 |
 | FR-004 | Las solicitudes pendientes cuya fecha y hora ya pasaron se señalan en la lista, con el total y la razón por la que importan | D4 | Q-028 |
 | FR-005 | Ninguna corrección modifica un archivo del prototipo original: todas extienden por envoltura | ADR-005, `024/AC-029` |
-| FR-006 | Ninguna corrección cambia una regla de negocio ni decide una pregunta abierta | `.claude/rules/business-rules.md` |
+| FR-006 | Ninguna corrección cambia una regla de negocio ni decide una pregunta abierta | — | `.claude/rules/business-rules.md` |
+| FR-007 | El logotipo institucional del panel «Configuración» se sirve desde dentro de la carpeta publicada, en vez de una ruta que sale de ella y responde 404 | D5 | TD-017 |
 
 ## Requisitos no funcionales
 

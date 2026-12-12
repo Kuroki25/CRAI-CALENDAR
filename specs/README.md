@@ -78,6 +78,14 @@ Estas specs no agregan funcionalidad: hacen posible evolucionar sin perder compo
 | [024-static-hosting](024-static-hosting/spec.md) | Prototipo servible como sitio estático y publicable en GitHub Pages, con control previo de datos personales | — (hace visible F-20 y el resto) | `PENDING` (ADR-013, Q-060) | IMPLEMENTED en [`../app/`](../app/README.md), `VERIFIED` (prototipo local): 25 de 25 |
 | [025-defect-corrections](025-defect-corrections/spec.md) | Corrección de cuatro defectos confirmados que hacían afirmar a la plataforma cosas falsas | F-08, F-18, F-21 | `PENDING` (textos por aprobar) | IMPLEMENTED en [`../app/js/correcciones.js`](../app/js/correcciones.js), `VERIFIED` (prototipo local): 7 de 7 |
 
+### Aplicación local (fusión con el Calendario CRAI)
+
+| Spec | Capacidad | Funcionalidad | Estado de la spec | Implementación |
+|---|---|---|---|---|
+| [026-fusion-calendario](026-fusion-calendario/spec.md) | Reserva y Calendario CRAI en una aplicación local, con Asesorías, confirmación por correo redactada y navegación entre paneles | — | `PENDING` (Q-061, Q-062) | IMPLEMENTED en `CRAI-App-Local/` (fuera del repositorio), `VERIFIED` (prototipo local) |
+| [027-cuentas-sesiones-equipos](027-cuentas-sesiones-equipos/spec.md) | Cuentas y roles de demostración, sesiones de uso de computadores (simuladas) que ocupan y registran llegada en Reserva, monitoreo, reporte de fallos y adjuntos de 5 MB | — | `PENDING` (Q-065, Q-066, Q-067) | IMPLEMENTED en `CRAI-App-Local/`, `VERIFIED` (prototipo local): 150 pruebas en 9 suites. Servicio de sesiones y agente **simulados** |
+| [028-calendario-actividades](028-calendario-actividades/spec.md) | Calendario de actividades en Asesorías (semana, día, agenda, detalle e inscripción), dos áreas y fotos en administración | — | `PENDING` (Q-068) | IMPLEMENTED en `CRAI-App-Local/`, `VERIFIED` (prototipo local): 41 pruebas nuevas, 198 en 10 suites |
+
 ## Tamaño del conjunto
 
 Al 2026-12-07: **23 specs**, 492 `FR`, 185 `NFR`, 537 `AC`, 511 `TC` y 500 `T`.

@@ -17,9 +17,9 @@
 | T-013 | Registrar ADR-013 | `.claude/rules/architecture.md` | DONE |
 | T-014 | Registrar Q-058 (rótulo) y Q-059 (módulos ausentes) | A2, A3 | DONE |
 | T-015 | Corregir los tres selectores que supuse mal en la primera verificación | AC-004, AC-011, AC-024 | DONE: `#banner` no es el hero, las tarjetas son `.u-type`, el bloqueo de CDN no se aplicaba |
-| T-016 | Crear el repositorio en GitHub y agregar el remoto | FR-006 | TODO: lo hace el equipo; requiere decidir si el repositorio es público o privado |
-| T-017 | Activar Pages con origen «GitHub Actions» y obtener la URL | FR-006, AC-027 | BLOCKED (T-016) |
-| T-018 | Ejecutar TC-028, TC-029 y TC-030 contra la URL publicada | AC-027, AC-028 | BLOCKED (T-017) |
+| T-016 | Crear el repositorio en GitHub y agregar el remoto | FR-006 | DONE (2026-12-07): `Kuroki25/CRAI-Calendar-Test`, **público** por decisión del equipo. Se subieron solo `app/`, el flujo, `.gitattributes` y un README: 41 archivos, sin `docs/`, `specs/` ni `references/` |
+| T-017 | Activar Pages con origen «GitHub Actions» y obtener la URL | FR-006, AC-027 | DONE (2026-12-07): https://kuroki25.github.io/CRAI-Calendar-Test/ · el flujo corrió con el guardarraíl dentro y terminó bien |
+| T-018 | Ejecutar TC-028, TC-029 y TC-030 contra la URL publicada | AC-027, AC-028 | TC-028 y TC-030 DONE (25 de 25 en vivo); **TC-029 pendiente**: falta subir un adjunto y pulsar su enlace |
 | T-019 | Obtener la aprobación del CRAI para que el prototipo sea público | ADR-013 | BLOCKED (decisión del CRAI) |
 | T-020 | Incorporar los 17 módulos del ZIP del 2026-12-07, si el equipo lo entrega | Q-059 | TODO |
 | T-021 | Resolver el texto del rótulo del entorno local | Q-058 | TODO |
