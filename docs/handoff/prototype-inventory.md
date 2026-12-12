@@ -14,6 +14,13 @@ Todas están en `references/original-prototype/` y son de solo lectura.
 | `paquete-CRAI-Reserva-UAO/` | Paquete entregable: `plataforma/`, `demo/`, `datos/`, `despliegue/`, `propuesta-bienvenida/`, `recursos/`, `documentacion.html`, `LEEME.md` | Ejecutar sin servidor (`file://`), esquemas SQL, catálogo JSON |
 | `lienzo-bienvenida/` | Plantillas del lienzo de diseño (`Main`, `Movil`, `Buscar` `.dc.html`) | Propuesta de bienvenida (PDR-024) |
 
+**Fuera de `references/`:**
+
+| Copia | Qué es | Cuándo usarla |
+|---|---|---|
+| `app/` (este repositorio) | Reserva desplegable en GitHub Pages (spec 024) con las correcciones de 025 | Sitio publicado |
+| `CRAI-App-Local/` (carpeta local del proyecto, **no versionada aquí**) | Prototipo integrado: Reserva más reciente (26 módulos), Calendario CRAI, capa `fusion/`, pantalla del equipo (specs 026–028) | Referencia funcional más completa al 2026-12-12. Ver [../architecture/integrated-prototype.md](../architecture/integrated-prototype.md). No se migra al repositorio sin instrucción del equipo (Q-064) |
+
 ## Clasificación para la transición
 
 | Clase | Elementos |
@@ -59,6 +66,12 @@ Todas están en `references/original-prototype/` y son de solo lectura.
 | TD-016 | Inconsistencias menores verificadas: ternario muerto `CONF.modo === 'demo' ? 'admin' : 'admin'` en `runtime-local.js:83`; id `pfE` duplicado en el DOM (el `<div>` de errores de «Mis datos» y el `<select>` del panel); `marca(n,q)` recibe las palabras buscadas y no resalta nada; los adjuntos `/_blob/...` de planes de acción no abren por `file://` porque `runtime-local.js` solo traduce `<img src>`; `xEditor` filtra con `s!==''` donde `s` no está declarada en ese ámbito, lo que en modo estricto lanzaría `ReferenceError` (**sospecha sin ejecutar**, pendiente de confirmar) | Código engañoso; dos fallos reales de interfaz | Baja, salvo el posible `ReferenceError` |
 | TD-017 | `datos-catalogo.js:3` declara el logotipo institucional como `"../recursos/imagenes/logo-uao-crai-color.png"`. Ese `..` **sale de la carpeta publicada**: bajo `https://usuario.github.io/<repo>/` la petición se va a la raíz del dominio y responde **404**, así que el panel «Configuración» mostraba el logotipo roto. Detectado el 2026-12-07 auditando el sitio ya publicado, no el código. `app/img/logo.png` es byte a byte ese mismo archivo (73 676 bytes), así que `025/FR-007` lo repunta en tiempo de ejecución sin tocar el original ni sustituir ninguna imagen. El guardarraíl de publicación solo miraba rutas absolutas y por eso lo dejó pasar: ahora también detecta las que llevan `..` y exige que alguien las neutralice | Baja | Mitigada |
 
+| TD-018 | **Calendario CRAI en un solo archivo de ~4.700 líneas** (HTML, CSS y JS). La capa `fusion/` envuelve `leerHash`, `eventosPublicos`, `inscribir`, `crearReserva`, `modalMiembro`… por nombre | Una versión nueva del Calendario puede romper la fusión sin aviso; solo las suites lo detectan | Alta antes de recibir otra versión |
+| TD-019 | **Tokens duplicados y divergentes**: Reserva, Calendario y portada tienen su propia paleta; la portada en oscuro usa `--rojo #FF4D6D`, `--line #372c30`, `--ink #f2eceb`, distintos de Reserva | Inconsistencia visual entre pantallas (Q-069) | Media |
+| TD-020 | `CRAI-App-Local/reserva/index.html`: el título termina en «(Copy)» y la línea 1 trae un `<!doctype html><html>…<body>` extra antes del segundo `<!doctype>` | El navegador lo tolera; título incorrecto en la pestaña | Baja |
+| TD-021 | La pantalla del equipo aplica el tema solo al cargar: no tiene control ni sigue cambios de otra pestaña | Inconsistencia menor con 026/FR-011 | Baja |
+| TD-022 | Las suites del prototipo integrado viven en la evidencia de cada spec (`specs/026…028/evidence/`) con la ruta de Playwright por variable `PW`, no como suite instalable | Reejecución manual; sin CI | Media (spec 022) |
+
 ## Riesgos
 
 | ID | Riesgo | Probabilidad e impacto | Mitigación |
@@ -70,3 +83,5 @@ Todas están en `references/original-prototype/` y son de solo lectura.
 | R-05 | Regresiones por el orden de carga de los envoltorios | Media · Alto | Pruebas de regresión (testing strategy) antes de cada cambio |
 | R-06 | Datos personales en la base del entorno de artefactos (perfiles, reservas, respuestas identificadas) | Media · Alto | Revisión de cumplimiento de la Ley 1581 antes del uso masivo |
 | R-07 | Decisiones de diseño implementadas sin aprobación institucional formal (flujo unificado) | Media · Medio | Q-001 |
+| R-08 | **Dos líneas de código de Reserva** (`app/` y `CRAI-App-Local/reserva/`) que divergen: 5 módulos distintos y 17 solo en local | Alta · Alto | Decidir la línea base (Q-064) antes de seguir corrigiendo en cualquiera |
+| R-09 | Datos personales reales (nombres y fotos del personal) en el prototipo integrado | Media · Alto | No publicar sin la constancia de Q-062; fotos fuera del repositorio |

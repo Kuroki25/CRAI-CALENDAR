@@ -14,6 +14,7 @@ Fuente principal: `references/source-documents/01-crai-reserva-plataforma.txt` (
 | 4. Inteligencia y analítica | Dashboard avanzado, utilización, exportaciones, demanda, integraciones | F-09, F-14, F-24 |
 | Experiencia del usuario | Caracterización, servicios, encuestas, CSAT, NPS, CES, PQRSF, escalamiento, notificaciones, informes, planes | F-10 a F-13, F-16, F-17 |
 | Mejoras de diciembre de 2026 | Recomendaciones antes de reservar, aviso de 10 minutos, encuesta por reserva, encuesta general por secciones, perfiles sincronizados, flujo unificado de búsqueda | F-15 a F-20 |
+| Prototipo integrado (2026-12-09 a 11) | Calendario CRAI junto a Reserva, Asesorías, cuentas y roles, sesiones de uso de computadores, reporte de fallos, Calendario de actividades | F-26 a F-32 (prototipo local; [../architecture/integrated-prototype.md](../architecture/integrated-prototype.md)) |
 
 ## Espacios reservables
 
@@ -50,4 +51,5 @@ Orden de trabajo recomendado desde la evidencia disponible:
 3. **Seguridad de datos del lado servidor.** Validación de reservas y reglas de acceso (ver [../engineering/security.md](../engineering/security.md)).
 4. **Decisión de stack institucional.** Con TI, sobre PostgreSQL, SSO y SMTP (ADR pendiente).
 5. **Plano interactivo.** Cuando lleguen los planos reales.
-6. **Fase 3.** Eventos, inventario y listas de espera, si el CRAI la prioriza.
+6. **Fase 3.** Eventos, inventario y listas de espera, si el CRAI la prioriza. Las capacitaciones con inscripción y lista de espera ya existen en el Calendario CRAI (F-23 parcial, F-28).
+7. **Prototipo integrado.** Decidir la línea base de Reserva (Q-064), si el prototipo integrado entra al repositorio, el sistema visual común (Q-069) y el backend de sesiones de uso (`CONTRATO-AGENTE.md`, ADR-006).

@@ -25,6 +25,11 @@
 | ADR-011 | Versión de la aceptación de recomendaciones (`version:'2026-12'`) y de preguntas (`versionPreguntas`) guardada con cada registro | ACCEPTED |
 | ADR-012 | `recomendaciones.js` reemplazado por las recomendaciones del flujo unificado | SUPERSEDED (2026-12-04) |
 | ADR-013 | GitHub Pages como alojamiento del prototipo para pruebas, sin decidir el stack de producción | PROPOSED (2026-12-07) |
+| ADR-014 | Capa de integración `fusion/` sobre Reserva y el Calendario CRAI: envolver, fuente única `datos-crai.js` con siembra versionada y puente de solo lectura | ACCEPTED (prototipo integrado, 2026-12-09) |
+| ADR-015 | Un script del Calendario se carga **antes** de su JS propio (`ruta-temprana-calendario.js`) | ACCEPTED (prototipo integrado, 2026-12-11) |
+| ADR-016 | Sesiones de uso de computadores como servicio simulado en el navegador con la forma del contrato del backend (`CONTRATO-AGENTE.md`) | ACCEPTED (prototipo integrado); producción: ADR-006 |
+| ADR-017 | Cuentas y roles de demostración en el navegador (PBKDF2-SHA256), sin SSO | ACCEPTED (prototipo integrado); producción: SSO (Q-007) |
+| ADR-018 | Adjuntos en IndexedDB y librerías de Reserva servidas en local (`vendor/`), sin CDN | ACCEPTED (prototipo integrado) |
 
 ## ADR-001 · SPA sin framework
 
@@ -103,3 +108,41 @@ Requiere la aprobación del equipo y de TI. Se registra como ADR nuevo.
   - (−) sin servidor, las reglas siguen validándose solo en el cliente (TD-006).
 - **Alternativas consideradas:** seguir solo con `file://` (no permite pruebas remotas) y seguir solo en el entorno de artefactos (exige cuenta de Claude y no es institucional).
 - **Reversible:** desactivar Pages retira la URL; no afecta al código ni a los datos.
+
+## ADR-014 · Capa de integración `fusion/`
+
+- **Estado:** ACCEPTED (prototipo integrado, 2026-12-09). Specs 026, 027, 028.
+- **Contexto:** el equipo entregó dos aplicaciones independientes (Reserva, 26 módulos; Calendario CRAI, un archivo de ~4.700 líneas) que comparten personas y servicios, con la «regla fundamental» de no cambiar ninguna (026/FR-002).
+- **Decisión:** una carpeta `fusion/` que extiende ambas **desde fuera**, con el patrón de ADR-005 aplicado entre aplicaciones. A los `index.html` solo se agregan etiquetas `<script>`/`<link>`. Personas, áreas y servicios viven en un solo archivo de datos (`datos-crai.js`) que se siembra en el Calendario con versión (`versionSemilla`) y sin pisar lo editado (`editadoPorCRAI`). Reserva lee los datos del Calendario con `puente.js`, que **nunca escribe**.
+- **Consecuencias:**
+  - (+) una versión nueva de cualquiera de las dos se puede reemplazar sin perder lo añadido, si conserva los nombres de sus funciones;
+  - (+) una sola fuente de personas y servicios (TD-001 no crece);
+  - (−) la cadena de envolturas cruza dos bases de código ajenas y depende de nombres globales (TD-003, TD-018);
+  - (−) no hay base compartida: la coherencia entre las dos se logra leyendo `localStorage` del otro.
+- **Alternativas:** fusionar el código en una sola aplicación (rompe la regla del equipo); un iframe (no comparte sesión ni tema).
+
+## ADR-015 · Script temprano en el Calendario
+
+- **Estado:** ACCEPTED (prototipo integrado, 2026-12-11). Spec 028.
+- **Contexto:** el Calendario lee el fragmento de la URL de forma síncrona al arrancar y, si no reconoce la ruta, manda al asistente «Cuéntanos quién eres». Los scripts de `fusion/` se cargan al final y llegan tarde para `#inscripciones-<id>`.
+- **Decisión:** `ruta-temprana-calendario.js` se carga como **primera** etiqueta: si la ruta es `#inscripciones-<id>`, la cambia por `#inscripciones` con `history.replaceState` y anota el id; `fusion-calendario.js` abre el formulario y restaura el hash. Es la única excepción al «todo al final».
+- **Consecuencias:** (+) el enlace directo funciona sin editar el Calendario; (−) un paso más en el orden de carga (R-05).
+
+## ADR-016 · Servicio simulado de sesiones de uso
+
+- **Estado:** ACCEPTED (prototipo integrado, 2026-12-10). Spec 027.
+- **Decisión:** `sesiones-uso.js` implementa en el navegador las operaciones del backend descrito en `CRAI-App-Local/CONTRATO-AGENTE.md` (`iniciar`, `renovar`, `finalizar`, `latido`, `reporte`, `monitoreo`…) con respuestas `{ok, error, codigo}`, una sola autoridad del tiempo y exclusión por equipo y persona. Se rotula **SIMULADOR** en la interfaz.
+- **Consecuencias:** (+) la interfaz no cambia cuando llegue el servidor real; (−) el tiempo y el estado se pueden editar desde el navegador (SEC-13). Producción: ADR-006, Q-066.
+
+## ADR-017 · Cuentas de demostración en el navegador
+
+- **Estado:** ACCEPTED (prototipo integrado, 2026-12-10). Spec 027.
+- **Decisión:** cuatro cuentas ficticias con roles `usuario`, `funcionario` y `admin`. Contraseñas derivadas con PBKDF2-SHA256 (120 000 iteraciones, sal por cuenta), comparación de tiempo constante, sesión de 120 min, bloqueo de 60 s tras 5 intentos, invitaciones de un solo uso.
+- **Consecuencias:** (+) permite probar permisos por rol; (−) todo está en `localStorage` (SEC-11, SEC-12). Producción: SSO institucional (Q-007).
+
+## ADR-018 · Adjuntos en IndexedDB y librerías locales
+
+- **Estado:** ACCEPTED (prototipo integrado, 2026-12-10). Spec 027.
+- **Decisión:** los adjuntos (hasta 5 MB) se guardan en IndexedDB (`crai-adjuntos`) y se sirven como `/_blob/<id>`; `localStorage` no alcanzaba. Reserva local carga sus librerías desde `vendor/` y la fuente desde `vendor/fuentes.css` (en `app/` siguen por CDN, ADR-007).
+- **Consecuencias:** (+) adjuntos reales de 5 MB y pruebas sin red; (−) dos formas de cargar librerías entre `app/` y el prototipo integrado (Q-064).
+

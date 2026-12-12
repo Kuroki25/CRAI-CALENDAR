@@ -23,6 +23,9 @@
 | Códigos de barras | `datos/computadores-codigos.csv` | `recursos` | 8 pendientes (Q-005) |
 | Reservas, respuestas, casos y perfiles de la versión publicada | Base del entorno de artefactos | **Decisión pendiente** (Q-019) | Son datos de prueba con personas reales, no históricos institucionales; no migrarlos por defecto |
 | Datos de la demo | Generador | **No se migran** | Ficticios |
+| Personas, áreas y servicios del prototipo integrado | `CRAI-App-Local/fusion/datos-crai.js` | Tablas administrables de equipo, áreas y servicios | Conservar los ID (`eq-*`, `area-*`, slugs de servicio): están en enlaces y reservas. Fotos solo con la constancia de Q-062 |
+| Datos del Calendario CRAI (servicios, reuniones, capacitaciones, inscripciones, solicitudes, contactos, encuestas) | `localStorage` `crai-datos` de cada navegador | **Por decidir** con ADR-006 | Hoy son de prueba y viven en un solo navegador; modelo en [../architecture/data-model.md](../architecture/data-model.md#3-prototipo-integrado-local-calendario-crai-y-capa-fusion) |
+| Cuentas y sesiones de uso | `crai-cuentas-demo`, `crai-uso-*` | **No se migran** | Ficticias; en producción, SSO (Q-007) y el backend de `CONTRATO-AGENTE.md` |
 
 ## Diferencias entre prototipo y producción
 

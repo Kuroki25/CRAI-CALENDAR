@@ -26,6 +26,10 @@
 | CONV | Conversación del 2026-12-04 (mensajes de la usuaria y resumen de la sesión) | No versionada; extracto en [progress.md](progress.md) | 2026-12-04 | PDR-010…PDR-023 |
 | EVID | Scripts de verificación y capturas | `references/verification-evidence/`, `references/screenshots/` | 2026-12-04 | Estados VERIFIED (prototipo) |
 | BRAND | Logo, fotografías e ilustraciones originales | `references/brand-assets/` | 2026-12-03 | Identidad visual |
+| S13 | Encargos del equipo del 2026-12-09 y 10: fusión de Reserva y Calendario CRAI (con los dos ZIP), cuentas, sesiones de uso, reporte de fallos | Mensajes de las sesiones de trabajo; resumen en [progress.md](progress.md) | 2026-12-09 y 10 | Specs 026, 027; PDR-028, PDR-029, PDR-033 |
+| S14 | Directorio del CRAI «Equipo CRAI fotos y perfiles.zip» (CSV de equipo y perfiles, fotos recortadas) | **No versionado** (datos personales); procesado en `CRAI-App-Local/fusion/datos-crai.js` sin correos ni teléfonos | 2026-12-10 | PDR-032, Q-061, Q-065 |
+| CONV-2026-12-11 | Pedido de fotos en administración, nombres de las dos áreas y encargo «Calendario de actividades» | Resumen en [progress.md](progress.md) | 2026-12-11 | Spec 028, PDR-030, PDR-031 |
+| CODE-LOCAL | Código del prototipo integrado | `CRAI-App-Local/` (fuera del repositorio) | 2026-12-12 | [../architecture/integrated-prototype.md](../architecture/integrated-prototype.md), BR-073…BR-088, spec 029 |
 
 ## Qué documento usa qué fuente
 
@@ -37,6 +41,7 @@
 | `docs/architecture/*` | CODE, CAT, SQL, DOC §8–9 |
 | `docs/engineering/*` | CODE, SQL, EVID, S01 §19–23, S12 |
 | `specs/001-unified-availability/*` | S05, CODE (`unificado.js`), EVID |
+| `specs/026…029/*`, `docs/architecture/integrated-prototype.md` | S13, S14, CONV-2026-12-11, CODE-LOCAL |
 
 ## Fuentes no disponibles
 

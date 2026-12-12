@@ -106,3 +106,46 @@ Deben resolverse antes de migrar.
 - El tipo de caso del SQL y del código **no** coincide del todo: el `CHECK` de `casos.tipo` en `crai_experiencia_schema.sql` admite 6 tipos, pero `CASO_TIPOS` de `modulos.js` tiene además `mantenimiento`, que `xCrearCaso` sí usa. Un caso de mantenimiento no pasaría el `CHECK` al migrar.
 - El enum `rol_app` **sí** termina con los seis roles: `crai_reserva_schema.sql:6` lo crea con `superadmin`, `admin`, `atencion` y `usuario`, y `crai_experiencia_schema.sql:7-8` agrega `responsable` y `analista` con `ALTER TYPE … ADD VALUE IF NOT EXISTS`. Solo faltan si se ejecuta el esquema base aislado.
 - Los datos operativos de la versión publicada (reservas de prueba, respuestas) **no** son datos institucionales: no se migran como históricos sin una decisión explícita (Q-019).
+
+## 3. Prototipo integrado local (Calendario CRAI y capa `fusion/`)
+
+> Fuente: `CODE-LOCAL` (2026-12-12). Persistencia y claves de almacenamiento en
+> [integrated-prototype.md](integrated-prototype.md#claves-de-almacenamiento); reglas en BR-073…BR-088.
+
+### Colecciones del Calendario CRAI (`S`, `localStorage` `crai-datos`)
+
+| Colección | Campos principales | Estados |
+|---|---|---|
+| `tipos` (servicios) | nombre, descripcion, duracion, modalidad, ubicacion, anfitrion(Id), capacidad, preparacion, descanso, preguntas[], politicaCancelacion, recordatorios[], color, calendario, activo, agendable, avisoDiasHabiles, slug, colectivo[], areaId | `activo`, `agendable` |
+| `reservas` (reuniones) | tipoId, anfitrion(Id), modalidad, ubicacion, enlace, inicio, fin, duracion, contactId, nombre, email, telefono, tipoUsuario, perfil (programa, facultad, dependencia), respuestas, camposPersonalizados, consentimiento, coAnfitriones, cuentaUid (fusión) | `confirmada`, `realizada`, `cancelada`, `inasistencia` |
+| `eventos` | titulo, inicio, fin, tipo, calendario, recurrencia, hasta, recordatorio, participantes, enlace, notas, propietario | tipo `evento`/`bloqueo`/`ausencia`; recurrencia `ninguna`/`diaria`/`semanal` |
+| `calendarios` | nombre, color, visibilidad, propietario, slug | `publica`, `interna`, `privada` |
+| `capacitaciones` | titulo, descripcion, facilitadorId, facilitador, areaId, modalidad, espacioId, lugar, enlace, inicio, fin, cupo, listaEspera, inscripcionHasta, publico, constancia, codigo | `publicada`, `borrador`, `cancelada` |
+| `inscripciones` (id `capId__email`) | capId, nombre, email, contactId, origen, asistenciaEn | `inscrito`, `espera`, `cancelado`, `asistio` |
+| `solicitudes` | respuestas, areaId, reglaId, servicioSugerido, traza, historial, profesionalId, reservaId | `enrutada`, `pendiente`, `asignada`, `reservada`, `atendida`, `cancelada` |
+| `areas` | nombre, orden, activo, servicios[], profesionales[], modo | modo `automatico`/`roundrobin`/`manual` |
+| `reglasEnrut` | nombre, condiciones, orden | — |
+| `perfiles` | nombre, nombrePublico, email, cargo, foto, bienvenida, slug, zona, modalidades[], disponibilidad, colorAcento, paginaVisible, equipoId | — |
+| `equipo` | nombre, cargo, dependencia, email, foto, materias, areas[], activo, verificado, editadoPorCRAI | — |
+| `contactos` (id = correo normalizado) e `interacciones` | Datos de contacto y etiquetas; interacciones tipo reserva, nota, tarea, compromiso… | contacto `activo`/`requiere atención`/`inactivo` |
+| `encuestas` (id = reservaId), `sondeos`, `votos` | token, calificacion 1–5, resuelto; opciones y votos `si`/`quizas`/`no` | `pendiente`, `enviada`, `respondida` |
+| `automatizaciones`, `autoEjecuciones` | disparador, condiciones, acciones, activo; registro | — |
+| `espacios`, `reservasEspacio` | Conservadas; la reserva de espacios es de Reserva | — |
+| `config`, `campos` | Disponibilidad y enrutamiento por defecto; campos personalizados | — |
+
+Bloqueos atómicos solo con base compartida: `slots` (8 s), `slotsEsp` (10 s), `cupos` (8 s).
+
+### Datos de la capa `fusion/`
+
+| Dato | Dónde | Campos |
+|---|---|---|
+| Fuente única | `fusion/datos-crai.js` (código) | `versionSemilla`, `personas[]`, `areas[]`, `areasRetiradas[]`, `servicios[]` |
+| Cuentas | `crai-cuentas-demo` | correo, rol (`usuario`/`funcionario`/`admin`), sal, hash PBKDF2 |
+| Sesión de cuenta | `crai-sesion-demo` | cuentaId, token, emitida, expira |
+| Sesiones de uso | `crai-uso-sesiones` | equipo, persona, inicio, fin, renovaciones, reservaId, estado, historial (≤ 500 eventos) |
+| Agentes de equipo | `crai-uso-agentes` | último latido por equipo |
+| Constancia de correos | `crai-fusion-correos` (≤ 300) | para, asunto, cuerpo, preparado, estado `en_cola` |
+| Adjuntos | IndexedDB `crai-adjuntos` | blob por id, servido como `/_blob/<id>` |
+
+En Reserva, los casos de fallo desde el equipo agregan `sesionUso`, `vinculoInterno` y `canal`
+(`pantalla-equipo-sesion` o `pantalla-equipo-sin-sesion`); las reservas usadas con sesión, `checkin.por:"sesion-uso"`.

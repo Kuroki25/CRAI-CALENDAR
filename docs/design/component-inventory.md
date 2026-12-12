@@ -106,3 +106,22 @@
 ## Componentes de la propuesta (no implementados)
 
 «¿Qué necesitas hoy?», «El CRAI en cifras», bento grid y pie institucional de la bienvenida. Ver `references/original-prototype/lienzo-bienvenida/`.
+
+## Prototipo integrado local
+
+Componentes que agrega `CRAI-App-Local/fusion/` (clases y reglas de contraste en
+[design-system.md](design-system.md#componentes-añadidos-por-la-fusión-reserva)):
+
+| Componente | Dónde | Qué hace |
+|---|---|---|
+| Tarjeta de persona (`fus-card`) | Reserva · Asesorías | Foto o iniciales, cargo, áreas como chips, servicios con «Elegir fecha», «Ver su agenda completa» |
+| Filtros de Asesorías (`fus-filtros`) | Reserva · Asesorías | Buscador sin tildes, tipo de servicio, área, funcionario; conteo con `aria-live`; «Limpiar filtros» |
+| Calendario de actividades (`fus-act-*`) | Reserva · Asesorías | Barra (Hoy, ‹ ›, rango, Semana/Día), cuadrícula con línea de hora, agenda del día, modal de detalle, estados de carga, error y vacío |
+| Control de tema flotante (`fus-tema-flota`) | Reserva | Botón abajo a la derecha que se aparta del aviso de cookies |
+| Control de tema público (`fus-tema-pub`) | Calendario · páginas públicas | Igual, en páginas sin menú |
+| Cerrojo (`fus-cerrojo`) | Calendario | Tapa el panel a quien no es personal |
+| Ingreso (`#fusIngreso`) | Reserva | Formulario de correo y contraseña con mensajes de bloqueo y vencimiento |
+| Monitoreo de equipos | Reserva · administración | Tabla de 8 columnas, estado por equipo, «Finalizar sesión» |
+| Pantalla del equipo (`eq-*`) | `equipo/` | Acceso, sesión con tiempos y acciones, cierre, franja SIMULADOR |
+| Constancia de correos | Calendario · administración | Tabla de mensajes preparados con «Ver» y «Abrir en mi correo» |
+| Avatares en administración (`fus-av`, `fus-prof`) | Calendario | Foto en integrantes y en «Áreas y profesionales» |

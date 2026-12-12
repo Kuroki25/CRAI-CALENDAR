@@ -208,3 +208,41 @@ Que cada catálogo de perfil tenga una sola fuente administrable y que lo histó
 | BR-070 | La reserva guarda el dato estructurado del perfil (`perfilCampo`, `nivelPrograma`, `semestre`) además del texto | IMPLEMENTED, sin aprobación (spec 015) |
 | BR-071 | Los informes se nombran `crai-<tipo>_<desde>_<hasta>`, llevan encabezado institucional y su descarga queda auditada. Todo el comportamiento de informes y exportación carecía de `BR`: `business-rules.md` no contenía ninguna regla con las palabras «informe», «agregado» ni «anónimo»; el único soporte normativo era PDR-019 y S02 §13 y §15 | IMPLEMENTED, sin aprobación (spec 012) |
 | BR-072 | La cola de correo pasa un envío a `fallido` tras agotar los intentos. BR-055 solo cubre que nada se marque como enviado sin credenciales | PROPOSED, no implementado (spec 020, Q-051) |
+
+## Prototipo integrado: cuentas, sesiones de uso y Calendario CRAI
+
+> Reglas del prototipo integrado `CRAI-App-Local/` (specs 026–028), reconstruidas del código el 2026-12-12
+> ([../architecture/integrated-prototype.md](../architecture/integrated-prototype.md)). Estado `IMPLEMENTED (prototipo
+> integrado)`; las que dicen «sin aprobación» deben confirmarse con el CRAI. Ninguna está validada del lado servidor
+> (SEC-11 a SEC-15). Los valores de las sesiones de uso son **de demostración** (Q-066).
+
+### Cuentas y acceso
+
+| ID | Regla | Estado |
+|---|---|---|
+| BR-073 | Confirmar una reserva de espacio, una asesoría o una inscripción exige haber ingresado; sin cuenta se lleva a «Ingresar» y luego se vuelve al mismo punto con los datos de la cuenta | IMPLEMENTED (027, 028) |
+| BR-074 | La sesión de la cuenta dura 120 min; 5 intentos fallidos bloquean 60 s (el contador es común al ingreso y a la pantalla del equipo) | IMPLEMENTED, valores sin aprobación (027) |
+| BR-075 | Una invitación de personal es de un solo uso, vence a los 7 días, hay una vigente por persona, exige que el correo esté en el directorio y una contraseña de al menos 10 caracteres, y crea la cuenta con rol `funcionario` | IMPLEMENTED, sin aprobación (027) |
+| BR-076 | Rutas de Reserva que exigen cuenta: `mis-reservas`, `mis-solicitudes`, `experiencia`, `admin`, `monitoreo-equipos`, `encuesta-*`, `caso-*`. `admin` y `monitoreo-equipos` excluyen al rol `usuario` (entran `funcionario` y `admin`, ver Q-071). El panel del Calendario se cierra a quien no es personal; sus páginas públicas siguen abiertas | IMPLEMENTED (027) |
+
+### Sesiones de uso de los computadores
+
+| ID | Regla | Estado |
+|---|---|---|
+| BR-077 | Parámetros: 60 min sin reserva; se puede renovar desde 10 min antes del fin, 30 min cada vez, hasta 2 veces; tope de 240 min al día por persona; margen de 15 min antes de una reserva; tolerancia sin conexión de 45 s; cierre a las 21:00 si no hay configuración | IMPLEMENTED con valores **de demostración** (Q-066) |
+| BR-078 | Iniciar una sesión exige equipo activo, hora anterior al cierre, ninguna otra sesión activa en ese equipo ni de esa persona, y no superar el tope diario | IMPLEMENTED (027) |
+| BR-079 | Con reserva propia que no esté `pendiente`, la sesión termina cuando termina la reserva, se admite empezar hasta 15 min antes y se registra la llegada (`checkin.por:"sesion-uso"`); al cerrar se registra la salida y se liberan las franjas sobrantes | IMPLEMENTED (027) |
+| BR-080 | Sin reserva, no se inicia si otra reserva empieza en menos de 15 min, y el fin se recorta al inicio de la siguiente reserva | IMPLEMENTED (027) |
+| BR-081 | Sesión y reserva son una sola ocupación: un equipo en uso se ve ocupado y no se puede reservar encima. Un equipo sin conexión **no** cuenta como libre | IMPLEMENTED (027) |
+| BR-082 | Reporte de fallo desde el equipo: el archivo debe ser PDF, JPG o PNG de hasta 5 MB **y** su firma debe coincidir con su tipo; si el equipo elegido y el código de barras no coinciden se rechaza; un envío repetido en menos de 120 s devuelve el primero; el anónimo borra nombre, correo, programa, facultad y autorizaciones (conserva internamente el vínculo con la sesión, SEC-14) | IMPLEMENTED (027) |
+| BR-083 | Un reporte de fallo no cambia el estado operativo del equipo: lo decide el personal | IMPLEMENTED (027) |
+
+### Calendario CRAI
+
+| ID | Regla | Estado |
+|---|---|---|
+| BR-084 | Capacitaciones: inscripción abierta si está `publicada` y no ha pasado `inscripcionHasta` (o el inicio); sin cupo, lista de espera si está activa, o «Los cupos se agotaron.»; al cancelar una inscripción se promueve a la primera persona en espera; el cupo no puede superar la capacidad de la sala; ocupan cupo `inscrito` y `asistio`; la constancia solo se emite con `asistio` | IMPLEMENTED, sin aprobación (Calendario original; 028) |
+| BR-085 | Lo público de la agenda (agenda pública del Calendario y Calendario de actividades de Reserva) son **solo** capacitaciones `publicada` y eventos de tipo `evento` en calendarios de visibilidad `publica`; nunca reservas, borradores, canceladas, notas, participantes ni inscritos (solo el conteo de cupos). Visibilidad por defecto: capacitaciones pública; personal privada; institucional, equipo, reuniones, asesorías y atención internas | IMPLEMENTED (028 corrigió que se colaban borradores) |
+| BR-086 | Asesorías: disponibilidad por defecto lunes a jueves 8:00–12:00 y 14:00–17:00, viernes 8:00–12:00 y 14:00–16:00; aviso mínimo 4 h; hasta 30 días; descanso 10 min entre citas; la oferta formativa exige 5 días hábiles (lunes a viernes, **sin** descontar festivos, Q-072). Paso de 15 min para servicios de 30 min o menos, si no 30 min | IMPLEMENTED, sin aprobación (Calendario original) |
+| BR-087 | El texto «Puedes cancelar o reprogramar hasta 2 horas antes.» se muestra pero **no se aplica**: se puede cancelar en cualquier momento | IMPLEMENTED como texto; **defecto o decisión pendiente** (Q-070) |
+| BR-088 | Las áreas, personas y servicios retirados de `datos-crai.js` pasan a `activo:false` y no se borran; la siembra no sobrescribe lo marcado `editadoPorCRAI` | IMPLEMENTED (026–028) |

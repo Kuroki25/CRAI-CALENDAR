@@ -1,6 +1,8 @@
 # Arquitectura actual del prototipo
 
-> Responsabilidad: cómo está construido **hoy** el prototipo. **No es la arquitectura de producción**: esa decisión está pendiente (ADR-006 en [technical-decisions.md](technical-decisions.md)). El modelo de dominio está en [domain-model.md](domain-model.md) y la persistencia, en [data-model.md](data-model.md).
+> Responsabilidad: cómo está construido **hoy** el prototipo **publicado** (Reserva). El prototipo integrado local, que suma el Calendario CRAI, cuentas y sesiones de uso de computadores, está en [integrated-prototype.md](integrated-prototype.md).
+>
+> Cómo está construido **hoy** el prototipo. **No es la arquitectura de producción**: esa decisión está pendiente (ADR-006 en [technical-decisions.md](technical-decisions.md)). El modelo de dominio está en [domain-model.md](domain-model.md) y la persistencia, en [data-model.md](data-model.md).
 
 ## Vista general
 

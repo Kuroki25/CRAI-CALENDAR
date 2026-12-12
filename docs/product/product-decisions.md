@@ -2,7 +2,7 @@
 
 > Responsabilidad: registro único de decisiones de producto y UX, con fuente y estado. Las decisiones técnicas están en [../architecture/technical-decisions.md](../architecture/technical-decisions.md) (ADR).
 >
-> **Quién decide.** Las decisiones las tomó la persona del equipo CRAI que dirige el proyecto, en conversaciones con Claude entre el 2 y el 4 de diciembre de 2026. Una decisión `APPROVED` está aprobada por ella. Donde el CRAI debe dar una **aprobación institucional formal**, se indica como pendiente.
+> **Quién decide.** Las decisiones las tomó la persona del equipo CRAI que dirige el proyecto, en sesiones de trabajo entre el 2 y el 11 de diciembre de 2026. Una decisión `APPROVED` está aprobada por ella. Donde el CRAI debe dar una **aprobación institucional formal**, se indica como pendiente.
 >
 > **Fuentes:**
 > - `S00`: `references/source-documents/00-contexto-completo-2026-12-03.md`
@@ -38,6 +38,12 @@
 | PDR-025 | 2026-12-02 | Plano interactivo por piso: fase 1 analizada (colecciones `pisos`, `planos`, editor de figuras) | PROPOSED; bloqueado por planos reales (Q-002) | S03; `documentacion.html` §10 |
 | PDR-026 | 2026-12-03 | Rojo de acción: `#D50032` (interfaz) o `#FF051E` (logotipo) | PENDING (Q-003) | S00 §3, §12 |
 | PDR-027 | 2026-12-04 | Preparar el proyecto para desarrollo asistido por IA con SDD y *context engineering*, sin reconstruir ni rediseñar | APPROVED | S12 |
+| PDR-028 | 2026-12-09 | **Unir Reserva de espacios y el Calendario CRAI** en una carpeta local, conservando la interfaz y el comportamiento de cada una («regla fundamental»); elegir fecha de una asesoría ocurre en el Calendario | APPROVED, IMPLEMENTED (prototipo integrado) | S13 (encargo 2026-12-09), spec 026 |
+| PDR-029 | 2026-12-09 | **Asesorías** en Reserva: el equipo con su foto y servicios, en dos pasos (con quién, cuándo). La confirmación se prepara para quien solicitó y se abre en su correo; nunca se dice «enviado» | APPROVED, IMPLEMENTED | S13, spec 026 |
+| PDR-030 | 2026-12-11 | **Dos áreas**: «Servicios para el aprendizaje» y «Servicio de investigación». Solo se asignan quienes encajan claramente; las demás personas quedan sin área (Q-068). Las áreas anteriores quedan inactivas | APPROVED, IMPLEMENTED | CONV-2026-12-11 («Solo esas dos áreas»), spec 028 |
+| PDR-031 | 2026-12-11 | En Asesorías, la cuadrícula «Servicios que atiende el área» se reemplaza por el **Calendario de actividades** (capacitaciones y eventos públicos). Los servicios no se convierten en eventos | APPROVED, IMPLEMENTED | CONV-2026-12-11, spec 028 |
+| PDR-032 | 2026-12-10 | **Directorio de 14 personas** con nombre completo, cargo, temas y fotografía, tomados del directorio entregado por el CRAI. Nombres autorizados; fotografías pendientes de constancia escrita (Q-062). Correos y teléfonos no se copian | APPROVED (nombres), PENDING (fotos) | S14, spec 027 |
+| PDR-033 | 2026-12-09/10 | **Cuentas y roles** (usuario, funcionario, administrador) y **sesiones de uso de los computadores** con pantalla del equipo, monitoreo para el personal y reporte de fallos desde el equipo | APPROVED, IMPLEMENTED (prototipo integrado; servicio simulado) | S13, spec 027 |
 
 ## Decisiones descartadas o reemplazadas
 

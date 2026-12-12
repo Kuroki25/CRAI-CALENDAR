@@ -114,3 +114,68 @@ Todo está envuelto en `@media (prefers-reduced-motion: no-preference)` (IMPLEME
 
 - `[hidden] { display: none !important }`, necesario para que `hidden` gane sobre `display: grid`.
 - Foco global: `:focus-visible { outline: 3px solid var(--rojo); outline-offset: 2px }`. El documento de contexto habla de «anillo vinotinto»; el código usa **rojo** ⚠.
+
+## Calendario CRAI (prototipo integrado local)
+
+> Fuente: `CRAI-App-Local/calendario/index.html:12-34` (inventario del 2026-12-12). El Calendario CRAI es la
+> segunda aplicación del prototipo integrado (specs 026 a 028; [../architecture/integrated-prototype.md](../architecture/integrated-prototype.md)).
+> **Tiene su propio sistema visual**, distinto del de Reserva: la unificación está pendiente (Q-069).
+
+### Tokens de color
+
+| Token | Claro | Oscuro (`[data-theme=dark]` o `prefers-color-scheme`) | Uso |
+|---|---|---|---|
+| `--rojo` / `--brand` | `#FF051E` | `#FF051E` | Rojo del logotipo (en Reserva es `#D50032`, Q-003) |
+| `--granate` / `--primary` | `#AC0B32` | `--primary: #FF051E` | Botón principal |
+| `--vino` / `--primary-hover` / `--heading` | `#8A1428` | hover `#FF4503`, títulos `#FF836C` | Hover y títulos (en Reserva el vino es `#7B1C34`) |
+| `--salmon` | `#FF836C` | — | Acento, botón de Outlook |
+| `--crema` / `--bg` | `#FBF5EC` | `#1B0C0F` | Fondo |
+| `--surface` / `--surface-2` | `#FFFFFF` / `#F5ECDF` | `#26131A` / `#321B21` | Superficies |
+| `--text` | `#231F20` | `#FBF5EC` | Texto |
+| `--muted` | `#6B5B5D` | `#CDB9B3` | Texto secundario |
+| `--line` | `#E9DDCD` | `#45282E` | Bordes |
+| `--ok` / `--warn` | `#00805F` / `#B45F00` | `#00C6A1` / `#FFB166` | Estados |
+| `--on-primary` | `#FFFFFF` | — | Texto sobre el color principal |
+
+Estados de reunión (`.est`): confirmada `#E0EEE6`/`#00573F`, cancelada `#FFE3DE`/`#8A1428`, realizada
+`#C4D3EE`/`#1B3A6B`, inasistencia `#FFE9C9`/`#7A4300`. Colores de calendarios (`CALS`): `#009AE6`, `#8A1428`,
+`#9B4CD7`, `#FF4503`, `#00C6A1`, `#FE9800`, `#FF74C4`.
+
+### Tipografía, radios, sombras y cortes
+
+- **Fuente:** `--font: "DM Sans", Arial, Helvetica, sans-serif` (Google Fonts). Cuerpo 15px/1.5; `h1` 30px/700 (24px en ≤ 900px); `h2` 19px; `h3` 16px.
+- **Radios:** `--u: 22px` (tarjetas), `--u-s: 12px`; botones 10px (`.mini` 8px); píldoras 999px.
+- **Sombras:** modal `0 20px 60px rgba(35,31,32,.25)`; popover `0 12px 40px rgba(35,31,32,.18)`; velo `rgba(35,31,32,.45)`.
+- **Cortes:** 1080, 1000, 900 (el menú lateral pasa a cajón), 700 y 600px. Respeta `prefers-reduced-motion`.
+- **Cuadrícula de calendario:** 7:00 a 20:00 (`H0`, `H1`), 48 px por hora (`HPX`).
+- **Componentes y prefijos:** `.btn` (`.pri`, `.peli`, `.mini`, `.peligro`), `.icon-btn`, `.seg`, `.i`, `label.f`, `.panel`, `.kpi`, `.est`, `.tag`, `.chip`, `.vacio`, `.velo > .modal`, `.toast`, `.popover`, `.av`/`.av-ini`. Prefijos: `cp-`, `aj-`, `pp-`, `mod-`, `cond-`, `regla-`, `ocup-`, `cap-`, `enc-`, `sd-`, `au-`, `ins-`, `banner-`, `marca-`, `ubic-`, `tour-`, `nav-`.
+
+### Diferencias con Reserva
+
+| Aspecto | Reserva | Calendario CRAI |
+|---|---|---|
+| Fuente | Hanken Grotesk | DM Sans |
+| Rojo | `#D50032` | `#FF051E` |
+| Vino de marca | `#7B1C34` | `#8A1428` (con granate `#AC0B32` como principal) |
+| Fondo | Blanco `#FFFFFF` | Crema `#FBF5EC` |
+| Radio de tarjeta | 10 a 16px | 22px |
+
+La fusión **no** unifica estos valores: cada aplicación conserva su interfaz (026/FR-002). Lo que la fusión añade
+usa los tokens de la aplicación donde se pinta: `fus-*` en Reserva con `--vino`, `--surf`, `--line`…; en el
+Calendario con `--primary`, `--surface`… Decidir un sistema común es Q-069.
+
+## Componentes añadidos por la fusión (Reserva)
+
+Estilos en `CRAI-App-Local/fusion/fusion.css`, solo con variables de Reserva, de modo que el modo oscuro sale de ellas.
+
+| Prefijo | Componente | Spec |
+|---|---|---|
+| `fus-card`, `fus-foto`, `fus-ini`, `fus-filtros`, `fus-h2`, `fus-grid`, `fus-nota` | Asesorías: tarjeta de persona con foto o iniciales, filtros, títulos | 026, 027 |
+| `fus-act-*` | Calendario de actividades: barra (`-barra`, `-seg`), cuadrícula (`-cab`, `-col`, `-bloque`, `-ahora`), agenda (`-agenda`, `-item`), estados (`-estado`, `-err`, `-spin`, `-vacio`), modal (`-dlg`) | 028 |
+| `fus-av`, `fus-profs`, `fus-prof` | Avatares en listas de administración del Calendario | 028 |
+
+Reglas que aplican a todo lo añadido:
+
+- Foco visible `outline: 3px solid var(--vino)` (en Reserva base es `var(--rojo)`; ver «Elementos fijos»).
+- En oscuro, el texto blanco sobre `--vino` (`#C9506F`) da 4,3:1: para botones activos se usa `--vino-2`, y el círculo de «hoy» sobre `--rojo` lleva texto oscuro (`#151113`). Ambos ≥ 4,5:1 (028/AC-012).
+- Una sola preferencia de tema para portada, Reserva, Calendario y pantalla del equipo (026/FR-011, FR-012).

@@ -82,13 +82,16 @@ Estas specs no agregan funcionalidad: hacen posible evolucionar sin perder compo
 
 | Spec | Capacidad | Funcionalidad | Estado de la spec | Implementación |
 |---|---|---|---|---|
-| [026-fusion-calendario](026-fusion-calendario/spec.md) | Reserva y Calendario CRAI en una aplicación local, con Asesorías, confirmación por correo redactada y navegación entre paneles | — | `PENDING` (Q-061, Q-062) | IMPLEMENTED en `CRAI-App-Local/` (fuera del repositorio), `VERIFIED` (prototipo local) |
-| [027-cuentas-sesiones-equipos](027-cuentas-sesiones-equipos/spec.md) | Cuentas y roles de demostración, sesiones de uso de computadores (simuladas) que ocupan y registran llegada en Reserva, monitoreo, reporte de fallos y adjuntos de 5 MB | — | `PENDING` (Q-065, Q-066, Q-067) | IMPLEMENTED en `CRAI-App-Local/`, `VERIFIED` (prototipo local): 150 pruebas en 9 suites. Servicio de sesiones y agente **simulados** |
-| [028-calendario-actividades](028-calendario-actividades/spec.md) | Calendario de actividades en Asesorías (semana, día, agenda, detalle e inscripción), dos áreas y fotos en administración | — | `PENDING` (Q-068) | IMPLEMENTED en `CRAI-App-Local/`, `VERIFIED` (prototipo local): 41 pruebas nuevas, 198 en 10 suites |
+| [026-fusion-calendario](026-fusion-calendario/spec.md) | Reserva y Calendario CRAI en una aplicación local, con Asesorías, confirmación por correo redactada y navegación entre paneles | F-26, F-27 | `PENDING` (Q-061, Q-062) | IMPLEMENTED en `CRAI-App-Local/` (fuera del repositorio), `VERIFIED` (prototipo local) |
+| [027-cuentas-sesiones-equipos](027-cuentas-sesiones-equipos/spec.md) | Cuentas y roles de demostración, sesiones de uso de computadores (simuladas) que ocupan y registran llegada en Reserva, monitoreo, reporte de fallos y adjuntos de 5 MB | F-29, F-30, F-31 | `PENDING` (Q-065, Q-066, Q-067) | IMPLEMENTED en `CRAI-App-Local/`, `VERIFIED` (prototipo local): 150 pruebas en 9 suites. Servicio de sesiones y agente **simulados** |
+| [028-calendario-actividades](028-calendario-actividades/spec.md) | Calendario de actividades en Asesorías (semana, día, agenda, detalle e inscripción), dos áreas y fotos en administración | F-32 | `PENDING` (Q-068) | IMPLEMENTED en `CRAI-App-Local/`, `VERIFIED` (prototipo local): 41 pruebas nuevas, 198 en 10 suites |
+| [029-calendario-crai](029-calendario-crai/spec.md) | Calendario CRAI tal como existe (as-is): servicios y páginas públicas, reuniones, solicitudes con asignación, capacitaciones, calendarios y agenda pública, CRM, encuestas, sondeos, tareas automáticas | F-28 | `PENDING` (Q-069, Q-070, Q-072) | IMPLEMENTED (aplicación entregada), verificación **parcial** |
+
+La arquitectura común de 026–029 está en [../docs/architecture/integrated-prototype.md](../docs/architecture/integrated-prototype.md).
 
 ## Tamaño del conjunto
 
-Al 2026-12-07: **23 specs**, 492 `FR`, 185 `NFR`, 537 `AC`, 511 `TC` y 500 `T`.
+Al 2026-12-07: **23 specs**, 492 `FR`, 185 `NFR`, 537 `AC`, 511 `TC` y 500 `T`. Después se agregaron 024–029 (despliegue, correcciones y prototipo integrado); al 2026-12-12 son **29 specs**.
 
 **117 criterios de aceptación están marcados `VERIFIED`**, y solo esos: son los que respalda un script concreto de `references/verification-evidence/`. Los demás dicen «No verificado», aunque el comportamiento exista y funcione. La razón está en [../docs/engineering/testing-strategy.md](../docs/engineering/testing-strategy.md): la mayoría de las funcionalidades se probaron en su momento sin conservar el script. Cerrar esa brecha es el objeto de la spec [022](022-regression-suite/spec.md).
 
@@ -112,7 +115,10 @@ Toda funcionalidad de [../docs/product/project-status.md](../docs/product/projec
 | F-10 | 009 | F-23 | 019 |
 | F-11 | 010 | F-24 | 020 |
 | F-12 | 009 | F-25 | 016 |
-| F-13 | 011 | | |
+| F-13 | 011 | F-26 | 026 |
+| F-27 | 026, 027 | F-28 | 029 |
+| F-29 | 027 | F-30 | 027 |
+| F-31 | 027 | F-32 | 028 |
 
 ## Archivos de una spec
 

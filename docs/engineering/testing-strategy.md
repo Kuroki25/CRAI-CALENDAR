@@ -38,6 +38,34 @@ Requisitos: Node 18+ y Playwright con Chromium.
 2. Para t1–t5, t8 y t13, servir `prototipo-unificado/` en el puerto 8765 (por ejemplo `python3 -m http.server 8765`).
 3. Ejecutar `node tNN.js` desde ese directorio. Los scripts bloquean CDN y fuentes externas; algunos necesitan las capturas en `shots/`.
 
+## Prototipo integrado local
+
+Las specs 026–028 tienen **suites reejecutables** de Playwright sobre `CRAI-App-Local/` (fuera de este repositorio),
+guardadas en la evidencia de cada spec. Al **2026-12-11** pasan **198 de 198** comprobaciones:
+
+| Suite | Script | Comprobaciones | Cubre |
+|---|---|---|---|
+| `fusion` | `specs/026-fusion-calendario/evidence/probar_fusion.js` | 19 | F-26, F-27 (026) |
+| `tema` | `specs/026-fusion-calendario/evidence/probar_tema.js` | 12 | Tema común (026/FR-011…FR-013) |
+| `tema_reserva` | `specs/026-fusion-calendario/evidence/probar_tema_reserva.js` | 9 | Control de tema en Reserva y portada |
+| `a` | `specs/027-cuentas-sesiones-equipos/evidence/probar_a.js` | 24 | Fuente única, siembra y migración, directorio, filtros de Asesorías |
+| `b`, `bc` | `…/027…/evidence/probar_b.js`, `probar_bc.js` | 14 + 13 | Cuentas, roles, rutas protegidas, cerrojo del Calendario (F-29) |
+| `cde` | `…/027…/evidence/probar_cde.js` | 33 | Sesiones de uso, pantalla del equipo, reporte de fallo y adjuntos (F-30, F-31) |
+| `f` | `…/027…/evidence/probar_f.js` | 15 | Directorio e invitaciones |
+| `g` | `…/027…/evidence/probar_g.js` | 18 | Correcciones del 2026-12-10 (ocupación compartida, llegada por sesión) |
+| `actividades` | `specs/028-calendario-actividades/evidence/probar_actividades.js` | 41 | Calendario de actividades, áreas, fotos en administración (F-32) |
+
+**Cómo reejecutarlas:**
+
+1. Servir la carpeta: `python -m http.server 8777 --bind 127.0.0.1` dentro de `CRAI-App-Local/` (o `abrir.cmd`).
+2. Definir `PW` con la ruta al paquete `playwright` instalado (`export PW="$(npm root -g)/playwright"`).
+3. `node <script>` desde una carpeta de trabajo; las suites crean datos ficticios rotulados en contextos aislados del navegador.
+
+Además, `CRAI-App-Local/PRUEBAS-MANUALES.md` es el guion para una persona (8 bloques, con casillas).
+
+Límites: no hay CI ni `package.json` (TD-022); las suites dependen de la hora real salvo las de sesiones, que fijan el
+reloj simulado (`crai-uso-desfase`).
+
 ## Niveles de prueba (objetivo)
 
 | Nivel | Qué cubre | Herramienta sugerida | Estado |

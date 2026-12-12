@@ -10,7 +10,7 @@
 ## Cómo reejecutarla
 
 ```bash
-cd "C:\Users\daros\Desktop\proyectos\CRAI\CRAI-App-Local"
+cd CRAI-App-Local   # carpeta del prototipo integrado
 python -m http.server 8777 --bind 127.0.0.1 &
 PW=<ruta a playwright> node probar_fusion.js http://127.0.0.1:8777 ./salida
 ```

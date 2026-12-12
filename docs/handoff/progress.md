@@ -2,11 +2,12 @@
 
 > Responsabilidad: continuidad entre sesiones. Se lee al empezar y se actualiza al terminar (skill `prepare-handoff`). Entradas en orden cronológico inverso. No reemplaza a [../product/project-status.md](../product/project-status.md), que es el estado por funcionalidad.
 
-## Estado actual (2026-12-09)
+## Estado actual (2026-12-12)
 
-- **Prototipo funcional publicado** con el diseño unificado en las versiones plataforma estable, demo, prototipo y paquete. No hay producción institucional.
-- **Paquete de contexto de ingeniería** creado: este repositorio, ahora bajo control de versiones local (sin remoto). Es la nueva fuente de verdad documental; `documentacion.html` del paquete queda como histórica (TD-010).
-- **El proyecto está especificado completo:** 23 specs en [../../specs/README.md](../../specs/README.md) cubren F-01 a F-25, la deuda y la preparación para producción. **El stack sigue sin decidir (ADR-006 PENDING):** ninguna spec lo elige.
+- **Prototipo funcional publicado** con el diseño unificado en las versiones plataforma estable, demo, prototipo, paquete y GitHub Pages (`app/`). No hay producción institucional.
+- **Prototipo integrado local** (`CRAI-App-Local/`, fuera del repositorio): Reserva + Calendario CRAI, cuentas, sesiones de uso de computadores (simuladas), reporte de fallos, Asesorías y Calendario de actividades. 198 comprobaciones automáticas pasan (2026-12-11). Ver [../architecture/integrated-prototype.md](../architecture/integrated-prototype.md).
+- **Paquete de contexto de ingeniería** creado: este repositorio, con remoto en GitHub (`Kuroki25/CRAI-CALENDAR`, rama `develop`). Es la nueva fuente de verdad documental; `documentacion.html` del paquete queda como histórica (TD-010).
+- **El proyecto está especificado completo:** 29 specs en [../../specs/README.md](../../specs/README.md) cubren F-01 a F-32, la deuda y la preparación para producción. **El stack sigue sin decidir (ADR-006 PENDING):** ninguna spec lo elige.
 - **Próxima tarea recomendada:**
   1. Revisar las specs con el equipo CRAI y responder las preguntas de prioridad A, que ahora son **12**: Q-001, Q-002, Q-007, Q-011, Q-017, Q-019, Q-028, Q-030, Q-031, Q-032, Q-050 y Q-052. Cuatro de ellas son nuevas y de privacidad (Q-030, Q-031, Q-032, Q-052).
   2. Atender los defectos de TD-014, que producen informes que se contradicen o afirman lo que no pueden saber.
@@ -32,6 +33,15 @@ Son artefactos privados del entorno de Claude, salvo la demo, compartida con la 
 Los snapshots de la última versión están en `references/original-prototype/version-publicada/`.
 
 ## Entradas
+
+### 2026-12-12 · Actualización del contexto de ingeniería con el prototipo integrado
+
+- **Qué:** el repositorio describía solo Reserva. Se documentó el prototipo integrado `CRAI-App-Local/` (Reserva + Calendario CRAI + `fusion/`) **sin migrar su código** (instrucción del equipo).
+- **Nuevo:** [../architecture/integrated-prototype.md](../architecture/integrated-prototype.md); spec **029** (Calendario CRAI as-is, 5 archivos); `plan`, `tasks`, `acceptance-criteria` y `test-cases` de **026** y **028**, que solo tenían `spec.md`.
+- **Actualizado:** estado (F-23 parcial; F-26…F-32), alcance, reglas (BR-073…BR-088), decisiones (PDR-028…PDR-033; ADR-014…ADR-018), preguntas (Q-069…Q-072), deuda (TD-018…TD-022) y riesgos (R-08, R-09), sistema de diseño (tokens del Calendario y componentes `fus-*`), identidad de marca (dos sistemas visuales, fotos de personas), modelo de datos y de dominio, recorridos, componentes, vocabulario, pruebas (10 suites, 198 comprobaciones), migración, fuentes (S13, S14, CONV-2026-12-11, CODE-LOCAL), `CLAUDE.md`, `README.md` y reglas `architecture.md` y `ui-ux.md`.
+- **Hallazgos registrados:** dos sistemas visuales distintos (Q-069); plazo de cancelación de asesorías que no se aplica (BR-087, Q-070); funcionario con acceso a `#admin` frente a lo que dice el `LEEME` (Q-071); días hábiles sin festivos (Q-072); `reserva/index.html` local con título «(Copy)» y `doctype` duplicado (TD-020).
+- **Repositorio remoto:** `develop` de `Kuroki25/CRAI-CALENDAR`. Las dos capturas con fotos del personal quedan fuera (`.gitignore`, Q-062).
+- **Verificación:** documental; enlaces internos revisados. No se ejecutó código nuevo.
 
 ### 2026-12-11 · Calendario de actividades, dos áreas y fotos en administración
 

@@ -15,6 +15,7 @@
 |---|---|---|
 | UAO (institucional) | Logotipo «uao» en rojo, vinotinto como color principal, rojo UAO para lo destacado, blanco predominante | [Spec] S01 §4; logotipo en `references/brand-assets/logos/` |
 | CRAI | Identificación «CRAI · Centro de Recursos para el Aprendizaje y la Investigación» integrada en el mismo logotipo; cierre «CRAI-Biblioteca UAO. Un espacio para aprender, crear y conectar.» | [Doc] §1; logotipo |
+| Calendario CRAI (producto, prototipo integrado) | Nombre «Calendario CRAI · Prototipo». Banner con el logotipo, la palabra «Calendario CRAI» y una fotografía institucional de estudiantes; lema «Agenda tu asesoría con el CRAI». Sistema visual propio (DM Sans, crema, granate), ver [design-system.md](design-system.md#calendario-crai-prototipo-integrado-local) | [Código] `CRAI-App-Local/calendario/index.html`; specs 026–028 |
 | CRAI Reserva (producto) | Nombre visible en el encabezado: «Reserva de espacios» junto al logo. Concepto «Tu espacio para aprender, crear y compartir». Lema «Encuentra tu espacio. Haz que las ideas sucedan.» | [Código] `unificado/index.html` `.brand-t`; [Doc] §1 |
 
 ## Logotipos
@@ -56,6 +57,19 @@ Reglas [Doc §3] [Spec S01 §4, S04 §3]:
 **Inconsistencias registradas (revisión humana):**
 - Los neutros del documento de contexto no coinciden con los del CSS. Fuente de verdad provisional: **el CSS implementado**, porque es lo publicado. Ver [design-system.md](design-system.md#tokens-de-color).
 - El documento de contexto define el código de colores del plano interactivo (verde, rojo, amarillo, gris, azul seleccionado, naranja restringido). La grilla usa naranja para «reservado» y rojo para «bloqueado» (spec S01 §7). Son dos códigos distintos para dos vistas; se unificarán cuando exista el plano.
+
+## Fotografías de personas
+
+- El directorio del CRAI entregó (2026-12-10) **14 fotografías** de su personal, recortadas a 320 × 320 px y sin metadatos, en `CRAI-App-Local/calendario/fotos/eq-<nombre>-web.jpg`. Se ven en Asesorías, en el directorio y en las páginas públicas del Calendario (026/FR-009).
+- Quien no tiene foto se muestra con sus **iniciales**, nunca con la foto de otra persona.
+- El CRAI autorizó publicar los **nombres**; para las fotografías falta la **constancia escrita** de autorización de imagen (Q-062). Por eso **no** se versionan en este repositorio: ni las fotos ni capturas donde aparezcan (`.gitignore`).
+- Correos y teléfonos del directorio no se copian al código.
+
+## Dos sistemas visuales
+
+Reserva y el Calendario CRAI usan tipografía y paleta distintas (Hanken Grotesk y vino `#7B1C34` frente a DM Sans,
+granate `#AC0B32` y rojo de logotipo `#FF051E`). La fusión conserva ambas (026/FR-002). Detalle en
+[design-system.md](design-system.md#diferencias-con-reserva); la decisión de unificarlas es **Q-069**, ligada a Q-003.
 
 ## Tipografía
 

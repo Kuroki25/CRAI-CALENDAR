@@ -118,6 +118,53 @@ Configuran recursos, bloqueos, catálogo, formularios, servicios evaluables y en
 | Formulario | Cerrado · abierto · errores agrupados · reservando… · confirmada |
 | Encuestas | Pendiente · en curso (avance guardado) · enviada · bloqueada por duplicado |
 
+## Prototipo integrado local
+
+Rutas y recorridos que agregan las specs 026–028 en `CRAI-App-Local/`. Vistas del Calendario CRAI en
+[../architecture/integrated-prototype.md](../architecture/integrated-prototype.md#calendario-crai-vistas).
+
+| Ruta | Pantalla | Quién |
+|---|---|---|
+| `index.html` (portada) | Elegir Reserva, Calendario o Computadores del CRAI | Todos |
+| Reserva `#ingresar`, `#salir`, `#activar=<código>` | Ingreso, salida, activación de cuenta de personal | Todos |
+| Reserva `#asesorias` | Asesorías: equipo, filtros y Calendario de actividades | Todos |
+| Reserva `#monitoreo-equipos` | Monitoreo de los computadores | Funcionario, administrador |
+| Reserva `#reportar-equipo=<id>[&s=<sesión>]` | Reporte de fallo con el equipo ya elegido | Todos (anónimo posible) |
+| Calendario `#reservar-<slug>`, `#p-<slug>` | Elegir fecha de un servicio; página de la persona | Todos |
+| Calendario `#inscripciones[-<capId>]` | Inscripción a capacitaciones | Todos; confirmar exige cuenta |
+| Calendario `#calendario-publico` | Agenda pública | Todos |
+| `equipo/?pc=<id>` | Pantalla del computador (SIMULADOR) | Quien usa el equipo |
+
+### Pedir una asesoría (dos pasos)
+
+```mermaid
+flowchart LR
+  A[Reserva · Asesorías] --> B[Elegir persona y servicio<br/>«Elegir fecha»]
+  B --> C[Calendario · #reservar-slug<br/>elegir día y hora]
+  C --> D{¿Con cuenta?}
+  D -- No --> E[Ingresar] --> C
+  D -- Sí --> F[Confirmada + mensaje<br/>redactado para quien pidió]
+```
+
+### Inscribirse a una actividad
+
+Asesorías → Calendario de actividades → actividad → **Inscribirme** → `#inscripciones-<capId>` → confirmar (pide
+ingresar si no hay sesión) → «Tu cupo está confirmado» o lista de espera.
+
+### Usar un computador
+
+```mermaid
+flowchart LR
+  A[equipo · acceso<br/>correo y contraseña] --> B{¿Reserva propia?}
+  B -- Sí --> C[Sesión hasta el fin de la reserva<br/>registra llegada]
+  B -- No --> D[Sesión de 60 min<br/>recortada por la siguiente reserva]
+  C & D --> E[Transcurrido · Restante · Renovar]
+  E --> F[Finalizar o vence] --> G[«Tu sesión terminó»]
+  E --> H[Reportar fallo] --> I[Radicado CRAI-AAAA-NNNNN]
+```
+
+El personal ve todo en `#monitoreo-equipos` y puede «Finalizar sesión».
+
 ## Propuestas no implementadas
 
 - **Página de bienvenida completa** (PDR-024): «¿Qué necesitas hoy?», cifras en vivo, pie con datos del CRAI. Está en `references/original-prototype/lienzo-bienvenida/` y `…/paquete-CRAI-Reserva-UAO/propuesta-bienvenida/`.

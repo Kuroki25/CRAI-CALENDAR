@@ -43,6 +43,23 @@ Todos son `APPROVED` (fuentes: `00-contexto` §5 y spec S05 §4–10).
 
 Los nombres de servicios y espacios se toman **del catálogo**, nunca se escriben a mano en la interfaz.
 
+**Prototipo integrado** (PDR-030, PDR-031, specs 026–028):
+
+| Se dice | No se dice |
+|---|---|
+| Servicios para el aprendizaje · Servicio de investigación (áreas) | Servicio al usuario, Desarrollo de colecciones, Servicios especiales (retiradas) |
+| Asesorías (menú de Reserva) | Citas |
+| Calendario de actividades | Servicios que atiende el área |
+| Elegir fecha · Ver su agenda completa · Inscribirme | Reservar asesoría |
+| Ingresar · Cerrar sesión | Login, Logout |
+| Monitoreo de equipos · Finalizar sesión · Reportar fallo | — |
+| «No hay actividades programadas para este día» (agenda vacía) | — |
+| BREAK cultural (encargo de 027) | ⚠ Choca con «Break Cultural» de PDR-010: Q-067 |
+
+El menú del Calendario CRAI conserva sus textos originales («Mi trabajo», «Administración», «Mis reuniones»,
+«Servicios que ofrezco», «Asignación de solicitudes»…), listados en
+[../architecture/integrated-prototype.md](../architecture/integrated-prototype.md#calendario-crai-vistas).
+
 ## Accesibilidad
 
 Objetivo: WCAG 2.1 AA (`00-contexto` §10).
