@@ -12,6 +12,9 @@
 | T-008 | Conectar el módulo en los dos puntos de entrada y declararlo en el manifiesto | FR-005 | DONE |
 | T-009 | Escribir y ejecutar la verificación | NFR-001…NFR-003 | DONE: 7 de 7 |
 | T-010 | Medir el alcance real de SEC-10 en vez de estimarlo | FR-003 | DONE: 3 de 12 informes, columna `Radicado`, sin nombres ni correos |
+| T-016 | Auditar el sitio **ya publicado** recorriendo rutas y paneles, en vez de deducirlo del código | FR-007 | DONE (2026-12-07): 39 comprobaciones; así apareció TD-017, que leyendo el código no se veía |
+| T-017 | Repuntar el logotipo institucional a `img/logo.png` | FR-007, AC-013 | DONE |
+| T-018 | Hacer que el guardarraíl detecte rutas con `..` y exija que alguien las neutralice | AC-014 | DONE |
 | T-011 | Corregir el pie del PDF de `xPDF()` | AC-012, SEC-10 | TODO: exige editar `modulos.js`; necesita aprobación por `024/AC-029` |
 | T-012 | Decidir si las solicitudes pendientes caducan solas | Q-028 | TODO: decisión del CRAI |
 | T-013 | Configurar los tiempos de respuesta por nivel | Q-011 | TODO: decisión del CRAI |
