@@ -78,6 +78,23 @@ reloj simulado (`crai-uso-desfase`).
 | Seguridad | Hallazgos SEC-01…SEC-06; OWASP Top 10 cuando exista backend | Revisión + pruebas de reglas de acceso (`as_level`) | PENDING |
 | Concurrencia | Dos usuarios reservando la misma franja al mismo tiempo (escenario 14 de la spec original) | Dos contextos de Playwright en paralelo contra la versión publicada o el backend | PENDING; probado según la documentación del 2026-12-03, sin evidencia |
 | Usabilidad | Tareas reales con estudiantes y personal del CRAI: encontrar y reservar, cancelar, evaluar | Sesiones moderadas | PENDING |
+| Rendimiento y carga | Primera vista útil, latencia de la API y escalones de concurrencia de Calendarios CRAI (030) | Por elegir al ratificar ADR-020 | PENDING (planificado) |
+
+Para Calendarios CRAI, ADR-020 **propone** Vitest (frontend), Jest (backend) y Playwright (recorridos). No están aprobadas (Q-080).
+
+## Rendimiento y carga (planificado)
+
+Nada de esta sección se ha ejecutado. Metas propuestas en [030/spec.md](../../specs/030-calendarios-crai-plataforma/spec.md#metas-iniciales-por-validar), no garantías.
+
+| Escenario | Qué mide | Condición |
+|---|---|---|
+| Primera vista útil | Tiempo hasta ver el calendario con datos, meta ≤ 2,5 s | Dispositivo, red y definición acordados (Q-076) |
+| Latencia de la API | p95 de las operaciones habituales, meta < 500 ms | Operaciones incluidas e infraestructura de referencia (Q-076) |
+| Carga escalonada | 100, 500 y 1.000 usuarios concurrentes con pausas y acciones realistas (consultar semana, filtrar, abrir detalle; una fracción del personal edita) | Proporción de acciones según Q-075 |
+| Cambios simultáneos | Detección de conflictos, sin pérdida silenciosa | Dos o más sesiones sobre la misma actividad |
+| Recuperación | Restauración de un respaldo en un entorno de prueba | RPO y RTO de Q-077 |
+
+**Los escalones de carga no son una estimación del uso real**: son escenarios para encontrar el primer cuello de botella. El dimensionamiento real depende de Q-074 (usuarios totales, activos y concurrentes). Cada ejecución debe registrar entorno, datos, versión y resultado antes de citarse como evidencia.
 
 ## Escenarios de regresión mínimos
 

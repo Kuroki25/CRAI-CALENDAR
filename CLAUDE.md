@@ -7,7 +7,7 @@ Plataforma web del CRAI-Biblioteca de la Universidad Autónoma de Occidente (Cal
 - Existe un **prototipo funcional** de Reserva en HTML, CSS y JS sin framework: plataforma estable, demo, prototipo, paquete descargable con runtime en `localStorage` y `app/` en GitHub Pages (ADR-013).
 - Existe un **prototipo integrado local** (`CRAI-App-Local/`, **fuera de este repositorio**): Reserva + **Calendario CRAI** + capa `fusion/` (Asesorías, cuentas de demostración, sesiones de uso de computadores simuladas, reporte de fallos, Calendario de actividades). Specs 026–029; arquitectura en `docs/architecture/integrated-prototype.md`. No se migra al repositorio sin instrucción del equipo (Q-064).
 - **No hay producción institucional.** SSO, PostgreSQL y SMTP están preparados como esquemas, sin ejecutar.
-- El stack de producción **no está decidido** (ADR-006). No lo elijas ni migres sin un ADR aprobado.
+- El stack de producción **no está decidido** (ADR-006). No lo elijas ni migres sin un ADR aprobado. Para Calendarios CRAI hay una propuesta **sin ratificar**: ADR-019 (NestJS como monolito modular, PostgreSQL) y ADR-020 (React, TypeScript…), con la spec 030 de requisitos de calidad.
 - El estado por funcionalidad está en `docs/product/project-status.md`; la última sesión y la próxima tarea, en `docs/handoff/progress.md`.
 
 ## Prioridades actuales
@@ -85,6 +85,7 @@ No hay `package.json`, compilación, linter ni suite de pruebas versionada (TD-0
 | Búsqueda y disponibilidad | `specs/001-unified-availability/spec.md`, `docs/architecture/shared-state.md` |
 | Código del prototipo | `docs/architecture/current-architecture.md`, luego `references/original-prototype/prototipo-unificado/js/` |
 | Prototipo integrado, Calendario CRAI, cuentas, sesiones de uso | `docs/architecture/integrated-prototype.md`, specs 026–029 |
+| Calendarios CRAI en producción (propuesta) | `specs/030-calendarios-crai-plataforma/`, ADR-019, ADR-020 |
 | Datos y persistencia | `docs/architecture/data-model.md`, `domain-model.md` |
 | Seguridad o privacidad | `docs/engineering/security.md` |
 | Pruebas | `docs/engineering/testing-strategy.md` |
@@ -98,9 +99,11 @@ Lee solo lo necesario para la tarea; no cargues todo el repositorio.
 
 1. Cumple sus AC con evidencia guardada (script, fecha, entorno).
 2. No rompe los escenarios de regresión.
-3. Respeta la identidad y la accesibilidad (WCAG 2.1 AA).
-4. Están actualizados `project-status.md`, el registro de decisiones y las preguntas.
-5. Hay una entrada nueva en `docs/handoff/progress.md`, con versiones si se publicó algo.
+3. Probó permisos con un rol autorizado y uno no autorizado.
+4. Respeta la identidad, la usabilidad en escritorio y celular y la accesibilidad (WCAG 2.1 AA).
+5. Los NFR aplicables tienen medición o quedan como «no medido»; lo planificado no se reporta como ejecutado.
+6. Están actualizados `project-status.md`, el registro de decisiones y las preguntas.
+7. Hay una entrada nueva en `docs/handoff/progress.md`, con versiones si se publicó algo.
 
 ## Mantener el contexto al día
 

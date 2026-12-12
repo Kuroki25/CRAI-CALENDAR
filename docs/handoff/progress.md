@@ -34,6 +34,14 @@ Los snapshots de la última versión están en `references/original-prototype/ve
 
 ## Entradas
 
+### 2026-12-12 · Requisitos de calidad y arquitectura propuesta para Calendarios CRAI
+
+- **Qué:** se incorporó el contexto confirmado por el equipo (CONV-2026-12-12): miles de usuarios, consulta y administración de actividades, crecimiento, alta demanda, usabilidad en computador y celular, accesibilidad, integridad, control de acceso y mantenibilidad por SDD. Sin código.
+- **Nuevo:** spec **030** (`PROPOSED`; `plan.md` bloqueado por Q-073, Q-078 y Q-080); **ADR-019** (arquitectura) y **ADR-020** (tecnologías), ambos `PROPOSED` y sin versiones fijadas; F-33; Q-073…Q-081; fuente CONV-2026-12-12.
+- **Actualizado:** alcance, estrategia de pruebas (rendimiento y carga **planificados**), seguridad (controles previstos en el servidor), migración, definición de terminado (funcionalidad, permisos, usabilidad y calidad), ADR-006 (puntero a la propuesta), `CLAUDE.md`, regla `architecture.md`, índice de specs.
+- **Conflictos registrados** (ADR-019 C-1…C-8): ADR-006 sigue `PENDING`; PDR-002 frente a una aplicación independiente; RLS con `auth.uid()` frente a la API NestJS y TypeORM; `claude.use()` frente a REST; reimplementación de la interfaz; dos sistemas visuales frente a Tailwind; versión de Node del worker; capacidades del prototipo sin requisito para producción.
+- **Verificación:** documental; ninguna prueba ejecutada.
+
 ### 2026-12-12 · Actualización del contexto de ingeniería con el prototipo integrado
 
 - **Qué:** el repositorio describía solo Reserva. Se documentó el prototipo integrado `CRAI-App-Local/` (Reserva + Calendario CRAI + `fusion/`) **sin migrar su código** (instrucción del equipo).

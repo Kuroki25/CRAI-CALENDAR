@@ -46,12 +46,12 @@
 
 1. **Línea base de comportamiento.** Convertir los recorridos verificados (t17–t28) en una suite de regresión versionada contra el prototipo. Sin esto no se puede demostrar equivalencia.
 2. **Única fuente de verdad de catálogos** (TD-001), todavía dentro del prototipo.
-3. **Decisión de stack** (ADR-006) con TI.
+3. **Decisión de stack** (ADR-006) con TI. Para Calendarios CRAI hay una **propuesta sin ratificar**: ADR-019 (arquitectura) y ADR-020 (tecnologías), con sus conflictos frente a las decisiones vigentes.
 4. **Servicio de reservas en el servidor**: disponibilidad, validación BR-010…BR-021 y creación transaccional. La interfaz actual lo consume a través de la frontera `claude.use('db')` adaptada (ADR-003) o de una API.
 5. **Autenticación y autorización institucional.**
 6. **Experiencia del usuario en el servidor**: encuestas, casos, radicado y cola de correos con el worker.
 7. **Retiro del runtime local** en producción (se conserva para la demo).
-8. **Interfaz:** decidir si se refactoriza el JS existente o se reimplementa por componentes. En ambos casos se exige el mismo comportamiento.
+8. **Interfaz:** decidir si se refactoriza el JS existente o se reimplementa por componentes. En ambos casos se exige el mismo comportamiento. La propuesta de ADR-020 (React) implica reimplementar (ADR-019, conflicto C-5).
 
 ## Criterios de equivalencia funcional
 
@@ -74,4 +74,4 @@ Una pieza migrada es equivalente cuando:
 
 ## Decisiones pendientes que bloquean
 
-ADR-006 (stack), Q-007 (TI), Q-019 (datos publicados), Q-020 (lista de programas) y Q-001 (aprobación del flujo unificado).
+ADR-006 (stack), Q-007 (TI), Q-019 (datos publicados), Q-020 (lista de programas) y Q-001 (aprobación del flujo unificado). Para Calendarios CRAI, además, Q-073 (relación con otros proyectos), Q-078 (alcance) y Q-080 (ratificación de ADR-019 y ADR-020).

@@ -1,0 +1,25 @@
+# 030 · Criterios de aceptación
+
+Ningún criterio está verificado: no hay implementación. Estado de todos: **`No verificado (planificado)`**. Los valores marcados como meta dependen de Q-074…Q-077.
+
+| ID | Requisito | Criterio | Estado |
+|---|---|---|---|
+| AC-001 | FR-001, NFR-002 | **Dado** un calendario con actividades en varios meses, **cuando** la persona abre la vista semanal, **entonces** la API recibe una consulta limitada al rango de esa semana y a los filtros activos, y la respuesta no contiene actividades fuera del rango | No verificado (planificado) |
+| AC-002 | FR-001 | **Dado** un filtro de área aplicado, **cuando** se cambia de semana, **entonces** el filtro se conserva y la lista muestra solo actividades de esa área; el número de resultados se anuncia a lectores de pantalla | No verificado (planificado) |
+| AC-003 | FR-002 | **Dado** una actividad cancelada o con la fecha cambiada, **cuando** se abre su detalle, **entonces** se lee el texto «Cancelada» o «Cambió de fecha» con la fecha del cambio, además de cualquier color | No verificado (planificado) |
+| AC-004 | FR-003, NFR-013 | **Dado** un celular de 390 px, **cuando** se abre el calendario, **entonces** se muestra la vista de agenda, sin desplazamiento horizontal | No verificado (planificado) |
+| AC-005 | FR-004, FR-005 | **Dado** una persona con rol de administración, **cuando** crea una actividad en borrador y la publica, **entonces** pasa a `publicada` y aparece en la consulta pública; en borrador no aparecía | No verificado (planificado) |
+| AC-006 | FR-006 | **Dado** una persona sin rol de administración, **cuando** llama a la API para crear, editar, publicar o cancelar, **entonces** recibe una respuesta de acceso denegado y nada cambia; la consulta pública no devuelve datos personales de otras personas | No verificado (planificado) |
+| AC-007 | FR-007 | **Dado** un cambio de estado, **entonces** existe un registro de auditoría con usuario, fecha, acción y valores anteriores y nuevos, y ese registro no se puede editar ni borrar desde la aplicación | No verificado (planificado) |
+| AC-008 | FR-008 | **Dado** un formulario con un campo inválido, **cuando** se guarda, **entonces** el error aparece junto al campo con qué pasó y cómo seguir, el foco va al primer campo con error y los demás datos se conservan; tras un fallo de red, al reintentar, los datos siguen ahí | No verificado (planificado) |
+| AC-009 | FR-009 | **Dado** una consulta lenta, vacía o fallida, **entonces** se ve, respectivamente, un indicador de carga, un mensaje de resultado vacío y un error con «Reintentar» que repite la consulta | No verificado (planificado) |
+| AC-010 | FR-010, NFR-019 | **Dado** dos sesiones que editan la misma actividad, **cuando** la segunda guarda, **entonces** recibe un aviso de conflicto con la versión vigente y ninguno de los dos cambios se pierde en silencio | No verificado (planificado) |
+| AC-011 | NFR-002 | **Dado** un histórico de varios años, **cuando** se abre el calendario, **entonces** no se descarga el histórico: el tamaño de la respuesta depende del rango visible | No verificado (planificado) |
+| AC-012 | NFR-003 | **Dado** un listado administrativo con más elementos que el tamaño de página, **entonces** se pagina y la navegación entre páginas funciona con teclado | No verificado (planificado) |
+| AC-013 | NFR-009 | **Dado** un error del servidor, **entonces** queda en el seguimiento de errores con su identificador de solicitud y sin datos personales, y la latencia de la operación aparece en las métricas | No verificado (planificado) |
+| AC-014 | NFR-010, NFR-020 | **Dado** un respaldo, **cuando** se restaura en un entorno de prueba, **entonces** los datos restaurados coinciden con los respaldados y se registra el tiempo de restauración | No verificado (planificado) |
+| AC-015 | NFR-012 | **Dado** el calendario y el formulario de actividad, **entonces** se pueden usar solo con teclado, el foco es visible y vuelve al elemento que abrió un diálogo al cerrarlo, axe-core no reporta violaciones serias o críticas y el contraste es ≥ 4,5:1 en ambos temas | No verificado (planificado) |
+| AC-016 | NFR-013, NFR-014 | **Dado** escritorio (1366 × 900) y celular (390 px), **entonces** no hay desplazamiento horizontal y la revisión `review-ui-ux` no encuentra cambios de identidad no aprobados | No verificado (planificado) |
+| AC-017 | NFR-016 | **Dado** las condiciones de prueba acordadas (Q-076), **entonces** la primera vista útil aparece en 2,5 s o menos (meta propuesta) | No verificado (planificado; meta) |
+| AC-018 | NFR-017 | **Dado** la infraestructura de referencia, **entonces** el p95 de las operaciones habituales acordadas es inferior a 500 ms (meta propuesta) | No verificado (planificado; meta) |
+| AC-019 | NFR-018 | **Dado** los escalones de 100, 500 y 1.000 concurrentes, **entonces** se registran latencia, errores y uso de recursos por escalón y se identifica el primer cuello de botella; el resultado no se presenta como estimación de uso real | No verificado (planificado; meta) |

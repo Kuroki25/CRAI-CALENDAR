@@ -61,6 +61,21 @@ Fuentes: S01 §19, S02, S10 §8.
 | SEC-14 | **Reportes anónimos ligados a una sesión** (027): el caso anónimo no guarda nombre ni correo, pero conserva internamente el id de la sesión de uso, que lleva a la cuenta. Es intencional para el seguimiento del equipo, y la interfaz lo dice al reportar | Media | **Validación en servidor:** el vínculo solo lo lee el personal autorizado y no sale en informes ni exportaciones; retención según Q-052 |
 | SEC-15 | **Inscripción y visibilidad pública decididas en el cliente** (028). El calendario de actividades de Reserva filtra en el navegador lo que es público (capacitaciones `publicada`, calendarios públicos), y el formulario de inscripción exige sesión con una capa (`acceso-calendario.js`). Quien edite `localStorage` o use la consola se salta ambas | Media | **Validación en servidor:** la API pública solo devuelve capacitaciones publicadas y eventos de calendarios públicos, sin notas, participantes, enlaces ni inscritos (solo el conteo de cupos). La inscripción exige una sesión válida, toma el nombre y el correo de la cuenta y no del formulario, y verifica cupo, estado y fecha límite en una transacción |
 
+## Calendarios CRAI: controles previstos en el servidor
+
+Propuesta, sin implementar (030, ADR-019). Cada control de cliente de esa plataforma tendrá su equivalente aquí:
+
+| Control | Validación prevista en el servidor | Requisito |
+|---|---|---|
+| Visibilidad pública | La consulta pública filtra en el servidor por estado `publicada` y calendario público; nunca devuelve datos personales de otras personas | 030/FR-006, BR-085, BR-008 |
+| Permisos de administración | Cada operación de crear, editar, publicar y cancelar comprueba el rol de la sesión en la API | 030/FR-006, 023/FR-006 |
+| Sesión sin estado en la réplica | La identidad viaja en un token o en una cookie `HttpOnly`, `Secure`, `SameSite` validable por cualquier réplica | ADR-019 |
+| Validación de formularios | Los esquemas del cliente (Zod, propuesto) se repiten en los DTO del servidor | 030/FR-008, ADR-020 |
+| Cambios simultáneos | Versión por actividad comprobada al guardar | 030/FR-010 |
+| Auditoría | Escrita por el servidor en la misma transacción, sin UPDATE ni DELETE | 030/FR-007, 023/FR-010 |
+| Adjuntos | Fuera del disco de las réplicas, con tipo y tamaño validados en el servidor | 030/NFR-008, SEC-14 |
+| Registros | Sin datos personales | 030/NFR-009 |
+
 ## Reglas para agentes
 
 Las reglas operativas están en `.claude/rules/security.md`. Resumen:

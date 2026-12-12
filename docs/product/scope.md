@@ -36,6 +36,17 @@ Agrupación visible: **Salas** (lectura, estudio en grupo, Digicampus), **Uso in
 | Vistas de calendario semana y mes | La spec original §7 las pide; hoy solo hay vista por día | F-01 (brecha) |
 | Avisos con el navegador cerrado | Requieren un servicio de servidor; hoy funcionan solo con la plataforma abierta | `LEEME.md` del paquete |
 
+## Calendarios CRAI como plataforma institucional (en especificación)
+
+Fuente: CONV-2026-12-12. Detalle en la spec [030](../../specs/030-calendarios-crai-plataforma/spec.md).
+
+| Clase | Contenido |
+|---|---|
+| **Confirmado** | Uso por miles de usuarios; consulta de actividades por fecha y filtros, detalle con cambios y cancelaciones, agenda en celular; creación y edición para quienes administran; control de acceso, auditoría y detección de cambios simultáneos; crecimiento, rendimiento en alta demanda, accesibilidad y mantenibilidad por SDD |
+| **Propuesta (sin ratificar)** | Arquitectura de ADR-019 y tecnologías de ADR-020; metas de 030/NFR-016…NFR-020 |
+| **Fuera, hasta decidir** | Reservas, inscripciones, cupos, recurrencias y aprobaciones para esta plataforma (Q-078); integraciones y notificaciones de actividades (Q-079) |
+| **Pendiente** | Relación con Reservas CRAI y Forms Hub (Q-073; PDR-002 pide una sola aplicación); dimensionamiento y objetivos de operación (Q-074…Q-077) |
+
 ## Integraciones (preparadas, no activas)
 
 Inicio de sesión UAO (SSO), directorio institucional, correo (SMTP o Microsoft Graph), PostgreSQL, Microsoft 365 o Google Calendar, control de acceso y aforo. Están en **PENDING** y no deben declararse funcionales sin credenciales, API y autorización (restricción institucional).

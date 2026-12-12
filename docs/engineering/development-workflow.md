@@ -54,9 +54,11 @@ Los ID no se reutilizan. Un elemento retirado se marca `DEPRECATED` y no se borr
 
 Una tarea o funcionalidad está terminada cuando:
 
-1. Cumple sus AC con evidencia guardada.
+1. **Funcionalidad:** cumple sus AC con evidencia guardada (script, fecha, entorno y resultado).
 2. No rompe los escenarios de regresión ([testing-strategy.md](testing-strategy.md)).
-3. Respeta la identidad y la accesibilidad (revisión `review-ui-ux` si toca la interfaz).
-4. Se actualizaron el estado, las decisiones y las preguntas.
-5. Se agregó una entrada en [progress.md](../handoff/progress.md).
-6. Si cambió la versión publicada, se registró en [progress.md](../handoff/progress.md) la versión nueva y la anterior que permite volver atrás (constitución, artículo 18). Los snapshots de `references/` no se sobrescriben: un snapshot nuevo se agrega con fecha en su nombre.
+3. **Permisos:** cada operación protegida se probó con un rol autorizado y con uno no autorizado; cuando exista servidor, la prueba negativa se hace contra el servidor, no solo contra la interfaz ([security.md](security.md)).
+4. **Usabilidad y accesibilidad:** escritorio (1366 × 900) y celular (390 px) sin desplazamiento horizontal; teclado y foco; estados de carga, vacío y error con recuperación; contraste y etiquetas; el estado no depende solo del color; identidad respetada (revisión `review-ui-ux` si toca la interfaz).
+5. **Calidad aplicable:** los NFR de la spec que apliquen (rendimiento, concurrencia, observabilidad, respaldos) tienen su medición registrada o quedan marcados explícitamente como «no medido». Una prueba **planificada** no se reporta como ejecutada.
+6. Se actualizaron el estado, las decisiones y las preguntas.
+7. Se agregó una entrada en [progress.md](../handoff/progress.md).
+8. Si cambió la versión publicada, se registró en [progress.md](../handoff/progress.md) la versión nueva y la anterior que permite volver atrás (constitución, artículo 18). Los snapshots de `references/` no se sobrescriben: un snapshot nuevo se agrega con fecha en su nombre.
