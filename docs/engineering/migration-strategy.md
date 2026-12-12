@@ -31,7 +31,7 @@
 
 | Aspecto | Prototipo | Producción (requisito) |
 |---|---|---|
-| Autenticación | Cuenta Claude o ninguna (local) | SSO UAO |
+| Autenticación | Cuenta del entorno de artefactos, ninguna (local) o cuentas de demostración (prototipo integrado) | SSO UAO |
 | Autorización | Rol calculado en el cliente; reglas de acceso amplias | Roles en el servidor con permiso mínimo |
 | Validación de reservas | Cliente (`validar`) + *lease* | Servidor, con transacción y restricción de exclusión |
 | Persistencia | Documentos JSON | PostgreSQL (esquemas preparados) |

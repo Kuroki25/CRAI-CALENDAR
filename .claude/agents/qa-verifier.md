@@ -25,3 +25,5 @@ Informe por AC (pasa, falla o no ejecutable con su motivo), evidencia reproducib
 - Cada resultado indica entorno, fecha y evidencia.
 - Escritorio y celular cubiertos.
 - CDN bloqueado o servido localmente.
+
+Prototipo integrado: suites de `specs/026…028/evidence/` y `docs/engineering/testing-strategy.md#prototipo-integrado-local`.

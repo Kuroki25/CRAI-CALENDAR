@@ -42,6 +42,8 @@ Los snapshots de la última versión están en `references/original-prototype/ve
 - **Hallazgos registrados:** dos sistemas visuales distintos (Q-069); plazo de cancelación de asesorías que no se aplica (BR-087, Q-070); funcionario con acceso a `#admin` frente a lo que dice el `LEEME` (Q-071); días hábiles sin festivos (Q-072); `reserva/index.html` local con título «(Copy)» y `doctype` duplicado (TD-020).
 - **Repositorio remoto:** `develop` de `Kuroki25/CRAI-CALENDAR`. Las dos capturas con fotos del personal quedan fuera (`.gitignore`, Q-062).
 - **Verificación:** documental; enlaces internos revisados. No se ejecutó código nuevo.
+- **Segunda ronda (mismo día):** contexto de producto (versiones y módulos del prototipo integrado), contexto de negocio (actor «profesional del CRAI», tres roles de cuenta), seguridad y migración (autenticación por cuentas de demostración), lecturas del prototipo integrado en los subagentes `frontend-ux`, `software-architect`, `qa-verifier` y `security-reviewer`, y ruta local quitada de la spec 027.
+- **Historial de git:** se reescribió para quitar las líneas de coautoría y `develop` remoto se reemplazó con `--force-with-lease`. Los commits y documentos no atribuyen autoría a herramientas de IA (`CLAUDE.md`).
 
 ### 2026-12-11 · Calendario de actividades, dos áreas y fotos en administración
 
