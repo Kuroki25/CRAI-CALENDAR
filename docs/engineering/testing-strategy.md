@@ -1,0 +1,86 @@
+# Estrategia de pruebas
+
+> Responsabilidad: qué se ha probado, con qué evidencia y qué pruebas faltan. Los casos de prueba de cada funcionalidad viven en su spec (`specs/NNN-*/test-cases.md`). Aquí se definen los niveles, las herramientas y la regresión.
+
+## Estado real
+
+- **No existe una suite de pruebas versionada** ni un comando de pruebas del proyecto. Tampoco `package.json` ni CI.
+- **Evidencia disponible:** 30 scripts de Playwright usados durante la sesión del 2026-12-04, en `references/verification-evidence/`. Están escritos para el directorio de trabajo de aquella sesión:
+  - `paquete/CRAI-Reserva-UAO/...` por `file://`;
+  - `http://localhost:8765` sirviendo `prototipo-unificado/`.
+
+  Son **evidencia histórica**: no se ejecutan tal cual (TD-011). Ver «Cómo reejecutarlos».
+- La documentación del 2026-12-03 menciona pruebas con jsdom (reservas, experiencia, computadores, salas en grupo, tiempos, identificación, programas, agrupación por piso, demo). **Esos scripts no se conservaron.**
+- No hay pruebas de accesibilidad automatizadas, de seguridad, de carga ni de usabilidad con personas.
+
+## Cobertura de la evidencia conservada
+
+| Script | Qué verifica | Funcionalidad |
+|---|---|---|
+| t1–t4, t8, t13 | Prototipo unificado: búsqueda, menú «Reservar espacio», selección, modal de recomendaciones, bloqueo de confirmación sin aceptar, grilla, celular | F-15, F-20 |
+| t5–t7 | «Servicio relacionado» en la solicitud (listas de servicios vigentes) | F-11, PDR-010 |
+| t9–t11 | Paquete: formulario de reserva y grilla. **Caducados en la parte de recomendaciones:** usan `#rqDlg`, `#rqBox`, `#rqCss`, `#rqA` y `#rqGo` de `recomendaciones.js`, retirado (ADR-012, TD-009); hoy los selectores son `#uRec`, `#uRecA` y `#uRecGo`. Solo **t9** interactúa con ellos (`p.check('#rqA')`, `p.click('#rqGo')`) y por eso falla; t10 y t11 solo los leen como booleanos y su aserción quedó vacía. **No acreditan F-15** | F-02; F-15 **no cubierta** |
+| t12, t17, t18 | Aviso de fin, encuesta de 9 preguntas (validaciones, condicionales, duplicados, pendientes, 9 espacios), panel y exportación, íconos «Diligenciar» | F-16, F-19 |
+|  | **Salvedad sobre t12:** se escribió contra la **primera versión** de la evaluación (`q1`…`q5`, `calificacion`, `.fr-star`) y no es reejecutable contra las 9 preguntas actuales. La cobertura real de F-16 la dan t17 y t18, como ya indica `project-status.md` | |
+| t14–t16 | Encuesta general: perfil dinámico, asistente por secciones (Anterior, Siguiente, Finalizar), administración | F-17 |
+| t19–t21, t26, t27 | Perfil dinámico en «Mis datos» y en el formulario de reserva; sincronización; plataforma y demo | F-18 |
+| t22–t24 | Filtros de informes, facultad canónica, PDF con nombres completos | F-14 |
+| t25, t28 | Recorrido completo con el diseño unificado en demo y plataforma (escritorio y celular, sin desbordamiento horizontal) | F-20 |
+| `dump.js` | Exportación del catálogo en ejecución | — |
+
+Resultados observados el 2026-12-04, registrados en [../handoff/progress.md](../handoff/progress.md): sin errores de página y todos los casos esperados cumplidos.
+
+### Cómo reejecutarlos
+
+Requisitos: Node 18+ y Playwright con Chromium.
+
+1. Crear un directorio de trabajo con `paquete/CRAI-Reserva-UAO` → copia de `references/original-prototype/paquete-CRAI-Reserva-UAO`.
+2. Para t1–t5, t8 y t13, servir `prototipo-unificado/` en el puerto 8765 (por ejemplo `python3 -m http.server 8765`).
+3. Ejecutar `node tNN.js` desde ese directorio. Los scripts bloquean CDN y fuentes externas; algunos necesitan las capturas en `shots/`.
+
+## Niveles de prueba (objetivo)
+
+| Nivel | Qué cubre | Herramienta sugerida | Estado |
+|---|---|---|---|
+| Unitarias | Funciones puras de reglas: `estadoRango`, `conjunto`, `motivoTipo`, `validar`, `xInd`, `facCanon`, `alternativas` | A definir con el stack (ADR-006); hoy serían posibles con Node y jsdom | PENDING |
+| Integración | Reserva ↔ ocupación ↔ perfil; encuesta ↔ respuestas; caso ↔ radicado ↔ cola | Ídem, sobre el runtime local | PENDING |
+| End-to-end | Recorridos de [../design/user-flows.md](../design/user-flows.md) en escritorio y celular | Playwright | Evidencia manual (t25–t28); suite PENDING |
+| Regresión | Escenarios mínimos (abajo) en cada cambio | Playwright | PENDING |
+| Accesibilidad | WCAG 2.1 AA: axe-core en cada pantalla, recorrido con teclado, lector de pantalla en grilla y modales | `@axe-core/playwright` + revisión manual | PENDING |
+| Seguridad | Hallazgos SEC-01…SEC-06; OWASP Top 10 cuando exista backend | Revisión + pruebas de reglas de acceso (`as_level`) | PENDING |
+| Concurrencia | Dos usuarios reservando la misma franja al mismo tiempo (escenario 14 de la spec original) | Dos contextos de Playwright en paralelo contra la versión publicada o el backend | PENDING; probado según la documentación del 2026-12-03, sin evidencia |
+| Usabilidad | Tareas reales con estudiantes y personal del CRAI: encontrar y reservar, cancelar, evaluar | Sesiones moderadas | PENDING |
+
+## Escenarios de regresión mínimos
+
+Derivados de la spec original §23 y de lo implementado. Cada uno debe tener una prueba automatizada.
+
+1. Un estudiante reserva un cubículo disponible.
+2. Otro usuario intenta la misma franja → conflicto.
+3. Una sala en grupo con personas ≤ capacidad; con más → error.
+4. Bloqueo por mantenimiento → no reservable.
+5. Cancelación ≥ 30 min antes; dentro del límite, el botón no aparece.
+6. Capacitaciones o Digicampus → pendiente → aprobar o rechazar.
+7. Ingreso con código; procesar inasistencias tras la tolerancia.
+8. Límites por día y semana según el tipo de usuario.
+9. Duración por encima del máximo → aviso con ajuste, sin recorte silencioso.
+10. Recomendaciones no aceptadas → no se confirma; aceptadas → se guardan con su versión.
+11. Encuesta de reserva: solo reservas terminadas no canceladas; una por reserva.
+12. Perfil: cambiar de tipo borra el dato anterior y se sincroniza en los tres lugares.
+13. Filtros de informes por programa, facultad y servicio, y PDF con nombres completos.
+14. Nueva categoría creada en administración aparece sin cambiar código.
+15. Celular (390px): sin desplazamiento horizontal; la grilla se desplaza dentro de su caja.
+
+## Usabilidad
+
+No hay pruebas con usuarios registradas. Antes de declarar aprobada la spec 001 se recomienda:
+- al menos 5 estudiantes y 2 personas del CRAI;
+- tareas cronometradas de búsqueda y reserva, con tasa de éxito y errores.
+
+Es una recomendación: `PROPOSED`.
+
+## Reglas
+
+- Ninguna funcionalidad pasa a `VERIFIED` sin evidencia reproducible: script, resultado y fecha.
+- La evidencia indica el entorno: prototipo local, versión publicada o producción.
+- Los datos de prueba son ficticios y nunca se usan datos personales reales.

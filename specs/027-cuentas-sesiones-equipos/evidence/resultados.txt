@@ -1,0 +1,176 @@
+Fecha: 2026-12-10 11:56 -0500 · Chromium vía Playwright 1.62.1 · CRAI-App-Local servida con python -m http.server 8777
+### probar_fusion.js
+PASA  P1 portal                      «CRAI–Biblioteca · prototipo local» · Reserva de espacios + Calendario CRAI · logotipo carga
+PASA  R1 reserva carga               26 módulos JS · «» · 0 peticiones fallidas
+PASA  R2 identidad intacta           --vino #7B1C34
+PASA  R3 Asesorías en el menú        Inicio · Mis reservas · Tu experiencia · Mis solicitudes · Asesorías
+PASA  A1 vista de asesorías          11 tarjetas · «Agenda una asesoría con el CRAI» · Alex, Diego Armando Rosero, Diego Peláez, Irlendi, Jhon Eduar Saa, Maira Vallejo, Nayive, Ulises, Yeimi, Yuliana Galeano, Asesoría de aprendizaje
+PASA  A2 fotos reales cargan         eq-diego-pelaez-web.jpg ok · eq-jhon-edward-web.jpg ok · eq-maira-isabel-vallejo-web.jpg ok · eq-yuliana-galeano-web.jpg ok · 6 con iniciales
+PASA  A3 enlaces a elegir fecha      reservar-de-cero-a-codigo · reservar-cine-foro · reservar-crai-cultural · reservar-servicios-aprendizaje · reservar-asesoria-aprendizaje
+PASA  X1 enlace al otro panel        Equipo CRAI y asesorías · Administración del Calendario · Constancia de correos · Monitoreo de equipos · Pantalla del equipo (simulador)
+PASA  C1 calendario carga            4 perfiles · 9 servicios
+PASA  C2 equipo registrado           4/4: irlendi, maira-vallejo, jhon-saa, diego-rosero
+PASA  C3 servicios registrados       5/5: cine-foro, servicios-aprendizaje, asesoria-aprendizaje, crai-cultural, de-cero-a-codigo
+PASA  C4 enlace de vuelta a Reserva  presente en la barra lateral
+PASA  C5 Constancia en el menú       Constancia de correos
+PASA  B1 página pública del servicio «De cero a código» · 0 elementos de fecha · Calendario CRAI , Universidad Autónoma de Occidente, CRAI Biblioteca Agenda tu a
+PASA  M1 correo al solicitante       para prueba@demo.uao · «Tu asesoría en el CRAI: De cero a código · viernes, 11 de »
+PASA  M2 el mensaje lleva los datos  Servicio:   De cero a código |   Cuándo:     viernes, 11 de diciembre de 2026, 08:00
+PASA  M3 no dice «enviado»           estado: en_cola
+PASA  M4 constancia en administración «Constancia de correos» · 1 registro(s) · 1 botón(es) «Abrir en mi correo»
+PASA  D1 móvil 390px                 exceso 0px · 0 errores
+==== 19 de 19 pasan ====
+### probar_a.js
+PASA  A-M1 retira ids rotos de la v3     pf-*: ninguno · crai-*: crai-cultural,crai-cine-foro
+PASA  A-M2 no borra lo que tiene reservas crai-cine-foro se conserva porque una reserva lo usa
+PASA  A-M3 respeta ediciones del CRAI    cargo de Maira: «Cargo editado a mano»
+PASA  A-M4 marca de versión v4           semilla v4 · perfil irlendi presente
+PASA  A-M5 sin errores de página         0 errores
+PASA  A-L1 instalación limpia completa   10 personas · 4 áreas · 9 servicios
+PASA  A-L2 recargar no borra cambios     cargo de Ulises tras recargar: «Prueba de persistencia»
+PASA  I-1 servicio renombrado, id conservado tipos["crai-cultural"].nombre = «BREAK cultural»
+PASA  I-2 sin «CRAI Cultural» en datos   0 apariciones · área: «BREAK cultural»
+PASA  I-3 página pública dice BREAK cultural BREAK cultural
+PASA  H-1 Jhon en Servicio al usuario y en Cultura Cultura: Irlendi, Jhon Eduar Saa · Servicio al usuario: Alex, Diego Armando Rosero, Jhon Eduar Saa, Maira Vallejo
+PASA  H-2 filtros combinados             área Servicio al usuario + servicio BREAK cultural → Jhon Eduar Saa · «1 resultado de 10»
+PASA  H-3 estado vacío                   muestra «Nadie coincide…»
+PASA  H-4 limpiar filtros                10 de 10 tras limpiar
+PASA  H-5 sin personas duplicadas        10 personas: Alex, Diego Armando Rosero, Diego Peláez, Irlendi, Jhon Eduar Saa, Maira Vallejo, Nayive, Ulises, Yeimi, Yuliana Galeano
+PASA  H-6 mismos datos que la administración asesorías 10 = directorio 10
+PASA  H-7 sin errores                    0 errores
+==== 17 de 17 pasan ====
+### probar_f.js
+PASA  F-1 indicadores calculados         10 / 0 / 10 · Personas en el directorio / Con perfil confirmado / Pendientes de activar
+PASA  F-2 precargados no salen «Activo»  4 perfiles «Precargado · por confirmar»
+PASA  F-3 buscador del directorio        presente
+PASA  F-4 buscar por nombre              Jhon Eduar Saa
+PASA  F-5 agregar persona con varias áreas áreas: area-servicio-usuario, area-cultural
+PASA  F-6 editar persona                 cargo «Cargo editado» · áreas area-servicio-usuario
+PASA  F-7 modal de invitación            «Copiar mensaje» · «Abrir en mi correo» · nunca dice «Correo enviado»
+PASA  F-8 enlace con la URL de esta app  http://127.0.0.1:8777/reserva/index.html#activar=079ac4caeb51638cbe8109fb
+PASA  G-1 rechaza formato no permitido   «La fotografía debe ser JPG, PNG o WEBP.»
+PASA  G-2 carga y guarda la fotografía   data:image/jpeg;base64
+PASA  F-9 desactivar sin borrar          sigue en datos: true · activo: false
+PASA  F-10 desactivada no aparece en asesorías 10 personas
+PASA  G-3 fotos sin romper en asesorías  4 fotos, 0 rotas
+PASA  G-4 misma foto en asesorías        data:image/jpeg;base64
+PASA  F-11 sin errores de página         0 errores
+==== 15 de 15 pasan ====
+### probar_b.js
+PASA  B-1 acceso público sin sesión        uid null · «Sin sesión · Acceso de demostración · Datos de ejemplo ficticios» · sin «Valentina»: true
+PASA  B-2 asesorías públicas               11 tarjetas sin sesión
+PASA  B-3 cabecera intacta (una fila)      «Reservar espacio» en la primera fila
+PASA  B-4 sección protegida pide ingresar  formulario: true · destino guardado: mis-reservas
+PASA  B-5 contraseña incorrecta            «Correo o contraseña incorrectos.»
+PASA  B-6 ingreso vuelve al destino        #mis-reservas · uid demo-estudiante
+PASA  B-7 perfil real de la cuenta         «Viendo como Valentina Gómez Rojas · Usuario · Datos de ejemplo ficticios» · 7 reservas propias
+PASA  B-8 contraseña no en texto plano     solo hash PBKDF2 en localStorage
+PASA  B-9 usuario sin acceso administrativo rol() usuario · vista usuario · #admin → «Sin permiso»
+PASA  B-10 cerrar sesión                   uid null · sesión null · reservas en memoria 0
+PASA  B-11 dos usuarios, datos separados   uid demo-u01 · «Santiago Rodríguez» · 88 reservas propias (Valentina tenía 7)
+PASA  B-12 sesión vencida                  uid null · pide ingresar con aviso «venció» · sin datos de Santiago
+PASA  B-13 administradora entra a administración rol superadmin · 31 entradas en el panel
+PASA  B-14 sin errores de página           0 errores
+==== 14 de 14 pasan ====
+### probar_bc.js
+PASA  BC-1 panel sin sesión: cerrado         muestra aviso para ingresar
+PASA  BC-2 página pública abierta            cerrojo: false · clase publico: true
+PASA  BC-3 agendar sin sesión exige ingresar «Ingresa con tu cuenta para confirmar la asesoría.» → /reserva/index.html#ingresar
+PASA  BC-4 asesoría ligada a la cuenta       reserva mxhsx53okvx5br · cuentaUid demo-estudiante · formulario precargado: (sin formulario visible)
+PASA  BC-5 evita doble reserva               segundo intento mismo horario → «Ese horario ya no está disponible. Elige otro.»
+PASA  BC-6 aparece en Mis reservas           Mis asesorías · De cero a código con Diego Armando Rosero · vie, 11 de dic · 08:00 a. m. · 60 min · Confirmada
+PASA  BC-7 usuario no entra al panel         
+PASA  BC-8 otra cuenta no la ve              Mis asesorías · 
+PASA  BC-9 funcionario: panel sin administración cerrojo false · ES_ADMIN false
+PASA  BC-10 administradora y enlace de invitación ES_ADMIN true · /reserva/index.html#activar=4ce26cc170bb7fa57356f7f5
+PASA  BC-11 activa y confirma su propio perfil #fus-confirmar · «Perfil confirmado» · pendiente: false
+PASA  BC-12 invitación de un solo uso        «Esta invitación ya se usó.»
+PASA  BC-13 sin errores de página            0 errores
+==== 13 de 13 pasan ====
+### probar_cde.js
+PASA  D-1 pantalla de acceso del equipo        Computador 1 · PC-01 · Código de barras 115327 · Piso 2
+PASA  D-2 simulador rotulado (no bloquea SO)   banner «SIMULADOR · No bloquea el computador»
+PASA  C-1 credenciales incorrectas             «Usuario o contraseña incorrectos.»
+PASA  C-2 inicia sesión y temporizador         «Hola, Valentina» · restante 59:53 · fin 11:00 · «Renovar» oculto: true
+PASA  C-3 contraseña fuera de URL y almacén    ni en la URL ni en localStorage
+PASA  C-4 recargar conserva el tiempo          tras recargar: fin 11:00 · restante 59:51
+PASA  C-5 equipo ocupado: segunda sesión rechazada «Este equipo ya tiene una sesión activa.»
+PASA  C-6 una sola sesión por persona          «Ya tienes una sesión activa en PC-01. Ciérrala antes de usar otro equipo.»
+PASA  C-7 dos pestañas a la vez, mismo equipo  pestaña 1: Este equipo ya tiene una sesión activa. · pestaña 2: inició
+PASA  C-8 renovar antes del umbral: rechazada  «Aún no es momento: puedes renovar cuando falten 10 minutos o menos.»
+PASA  C-9 renovación aprobada                  nuevo fin 11:30
+PASA  C-10 interfaz actualiza la hora de fin   pantalla: termina a las 11:30
+PASA  C-11 renovación rechazada por reserva posterior «El equipo está reservado por otra persona a las 11:30.»
+PASA  C-13 sin conexión: el tiempo sigue, fin fijo «Sin conexión con el servidor. El tiempo sigue corriendo y la…» · 34:53 → 34:50
+PASA  C-14 reconexión recupera el estado real  fin 11:30 · agente En línea
+PASA  C-15 monitoreo administrativo            40 equipos · PC-01 Computador 1 | 115327 | En uso | Disponible | En línea último: 11:25 | Valentina Gómez Rojas quedan 5 min · hasta 11:30 · 1 renov. Finalizar sesión
+PASA  C-16 sin conexión ≠ libre                PC-03 Computador 3 | 115344 | Sin conexión | Disponible | Sin conexión último: 11:15
+PASA  E-1 precarga desde el equipo             equipo r-pc-01 · tipo mantenimiento · Valentina Gómez Rojas · valentina.gomez@demo.uao.edu.co
+PASA  E-2 cámara solo a demanda                botón «Escanear con la cámara» presente; sin video ni permiso hasta pulsarlo
+PASA  E-3 adjunto con tipo real falso: rechazado «El adjunto no es realmente un PDF, JPG o PNG, aunque su nombre lo diga.»
+PASA  E-4 contradicción equipo/código detectada al cambiar: «Ojo: el código «115344» es del PC-03, no del equipo que elegiste. Corrige uno de los dos.» · al enviar: «El código escrito es del PC-03, pero elegiste el PC-01. Revisa cuál es el equipo con falla.»
+PASA  E-5 reporte identificado con radicado    radicado CRAI-2026-00016
+PASA  E-6 vinculado a sesión y cuenta          caso en casos/demo-estudiante · sesión us-mxhoogulki8h8 · equipo r-pc-01
+PASA  E-7 el reporte no retira el equipo       estado del equipo tras el reporte: activo
+PASA  E-8 reporte anónimo sin cuenta           radicado CRAI-2026-00017 · 1 caso(s) sin nombre ni correo
+PASA  E-9 sin duplicados por doble envío       1 caso registrado tras dos clics
+PASA  E-10 confirmación sin prometer Mis solicitudes pide guardar el radicado
+PASA  E-11 aparece en Mis solicitudes          CRAI-2026-00016 visible para Valentina
+PASA  E-12 visibles en la gestión administrativa identificado: true · anónimo: true
+PASA  C-12 renovaciones simultáneas: una sola  aprobadas 1 · la otra: «Aún no es momento: puedes renovar cuando falten 10 minutos o menos.»
+PASA  C-17 vencimiento cierra la sesión        estado vencida · «Tu sesión terminó»
+PASA  D-3 pantalla del equipo en móvil         exceso horizontal 0px
+PASA  CDE sin errores de página                0 errores
+==== 33 de 33 pasan ====
+### probar_g.js
+PASA  G-1 equipo sin abrir Reserva antes           Computador 5 · PC-05 · Código de barras 115364 · Piso 2 · formulario listo · marco retirado: true
+PASA  G-2 adjunto de 6 MB rechazado                «El adjunto supera 5 MB.»
+PASA  G-3 adjunto de 4,5 MB aceptado (antes: tope 3 MB) radicado CRAI-2026-00016
+PASA  G-4 el adjunto se abre (antes: 404)          «informe-falla.pdf» · blob: · 4.50 MB · application/pdf
+PASA  G-5 el archivo no ocupa localStorage         localStorage: 3188 KB antes, 3191 KB después; el adjunto pesa 4.608 KB
+PASA  G-6 reserva pendiente no da el turno         Santiago con reserva pendiente: sin reserva
+PASA  G-7 la sesión registra la llegada            estado en_curso · historial: Reserva confirmada → Llegada registrada por la sesión de uso en PC-01
+PASA  G-8 ya no cuenta como inasistencia           fuera de la lista de «Procesar inasistencias»
+PASA  G-9 equipo en uso se ve ocupado en Reserva   franja 12:15: res
+PASA  G-10 no se puede reservar encima de una sesión «Ese equipo está en uso ahora: la sesión termina a las 13:02. Elige otra franja u otro equipo.»
+PASA  G-11 después de la sesión sí se puede        tras el fin: reservó · franjas virtuales guardadas: 0
+PASA  G-12 el personal finaliza la sesión          diálogo [Volver, Finalizar sesión] · finalizada por personal · celda «—»
+PASA  G-13 salida registrada y franjas liberadas   estado finalizada · 3 entradas de historial · franjas que conserva: 1 de 8
+PASA  G-14 cámara: lee el código y elige el equipo sin video antes de pulsar · leído 115352 → r-pc-02 · «Equipo identificado: PC-02 · Computador 2» · cámara apagada: true
+PASA  G-15 sin lector en el navegador: lo dice     «Este navegador no puede leer códigos con la cámara. Escribe el número de la etiqueta.»
+PASA  G-16 el Calendario precarga nombre y correo  Valentina Gómez Rojas · valentina.gomez@demo.uao.edu.co
+PASA  G-17 «Reiniciar datos» borra los adjuntos    0 archivos en IndexedDB tras reiniciar
+PASA  G sin errores de página                      0 errores
+==== 18 de 18 pasan ====
+### probar_tema.js
+PASA  T-pub servicio                   «Modo oscuro» · Cambiar a modo oscuro
+PASA  T-pub persona                    «Modo oscuro» · Cambiar a modo oscuro
+PASA  T-pub solicitar                  «Modo oscuro» · Cambiar a modo oscuro
+PASA  T-cambia en publica              rgb(251, 245, 236) -> rgb(27, 12, 15) · rotulo ahora «Modo claro»
+PASA  T-persiste                       tras recargar sigue en oscuro
+PASA  T-compartida Cal->Reserva        Reserva abre en dark · fondo rgb(21, 17, 19)
+PASA  T-cabecera de Reserva intacta    «Reservar espacio» sigue en la primera fila
+PASA  T-tarjetas en oscuro             fondo tarjeta rgb(31, 25, 28) (luz 27, body 18)
+PASA  T-vuelta a claro en ambas        Calendario -> light · Reserva light · Calendario light
+PASA  T-constancia en oscuro           tema dark · body luz 17 · borde null
+PASA  T-sin errores                    ninguno en toda la sesión
+PASA  T-movil 390px                    visible:true dentro:true exceso:0px errores:0
+==== 12 de 12 pasan ====
+### probar_tema_reserva.js
+PASA  F1 boton flotante              «Modo oscuro» · position:fixed · dentro de la ventana:true
+PASA  F2 cabecera intacta            «Reservar espacio» sigue en la primera fila
+PASA  F3 cambia el tema              rgb(255, 255, 255) -> rgb(21, 17, 19) · rotulo «Modo claro»
+PASA  F4 persiste                    tras recargar sigue oscuro
+PASA  F5 llega a Calendario          abre en dark
+PASA  F5 llega a portada             abre en dark
+PASA  F6 presente en toda ruta       #inicio:si #mis-reservas:si #asesorias:si #admin:si
+PASA  F7 sin errores                 ninguno
+PASA  F8 movil 390px                 visible:true dentro:true exceso:0px
+==== 9 de 9 pasan ====
+
+2026-12-10 (tarde) · prototipo local http://127.0.0.1:8777 · tras portada con 3 tarjetas, cabecera de administración en una fila y texto del radicado anónimo:
+fusion 19/19 (P1 actualizada: exige las 3 tarjetas por título) · a 17/17 · f 15/15 · b 14/14 · bc 13/13 · cde 33/33 · g 18/18 · tema 12/12 · tema_reserva 9/9 = 150/150
+recorrido.js: 24 capturas en CRAI-App-Local/recorrido-computadores/img, 0 errores de página.
+
+2026-12-10 (noche) · prototipo local http://127.0.0.1:8777 · directorio del CRAI con 14 personas y fotos (siembra v5):
+fusion 19/19 · a 24/24 (7 nuevas: J-1..J-4, A-P1..A-P3) · f 15/15 · b 14/14 · bc 13/13 · cde 33/33 · g 18/18 · tema 12/12 · tema_reserva 9/9 = 157/157

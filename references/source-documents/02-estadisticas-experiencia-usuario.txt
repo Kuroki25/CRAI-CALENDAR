@@ -1,0 +1,828 @@
+# PROYECTO: MÓDULO DE ESTADÍSTICAS DE USABILIDAD Y EXPERIENCIA DEL USUARIO – CRAI
+
+## 1. ROL Y OBJETIVO
+
+Actúa como un equipo experto en desarrollo de software, analítica de datos, experiencia de usuario (UX), gestión bibliotecaria, evaluación de servicios, diseño de encuestas e inteligencia de negocios.
+
+Desarrolla un módulo integral denominado:
+
+**CRAI – Estadísticas de Usabilidad y Experiencia del Usuario**
+
+Este módulo debe permitir al CRAI-Biblioteca de la Universidad Autónoma de Occidente:
+
+1. Caracterizar a los usuarios que utilizan los servicios.
+2. Medir la usabilidad de los servicios y recursos.
+3. Crear, administrar y aplicar encuestas de satisfacción.
+4. Medir indicadores de satisfacción, NPS y CES.
+5. Identificar fortalezas y oportunidades de mejora.
+6. Recibir quejas, reclamos, sugerencias y felicitaciones.
+7. Escalar casos a los responsables correspondientes.
+8. Enviar notificaciones automáticas al correo institucional del CRAI.
+9. Permitir que el usuario consulte y continúe el seguimiento de su caso.
+10. Generar informes, indicadores y planes de mejoramiento.
+
+IMPORTANTE: No desarrollar únicamente un dashboard visual. Construir un sistema funcional con base de datos, formularios, usuarios, encuestas, gestión de casos, notificaciones y reportes.
+
+---
+
+## 2. IDENTIDAD VISUAL
+
+Diseñar una interfaz institucional para la Universidad Autónoma de Occidente.
+
+Identidad gráfica:
+
+- Vinotinto institucional.
+- Rojo UAO.
+- Blanco.
+- Grises suaves.
+- Tipografía moderna.
+- Iconografía intuitiva.
+- Diseño profesional, limpio y responsive.
+
+Incluir la identificación del CRAI-Biblioteca.
+
+Título principal:
+
+**Conocemos tu experiencia, mejoramos nuestros servicios.**
+
+Subtítulo:
+
+Tu opinión nos ayuda a fortalecer los servicios, espacios y recursos del CRAI.
+
+Crear dos ambientes diferenciados:
+
+A. Portal para usuarios.
+
+B. Panel administrativo y analítico para el equipo CRAI.
+
+---
+
+# 3. MÓDULO DE USUARIOS Y CARACTERIZACIÓN
+
+Crear una base de datos de usuarios que permita registrar y consultar información sobre quienes utilizan los servicios del CRAI.
+
+### Campos del usuario
+
+- Identificador único.
+- Código institucional o identificación.
+- Nombre completo.
+- Correo electrónico.
+- Tipo de usuario.
+- Programa académico.
+- Facultad.
+- Semestre.
+- Dependencia, cuando corresponda.
+- Estado del usuario.
+- Fecha de registro.
+
+### Tipos de usuario
+
+- Estudiante.
+- Profesor.
+- Egresado.
+- Colaborador administrativo.
+- Investigador.
+- Usuario externo.
+
+Permitir crear nuevos tipos de usuarios desde el administrador.
+
+### Funcionalidades
+
+- Registrar usuarios.
+- Importar usuarios mediante Excel o CSV.
+- Buscar por nombre, código o correo.
+- Filtrar por programa, facultad y tipo de usuario.
+- Consultar historial de encuestas.
+- Consultar servicios utilizados.
+- Consultar solicitudes y quejas.
+- Consultar participación en actividades.
+- Generar estadísticas de participación.
+
+Permitir que un mismo usuario participe en diferentes encuestas y evalúe distintos servicios.
+
+No duplicar registros cuando un usuario ya exista.
+
+---
+
+# 4. MÓDULO DE SERVICIOS DEL CRAI
+
+Crear un catálogo dinámico de servicios evaluables.
+
+Incluir inicialmente:
+
+### Servicios bibliotecarios
+- Préstamo de material bibliográfico.
+- Renovaciones.
+- Devoluciones.
+- Paz y salvo.
+- Consulta del catálogo.
+- Préstamo interbibliotecario.
+
+### Servicios de formación
+- Formación de usuarios.
+- Curso Piloso.
+- Capacitación en bases de datos.
+- Asesorías de investigación.
+- Alfabetización informacional.
+- Herramientas para estudios de mercados y exportaciones.
+
+### Servicios de comunicación oral y escrita
+- Asesorías.
+- Acompañamiento académico.
+- Actividades de lectura y escritura.
+
+### Espacios y tecnología
+- Salas de estudio.
+- Cubículos individuales.
+- Equipos tecnológicos.
+- Espacios de aprendizaje.
+- Salas DigiCampus.
+
+### Extensión cultural
+- Break Cultural.
+- Programa Familia que Lee.
+- Actividades culturales.
+- Clubes y encuentros de lectura.
+
+IMPORTANTE: Las categorías y servicios deben ser configurables. El administrador debe poder agregar, editar, desactivar y reorganizar los servicios sin modificar el código.
+
+Cada servicio debe tener:
+- Nombre.
+- Descripción.
+- Categoría.
+- Responsable.
+- Estado.
+- Encuestas asociadas.
+- Indicadores relacionados.
+
+---
+
+# 5. MÓDULO DE ENCUESTAS DINÁMICAS
+
+Este es uno de los componentes centrales.
+
+Desarrollar un administrador de encuestas que permita crear formularios reutilizables sin necesidad de programar.
+
+### Crear encuestas
+
+El administrador podrá:
+
+- Crear una encuesta desde cero.
+- Duplicar una encuesta existente.
+- Editar preguntas.
+- Crear secciones.
+- Cambiar el orden de las preguntas.
+- Activar o desactivar preguntas.
+- Establecer preguntas obligatorias.
+- Configurar fechas de inicio y finalización.
+- Asociar encuestas a servicios específicos.
+- Definir población objetivo.
+- Publicar mediante enlace público.
+- Generar un código QR.
+- Consultar resultados en tiempo real.
+
+### Tipos de preguntas
+
+1. Selección única.
+2. Selección múltiple.
+3. Escala de satisfacción de 1 a 5.
+4. Escala de 0 a 10.
+5. Escala Likert.
+6. Sí / No.
+7. Respuesta abierta.
+8. Campo de texto largo.
+9. Calificación mediante estrellas.
+10. Preguntas de recomendación NPS.
+11. Preguntas de esfuerzo CES.
+12. Preguntas de evaluación del servicio.
+
+### Lógica condicional
+
+Permitir que las respuestas determinen las siguientes preguntas.
+
+Ejemplo:
+
+Pregunta: ¿Cómo calificas el servicio recibido?
+
+- Excelente.
+- Bueno.
+- Regular.
+- Malo.
+- Muy malo.
+
+Si el usuario responde Regular, Malo o Muy malo, mostrar automáticamente:
+
+- ¿Qué situación se presentó?
+- ¿Qué podemos mejorar?
+- ¿Deseas registrar una queja o solicitud?
+- ¿Deseas que el CRAI se comunique contigo?
+
+Si responde Excelente o Bueno, mostrar:
+
+- ¿Qué fue lo que más te gustó del servicio?
+- ¿Tienes alguna sugerencia adicional?
+
+La lógica condicional debe poder configurarse desde el administrador.
+
+### Encuestas reutilizables
+
+Crear plantillas iniciales:
+
+- Encuesta de satisfacción general del CRAI.
+- Encuesta de atención al usuario.
+- Encuesta de formación de usuarios.
+- Encuesta del Curso Piloso.
+- Encuesta de Comunicación Oral y Escrita.
+- Encuesta de espacios y salas de estudio.
+- Encuesta de préstamo de material bibliográfico.
+- Encuesta de recursos digitales.
+- Encuesta de actividades culturales.
+- Encuesta del Programa Familia que Lee.
+
+---
+
+# 6. INDICADORES DE SATISFACCIÓN
+
+Implementar indicadores calculados automáticamente.
+
+### A. CSAT – Satisfacción del usuario
+
+Medir la satisfacción con una escala de 1 a 5.
+
+Calcular:
+
+Porcentaje de satisfacción = (Respuestas positivas / Total de respuestas válidas) × 100.
+
+Permitir definir qué valores se consideran positivos.
+
+Mostrar:
+- Satisfacción general.
+- Satisfacción por servicio.
+- Satisfacción por tipo de usuario.
+- Satisfacción por programa académico.
+- Evolución histórica.
+
+### B. NPS – Net Promoter Score
+
+Pregunta:
+
+¿Qué tan probable es que recomiendes los servicios del CRAI a otra persona?
+
+Escala de 0 a 10.
+
+Clasificación:
+
+- Detractores: 0 a 6.
+- Pasivos: 7 a 8.
+- Promotores: 9 a 10.
+
+Fórmula:
+
+NPS = % Promotores - % Detractores.
+
+Mostrar:
+- Promotores.
+- Pasivos.
+- Detractores.
+- Resultado NPS.
+- Evolución por período.
+- NPS por servicio.
+- NPS por tipo de usuario.
+
+### C. CES – Customer Effort Score
+
+Medir qué tan fácil fue para el usuario acceder al servicio.
+
+Pregunta:
+
+¿Qué tan fácil fue utilizar este servicio del CRAI?
+
+Escala configurable.
+
+Mostrar el promedio y la distribución de respuestas.
+
+### D. Indicadores complementarios
+
+- Total de encuestas aplicadas.
+- Encuestas completadas.
+- Encuestas incompletas.
+- Tasa de respuesta.
+- Calificación promedio.
+- Participación por servicio.
+- Quejas recibidas.
+- Porcentaje de casos resueltos.
+- Tiempo promedio de atención.
+- Porcentaje de reincidencia.
+- Satisfacción posterior a la solución.
+
+Todos los indicadores deben contar con su fórmula, descripción, fuente de información y período de medición.
+
+---
+
+# 7. MÓDULO DE QUEJAS, RECLAMOS, SUGERENCIAS Y FELICITACIONES
+
+Crear un sistema de gestión de casos integrado con las encuestas.
+
+Debe funcionar tanto desde una encuesta como desde un formulario independiente.
+
+### Formulario para el usuario
+
+Título:
+
+**Cuéntanos cómo podemos mejorar.**
+
+Campos:
+
+- Nombre.
+- Correo electrónico.
+- Tipo de usuario.
+- Servicio relacionado.
+- Tipo de solicitud.
+- Descripción de la situación.
+- Fecha del acontecimiento, opcional.
+- Archivo adjunto, opcional.
+- Autorización para el tratamiento de datos personales.
+- Autorización para recibir respuesta.
+
+Tipos de solicitudes:
+
+- Queja.
+- Reclamo.
+- Sugerencia.
+- Felicitación.
+- Solicitud de información.
+- Reporte de inconveniente.
+
+El usuario debe poder elegir si desea identificarse, cuando la política institucional lo permita. Los casos anónimos deben identificarse como tales y no prometer seguimiento individual si no se dispone de un medio de contacto.
+
+### Generación automática de casos
+
+Al enviar el formulario:
+
+1. Crear un número único de caso.
+2. Guardar la información en la base de datos.
+3. Registrar fecha y hora.
+4. Asociar el caso al usuario, cuando esté identificado.
+5. Clasificar el tipo de solicitud.
+6. Asignar un estado inicial.
+7. Enviar una notificación al correo institucional del CRAI.
+8. Enviar al usuario una confirmación con el número de radicado.
+
+Formato de ejemplo:
+
+CRAI-2026-00001.
+
+El consecutivo debe generarse automáticamente y ser único.
+
+---
+
+# 8. ESCALAMIENTO Y SEGUIMIENTO DE CASOS
+
+Esta funcionalidad es prioritaria.
+
+El usuario debe poder continuar la conversación sobre el mismo caso sin tener que presentar nuevamente una queja.
+
+### Estados del caso
+
+- Recibido.
+- Pendiente de revisión.
+- En gestión.
+- Asignado a responsable.
+- Requiere información del usuario.
+- Escalado.
+- En proceso de solución.
+- Resuelto.
+- Cerrado.
+
+### Gestión administrativa
+
+El administrador podrá:
+
+- Consultar todas las solicitudes.
+- Buscar por número de caso.
+- Filtrar por tipo de solicitud.
+- Filtrar por servicio.
+- Filtrar por fecha.
+- Asignar responsables.
+- Cambiar el estado.
+- Registrar observaciones internas.
+- Escribir respuestas para el usuario.
+- Adjuntar documentos.
+- Escalar al coordinador o responsable correspondiente.
+- Consultar el historial completo.
+- Cerrar el caso con justificación.
+
+### Seguimiento del usuario
+
+Crear una sección denominada:
+
+**Mis solicitudes y seguimiento.**
+
+El usuario podrá:
+
+- Consultar sus casos.
+- Ver el número de radicado.
+- Consultar el estado.
+- Leer las respuestas del CRAI.
+- Adjuntar información adicional.
+- Responder dentro del mismo caso.
+- Consultar las fechas de actualización.
+- Solicitar revisión o escalamiento cuando corresponda.
+
+Cada actualización debe quedar registrada en una línea de tiempo.
+
+No crear un nuevo caso cuando el usuario responda a una solicitud existente.
+
+Implementar un sistema seguro de acceso a los casos mediante autenticación institucional o enlaces de seguimiento con token seguro y vencimiento.
+
+Las observaciones internas del personal nunca deben ser visibles para el usuario.
+
+### Reglas de escalamiento
+
+Permitir configurar:
+
+- Nivel 1: Personal CRAI.
+- Nivel 2: Coordinación CRAI.
+- Nivel 3: Dependencia institucional correspondiente.
+
+El sistema debe permitir asignar responsables y definir tiempos objetivo de atención.
+
+Cuando se cumpla el tiempo de atención sin resolución, generar una alerta al responsable y al nivel superior configurado.
+
+No inventar tiempos legales de respuesta. Los plazos deben ser configurables conforme a los procedimientos institucionales.
+
+---
+
+# 9. NOTIFICACIONES AUTOMÁTICAS AL CORREO DEL CRAI
+
+Configurar el módulo para enviar correos al buzón institucional del CRAI.
+
+Dirección inicial configurable:
+
+crai@uao.edu.co
+
+No dejar el correo escrito directamente en el código.
+
+Debe poder modificarse desde la configuración administrativa.
+
+### Correo de nueva solicitud
+
+Asunto:
+
+[NUEVA SOLICITUD CRAI] Caso CRAI-2026-00001 – Queja sobre servicio.
+
+Contenido:
+
+Se ha recibido una nueva solicitud a través del módulo de experiencia del usuario.
+
+- Número de caso.
+- Nombre del usuario.
+- Correo.
+- Tipo de usuario.
+- Servicio relacionado.
+- Tipo de solicitud.
+- Fecha de recepción.
+- Descripción.
+- Enlace directo para gestionar el caso.
+
+### Otras notificaciones
+
+Enviar correos cuando:
+
+- Se recibe una queja.
+- Se recibe un reclamo.
+- Se registra una sugerencia.
+- Se asigna un responsable.
+- Se escala un caso.
+- Se actualiza el estado.
+- El usuario agrega información.
+- Se registra una respuesta.
+- Se resuelve un caso.
+
+El usuario también debe recibir las notificaciones relacionadas con su solicitud.
+
+IMPORTANTE: Implementar el envío real mediante SMTP o proveedor de correo autorizado. No simular el envío. Si faltan credenciales, dejar el servicio preparado y documentar su configuración.
+
+---
+
+# 10. DASHBOARD DE ESTADÍSTICAS DE USABILIDAD
+
+Crear un dashboard ejecutivo con información en tiempo real.
+
+### Indicadores principales
+
+- Usuarios registrados.
+- Usuarios activos.
+- Usuarios que utilizan los servicios.
+- Total de interacciones.
+- Total de encuestas respondidas.
+- Satisfacción general.
+- NPS.
+- CES.
+- Total de quejas.
+- Casos pendientes.
+- Casos escalados.
+- Casos resueltos.
+- Tiempo promedio de atención.
+
+### Gráficas
+
+1. Usuarios por tipo.
+2. Usuarios por programa académico.
+3. Usuarios por facultad.
+4. Uso de servicios por período.
+5. Servicios más utilizados.
+6. Servicios menos utilizados.
+7. Satisfacción por servicio.
+8. Satisfacción por tipo de usuario.
+9. Evolución histórica de satisfacción.
+10. Distribución de NPS.
+11. Distribución de CES.
+12. Quejas por categoría.
+13. Quejas por servicio.
+14. Casos por estado.
+15. Tiempo de resolución.
+16. Evolución mensual de las solicitudes.
+
+### Filtros
+
+- Año.
+- Semestre.
+- Fecha inicial.
+- Fecha final.
+- Tipo de usuario.
+- Programa.
+- Facultad.
+- Servicio.
+- Categoría.
+- Encuesta.
+
+Permitir comparar dos períodos.
+
+Ejemplo:
+Enero-junio de 2026 frente a julio-noviembre de 2026.
+
+Todos los gráficos deben actualizarse con los filtros seleccionados.
+
+---
+
+# 11. ANÁLISIS DE RESPUESTAS ABIERTAS
+
+Crear un módulo de análisis cualitativo.
+
+Agrupar las respuestas abiertas por temas:
+
+- Atención.
+- Disponibilidad.
+- Infraestructura.
+- Recursos tecnológicos.
+- Formación.
+- Comunicación.
+- Horarios.
+- Accesibilidad.
+- Calidad del servicio.
+- Otras observaciones.
+
+Permitir:
+- Consultar comentarios.
+- Buscar palabras clave.
+- Filtrar por servicio.
+- Identificar comentarios positivos.
+- Identificar oportunidades de mejora.
+- Identificar temas recurrentes.
+
+Si se incorpora inteligencia artificial para clasificar comentarios, esta clasificación debe ser sugerida y revisada por el personal. No tomar decisiones automáticas sobre quejas o personas.
+
+---
+
+# 12. PLANES DE ACCIÓN Y MEJORAMIENTO
+
+Crear un módulo que conecte los resultados de las encuestas con acciones de mejora.
+
+Campos:
+
+- Indicador relacionado.
+- Servicio.
+- Hallazgo.
+- Oportunidad de mejora.
+- Acción propuesta.
+- Responsable.
+- Fecha de inicio.
+- Fecha límite.
+- Meta.
+- Estado.
+- Evidencias.
+- Resultado.
+
+Estados:
+
+- Pendiente.
+- En ejecución.
+- Finalizado.
+- En seguimiento.
+
+Permitir asociar varias acciones a un mismo hallazgo.
+
+Generar reportes de cumplimiento y avance.
+
+---
+
+# 13. INFORMES Y EXPORTACIONES
+
+Generar informes descargables en:
+
+- Excel.
+- CSV.
+- PDF.
+
+Informes:
+
+1. Informe general de satisfacción.
+2. Informe por servicio.
+3. Informe por tipo de usuario.
+4. Informe por programa académico.
+5. Informe NPS.
+6. Informe CES.
+7. Informe de quejas y reclamos.
+8. Informe de casos resueltos y pendientes.
+9. Informe de planes de acción.
+10. Informe histórico de indicadores.
+
+Crear un informe ejecutivo que incluya:
+
+- Resumen general.
+- Resultados.
+- Fortalezas.
+- Oportunidades de mejora.
+- Análisis de comentarios.
+- Plan de acción.
+- Conclusiones.
+
+Permitir seleccionar el período de análisis.
+
+---
+
+# 14. ADMINISTRACIÓN DEL SISTEMA
+
+Crear perfiles:
+
+**Superadministrador**
+- Control total del sistema.
+
+**Administrador CRAI**
+- Encuestas.
+- Usuarios.
+- Servicios.
+- Indicadores.
+- Quejas.
+- Reportes.
+- Configuración.
+
+**Responsable de servicio**
+- Consulta y gestión de casos asignados.
+- Seguimiento de acciones.
+
+**Analista**
+- Consulta de indicadores.
+- Análisis de resultados.
+- Exportación de informes.
+
+**Usuario**
+- Responde encuestas.
+- Registra solicitudes.
+- Consulta sus casos.
+
+Implementar permisos diferenciados para proteger los datos personales.
+
+---
+
+# 15. SEGURIDAD Y PROTECCIÓN DE DATOS
+
+Implementar:
+
+- Autenticación segura.
+- Control de acceso por roles.
+- Protección de información personal.
+- Cifrado de contraseñas.
+- Validación de archivos adjuntos.
+- Registro de auditoría.
+- Control de sesiones.
+- Copias de seguridad.
+- Protección de datos conforme a la Ley 1581 de 2012 y las políticas institucionales aplicables.
+
+No mostrar datos personales en los dashboards públicos.
+
+Permitir consultar resultados agregados y anónimos para análisis institucional.
+
+---
+
+# 16. ARQUITECTURA TÉCNICA
+
+Antes de comenzar, inspecciona el proyecto existente.
+
+Si este módulo se integra a CRAI Reserva, reutiliza su autenticación, base de datos, usuarios y componentes visuales.
+
+No crear bases de datos duplicadas para usuarios y servicios.
+
+Si se desarrolla como aplicación independiente, proponer una arquitectura que permita integrarse posteriormente.
+
+Se recomienda una arquitectura con:
+
+- Frontend moderno y responsive.
+- PostgreSQL.
+- Backend con API segura.
+- Autenticación.
+- Almacenamiento de archivos.
+- Servicio de notificaciones.
+- Motor de cálculo de indicadores.
+
+Supabase puede evaluarse como alternativa para base de datos, autenticación y almacenamiento, sujeto a las políticas de infraestructura de la UAO.
+
+Toda la información debe tener persistencia real.
+
+---
+
+# 17. FASES DE DESARROLLO
+
+FASE 1:
+- Gestión de usuarios.
+- Catálogo de servicios.
+- Administrador de encuestas.
+- Formularios dinámicos.
+- Registro de respuestas.
+- Indicadores CSAT, NPS y CES.
+
+FASE 2:
+- Módulo de quejas y reclamos.
+- Radicados automáticos.
+- Seguimiento por usuario.
+- Escalamiento.
+- Notificaciones por correo.
+
+FASE 3:
+- Dashboard de usabilidad.
+- Análisis de respuestas.
+- Informes.
+- Exportaciones.
+
+FASE 4:
+- Planes de mejoramiento.
+- Comparaciones históricas.
+- Automatizaciones.
+- Integración con CRAI Reserva.
+
+No entregar una maqueta superficial. Desarrollar cada fase con operaciones reales.
+
+---
+
+# 18. PRUEBAS OBLIGATORIAS
+
+Verificar los siguientes escenarios:
+
+1. Un usuario ingresa y responde una encuesta.
+2. El sistema registra la respuesta y actualiza los indicadores.
+3. Un usuario evalúa un servicio con calificación negativa.
+4. Se activa la opción de registrar una queja.
+5. El sistema genera un radicado único.
+6. El correo del CRAI recibe la notificación.
+7. El usuario recibe confirmación.
+8. Un administrador abre el caso y lo asigna.
+9. El responsable responde.
+10. El usuario recibe la respuesta.
+11. El usuario agrega información al mismo caso.
+12. El sistema conserva el historial.
+13. El caso se escala a coordinación.
+14. Se registra la solución.
+15. El caso se cierra.
+16. Se actualizan las estadísticas de quejas y tiempos de atención.
+17. El administrador descarga un informe.
+18. Los resultados de las encuestas pueden filtrarse por período, programa y servicio.
+
+---
+
+# 19. RESULTADO ESPERADO
+
+Construir una plataforma institucional que permita pasar de una evaluación tradicional de servicios a un modelo de gestión basado en datos, participación de usuarios y mejoramiento continuo.
+
+La prioridad es que el CRAI pueda conocer:
+
+- Quiénes utilizan sus servicios.
+- Qué servicios utilizan.
+- Cómo los evalúan.
+- Qué aspectos generan satisfacción.
+- Qué dificultades encuentran.
+- Qué quejas presentan.
+- Cuánto tiempo tarda el CRAI en responder.
+- Qué acciones se implementan para mejorar.
+
+**INSTRUCCIÓN FINAL:**
+
+Comienza diseñando la arquitectura, la base de datos y las interfaces principales.
+
+Después desarrolla el módulo funcional por fases.
+
+Prioriza especialmente la conexión entre encuestas, usuarios, quejas, seguimiento y correo electrónico.
+
+Cada encuesta debe alimentar automáticamente los indicadores y cada queja debe convertirse en un caso trazable que el usuario pueda consultar y actualizar hasta su resolución.
+
+No dejar botones decorativos, datos ficticios presentados como reales ni funcionalidades que aparenten funcionar sin estar conectadas a la base de datos.

@@ -1,0 +1,10 @@
+const {chromium,devices}=require('playwright');
+const URL='file://'+process.cwd()+'/paquete/CRAI-Reserva-UAO/demo/index.html';
+(async()=>{const b=await chromium.launch();const m=await b.newPage({...devices['iPhone 13']});await m.route(/googleapis|gstatic|cdnjs/,r=>r.abort());await m.goto(URL+'#encuesta-enc-general');await m.waitForTimeout(4500);
+if(await m.evaluate(()=>!!document.querySelector('#frEval[open]')))await m.click('#frEX');
+await m.click('label:has([name=pfTipo]):has-text("Estudiante") input');await m.fill('#pfProg','derecho');await m.keyboard.press('ArrowDown');await m.keyboard.press('Enter');
+if(await m.$('#xiS'))await m.selectOption('#xiS',{index:1});await m.check('#xiL');await m.click('#xiGo');await m.waitForTimeout(1000);
+await m.evaluate(()=>{S.x.respMias[S.x.cur.rid].paso=2;S.x.encRendered=null;xEncuestaView()});await m.waitForTimeout(500);
+await m.click('.eg-mrow[data-q="g5_1"] label:nth-of-type(4) input');await m.click('#egNext');await m.waitForTimeout(300);
+const el=await m.$('[data-b="g5"]');await el.scrollIntoViewIfNeeded();await m.evaluate(()=>window.scrollBy(0,-60));await m.screenshot({path:'shots/e7-mmx.png'});
+console.log(await m.evaluate(()=>document.documentElement.scrollWidth+' '+innerWidth));await b.close()})();
