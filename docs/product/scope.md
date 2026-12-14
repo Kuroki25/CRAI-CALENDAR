@@ -47,7 +47,7 @@ Reservas CRAI y Calendarios CRAI son **dos aplicaciones** con frontend y adminis
 | **Confirmado** | Finalidad (PDR-035): agendar atención con funcionarios por especialidad, área y servicios asignados, y consultar eventos programados. Más de 5.000 usuarios diarios distribuidos, picos en parciales e inducciones, 14 funcionarios sin límite en el código, unas 60 citas o eventos por semana y 200 o más por mes, consulta 24 horas, horarios de atención configurables (hoy sin domingos), historial conservado, respaldos con recuperación verificable. Control de acceso, auditoría, cambios simultáneos, accesibilidad y mantenibilidad por SDD |
 | **Aprobado (2026-12-13)** | Catálogo, reglas de atención, capacidades, integraciones, notificaciones, datos y operación (PDR-037…PDR-042); arquitectura y tecnologías (ADR-019, ADR-020, ADR-021). Las metas de 030/NFR-016…NFR-020 siguen por validar |
 | **Observado, fuera del alcance por ahora** | Asistente con IA e integraciones diferidas (PDR-039, PDR-040) |
-| **Pendiente** | Plazo de anonimización (Q-052); nombre (Q-081); alojamiento, disponibilidad, RPO y RTO con la Dirección de Tecnología (Q-076, Q-077); versiones de ADR-020 |
+| **Pendiente (Dirección de Tecnología)** | Alojamiento, disponibilidad, RPO y RTO (Q-076, Q-077); retención y anonimización (Q-052). Del equipo: versiones de ADR-020 |
 
 ## Integraciones (preparadas, no activas)
 

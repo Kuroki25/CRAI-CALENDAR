@@ -80,7 +80,20 @@ reloj simulado (`crai-uso-desfase`).
 | Usabilidad | Tareas reales con estudiantes y personal del CRAI: encontrar y reservar, cancelar, evaluar | Sesiones moderadas | PENDING |
 | Rendimiento y carga | Primera vista útil, latencia de la API y escalones de concurrencia de Calendarios CRAI (030) | Por elegir al ratificar ADR-020 | PENDING (planificado) |
 
-Para Calendarios CRAI, ADR-020 (aprobada el 2026-12-13) fija Vitest (frontend), Jest (backend) y Playwright (recorridos); las versiones se fijan en 030/T-004.
+Para Calendarios CRAI, ADR-022 fija Vitest en el backend y el frontend (ADR-020 decía Jest en el backend) y Playwright para recorridos.
+
+### Calendarios CRAI (`plataforma/`)
+
+Cómo levantarla: [../../plataforma/README.md](../../plataforma/README.md).
+
+| Nivel | Dónde | Comando | Último resultado |
+|---|---|---|---|
+| Unitarias (reglas de permisos) | `plataforma/api/src/**/*.spec.ts` | `npm test` en `api` | 9 de 9 (2026-12-13) |
+| Integración contra PostgreSQL | `plataforma/api/test/*.e2e-spec.ts`; cada ejecución crea y borra su base `crai_prueba_<marca>` | `npm run test:e2e` en `api` | 17 de 17 (2026-12-13) |
+| Componentes | `plataforma/calendarios-web/src/pruebas/` (API simulada) | `npm test` en `calendarios-web` | 7 de 7 (2026-12-13) |
+| Recorrido en Chrome | `specs/030-calendarios-crai-plataforma/evidence/recorrido_fase1.js`: escritorio, iPhone 13 y modo oscuro; desplazamiento horizontal, etiquetas, áreas táctiles de 44 px, contraste ≥ 4,5:1, permisos y errores de consola | `CLAVE=<SEMILLA_CLAVE> PW=<ruta a playwright> node recorrido_fase1.js` | 78 de 78 (2026-12-13, `resultado-fase1-2026-12-13.txt`) |
+
+El recorrido necesita la API y el frontend levantados sobre una base sembrada; usa Chrome instalado (`channel: "chrome"`), sin descargar navegadores.
 
 ## Rendimiento y carga (planificado)
 

@@ -12,7 +12,7 @@ Plataforma web del CRAI-Biblioteca de la Universidad Autónoma de Occidente (Cal
 
 ## Prioridades actuales
 
-1. Revisión de este paquete con el CRAI y respuesta a las preguntas de prioridad A (`docs/handoff/open-questions.md`), en especial Q-064 (línea base de Reserva) y Q-052 (plazo de anonimización).
+1. Revisión de este paquete con el CRAI y respuesta a las preguntas de prioridad A (`docs/handoff/open-questions.md`), en especial Q-064 (línea base de Reserva).
 2. Aprobación formal y cierre de la spec 001, flujo unificado (`specs/001-unified-availability/`).
 3. Suite de regresión versionada antes de cualquier refactorización.
 4. Única fuente de verdad de catálogos (TD-001).
@@ -66,8 +66,9 @@ Vinotinto `#7B1C34` como color de marca; rojo `#D50032` solo para la acción cla
 
 ## Comandos
 
-No hay `package.json`, compilación, linter ni suite de pruebas versionada (TD-011).
+El prototipo no tiene `package.json`, compilación, linter ni suite de pruebas versionada (TD-011).
 
+- **Calendarios CRAI (aplicación real):** `plataforma/` (ADR-022). Cómo levantarla y probarla, en `plataforma/README.md`; resultados en `docs/engineering/testing-strategy.md#calendarios-crai-plataforma`.
 - **Ver el prototipo:** abrir `references/original-prototype/paquete-CRAI-Reserva-UAO/plataforma/index.html` (o `demo/index.html`) en un navegador por `file://`.
 - **Prototipo modular:** servir `references/original-prototype/prototipo-unificado/` con `python3 -m http.server 8765`.
 - **Evidencia de pruebas:** scripts de Playwright en `references/verification-evidence/`, que requieren adaptar las rutas. Ver `docs/engineering/testing-strategy.md#cómo-reejecutarlos`.

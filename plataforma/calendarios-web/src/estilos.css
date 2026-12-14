@@ -1,0 +1,98 @@
+@import '@fontsource-variable/dm-sans';
+@import 'tailwindcss';
+
+/*
+ * Identidad del Calendario CRAI (docs/design/design-system.md, sección del
+ * Calendario): fondo crema, granate como color principal, DM Sans.
+ * Se conserva hasta que Q-069 defina el sistema visual común (030/NFR-014).
+ */
+@theme {
+  --font-sans: 'DM Sans Variable', Arial, Helvetica, sans-serif;
+  --color-granate: #ac0b32;
+  --color-vino: #8a1428;
+  /* Texto de marca (títulos, enlaces): `--heading` del Calendario. */
+  --color-titulo: #8a1428;
+  --color-rojo: #ff051e;
+  --color-crema: #fbf5ec;
+  --color-superficie: #ffffff;
+  --color-superficie-2: #f5ecdf;
+  --color-tinta: #231f20;
+  --color-tenue: #6b5b5d;
+  --color-linea: #e9ddcd;
+  --color-ok: #00805f;
+  --color-aviso: #b45f00;
+  --radius-tarjeta: 22px;
+  --radius-boton: 10px;
+}
+
+/* Tema oscuro del Calendario (design-system.md). El granate se mantiene en
+   botones para conservar el contraste del texto blanco. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-titulo: #ff836c;
+    --color-crema: #1b0c0f;
+    --color-superficie: #26131a;
+    --color-superficie-2: #321b21;
+    --color-tinta: #fbf5ec;
+    --color-tenue: #cdb9b3;
+    --color-linea: #45282e;
+    --color-ok: #00c6a1;
+    --color-aviso: #ffb166;
+  }
+}
+
+@layer base {
+  html {
+    background: var(--color-crema);
+    color: var(--color-tinta);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  h1 {
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  @media (max-width: 900px) {
+    h1 {
+      font-size: 24px;
+    }
+  }
+  h2 {
+    font-size: 19px;
+    font-weight: 700;
+  }
+  /* Foco visible en todo control (WCAG 2.4.7). */
+  :focus-visible {
+    outline: 3px solid var(--color-rojo);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+}
+
+@layer components {
+  .boton {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-boton border border-linea bg-superficie px-4 py-2 font-semibold text-tinta hover:bg-superficie-2 disabled:opacity-50;
+  }
+  .boton-principal {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-boton bg-granate px-4 py-2 font-semibold text-white hover:bg-vino disabled:opacity-50;
+  }
+  .tarjeta {
+    @apply rounded-tarjeta border border-linea bg-superficie p-5;
+  }
+  .campo {
+    @apply min-h-[44px] w-full rounded-boton border border-linea bg-superficie px-3 py-2 text-tinta;
+  }
+  .etiqueta {
+    @apply mb-1 block text-sm font-semibold;
+  }
+  .chip {
+    @apply inline-block rounded-full bg-superficie-2 px-3 py-0.5 text-sm text-tinta;
+  }
+}

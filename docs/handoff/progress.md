@@ -34,6 +34,20 @@ Los snapshots de la última versión están en `references/original-prototype/ve
 
 ## Entradas
 
+### 2026-12-13 · Calendarios CRAI: fase 1 de la aplicación real
+
+- **Qué:** primera fase de la aplicación de producción en `plataforma/` (ADR-022, `PROPOSED`): backend NestJS compartido con esquemas `comun` y `calendarios`, y frontend React de Calendarios CRAI. Incluye ingreso con sesión en cookie `HttpOnly` (proveedor local hasta Q-007), permisos por aplicación y por propietario, auditoría inmutable con antes y después, catálogo de PDR-037 con personas ficticias «(demo)», búsqueda pública de funcionarios por área, servicio y tema, perfil público, eventos programados y «Mis servicios» (crear, editar con control de versión y borrar).
+- **Verificación (local, 2026-12-13):** API 9 unitarias y 17 de integración contra PostgreSQL 17; frontend 7 de componentes; recorrido en Chrome 78 de 78 en escritorio, iPhone 13 y modo oscuro (`specs/030-calendarios-crai-plataforma/evidence/resultado-fase1-2026-12-13.txt`). `npm audit --omit=dev` sin avisos.
+- **Correcciones que salieron del recorrido:** áreas táctiles de 41 px (la base de 15 px reduce el `rem`) llevadas a 44 px; textos de marca sin contraste en modo oscuro, con el nuevo token `titulo` (`#8A1428` en claro y `#FF836C` en oscuro, el `--heading` del Calendario); `GET /api/sesion` responde 204 sin sesión en lugar de 401.
+- **Documentos:** ADR-022; `data-model.md` §4; `security.md` (controles con su estado); `testing-strategy.md` (comandos y resultados); spec 030 (encabezado, AC y tareas T-004, T-008 y T-017); `plataforma/README.md`.
+- **Próxima tarea:** fase 2, la agenda: disponibilidad de cada funcionario, horario por omisión con sábados de 8:00 a 18:00, festivos automáticos, citas con plazo de cancelación configurable (2 h) y gestión por enlace firmado (030/T-015, T-016; FR-014…FR-017). Antes, validar FullCalendar (ADR-020).
+
+### 2026-12-13 · Nombres y retención de datos
+
+- **Nombres (PDR-043):** «Reservas CRAI» y «Calendarios CRAI»; se descarta «CRAI Conecta». Reemplaza el nombre de PDR-001. Q-081 resuelta.
+- **Retención y anonimización (PDR-042, Q-052):** las decide la Dirección de Tecnología. El equipo construye la aplicación completa para aplicar el plazo que se fije, sin cambios de código (030/NFR-024, T-014).
+- Ya no quedan preguntas de producto abiertas para Calendarios CRAI; lo pendiente está en manos de la Dirección de Tecnología (Q-007, Q-052, Q-076, Q-077) o del equipo (versiones, 030/T-004).
+
 ### 2026-12-13 · Decisiones de Calendarios CRAI (cuestionario respondido)
 
 - **Qué:** se registraron las respuestas del responsable del producto al [cuestionario](cuestionario-calendarios-crai.md) (CONV-2026-12-13) y se hicieron las demostraciones sobre el prototipo local.

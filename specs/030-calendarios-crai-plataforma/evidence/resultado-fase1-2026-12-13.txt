@@ -1,0 +1,84 @@
+Recorrido de la fase 1 de Calendarios CRAI (recorrido_fase1.js)
+Fecha: 2026-12-13. Entorno: aplicación real local (API NestJS en 127.0.0.1:3000 sobre PostgreSQL 17 en Docker, base crai_recorrido sembrada con datos ficticios; frontend Vite en 127.0.0.1:5173).
+Navegador: Chrome instalado vía Playwright 1.66.0; Node v24.22.3. Perfiles: escritorio 1366x900, iPhone 13 emulado, escritorio en modo oscuro.
+
+PASA  escritorio: la búsqueda lista funcionarios       2 personas
+PASA  escritorio: eventos programados aparte           6 eventos
+PASA  escritorio: enlace de vuelta al portal (FR-023)  
+PASA  escritorio · inicio: sin desplazamiento horizontal 
+PASA  escritorio · inicio: todo campo con etiqueta     0 sin etiqueta
+PASA  escritorio · inicio: controles de 44 px o más    0 más bajos
+PASA  escritorio · inicio: contraste de texto ≥ 4,5:1  
+PASA  escritorio: filtro por área en la URL            
+PASA  escritorio: la vista pública no muestra correos  
+PASA  escritorio: perfil con servicios                 
+PASA  escritorio · perfil: sin desplazamiento horizontal 
+PASA  escritorio · perfil: todo campo con etiqueta     0 sin etiqueta
+PASA  escritorio · perfil: controles de 44 px o más    0 más bajos
+PASA  escritorio · perfil: contraste de texto ≥ 4,5:1  
+PASA  escritorio: errores junto al campo               
+PASA  escritorio: el funcionario ve solo los suyos     1 servicios
+PASA  escritorio · panel: sin desplazamiento horizontal 
+PASA  escritorio · panel: todo campo con etiqueta      0 sin etiqueta
+PASA  escritorio · panel: controles de 44 px o más     0 más bajos
+PASA  escritorio · panel: contraste de texto ≥ 4,5:1   
+PASA  escritorio: valida la duración                   
+PASA  escritorio: crea un servicio propio              
+PASA  escritorio: borra con confirmación               
+PASA  escritorio: el usuario no ve «Mis servicios»     
+PASA  escritorio: y el panel se lo explica             
+PASA  escritorio: sin errores de página ni de consola  
+PASA  celular: la búsqueda lista funcionarios          2 personas
+PASA  celular: eventos programados aparte              6 eventos
+PASA  celular: enlace de vuelta al portal (FR-023)     
+PASA  celular · inicio: sin desplazamiento horizontal  
+PASA  celular · inicio: todo campo con etiqueta        0 sin etiqueta
+PASA  celular · inicio: controles de 44 px o más       0 más bajos
+PASA  celular · inicio: contraste de texto ≥ 4,5:1     
+PASA  celular: filtro por área en la URL               
+PASA  celular: la vista pública no muestra correos     
+PASA  celular: perfil con servicios                    
+PASA  celular · perfil: sin desplazamiento horizontal  
+PASA  celular · perfil: todo campo con etiqueta        0 sin etiqueta
+PASA  celular · perfil: controles de 44 px o más       0 más bajos
+PASA  celular · perfil: contraste de texto ≥ 4,5:1     
+PASA  celular: errores junto al campo                  
+PASA  celular: el funcionario ve solo los suyos        1 servicios
+PASA  celular · panel: sin desplazamiento horizontal   
+PASA  celular · panel: todo campo con etiqueta         0 sin etiqueta
+PASA  celular · panel: controles de 44 px o más        0 más bajos
+PASA  celular · panel: contraste de texto ≥ 4,5:1      
+PASA  celular: valida la duración                      
+PASA  celular: crea un servicio propio                 
+PASA  celular: borra con confirmación                  
+PASA  celular: el usuario no ve «Mis servicios»        
+PASA  celular: y el panel se lo explica                
+PASA  celular: sin errores de página ni de consola     
+PASA  oscuro: la búsqueda lista funcionarios           2 personas
+PASA  oscuro: eventos programados aparte               6 eventos
+PASA  oscuro: enlace de vuelta al portal (FR-023)      
+PASA  oscuro · inicio: sin desplazamiento horizontal   
+PASA  oscuro · inicio: todo campo con etiqueta         0 sin etiqueta
+PASA  oscuro · inicio: controles de 44 px o más        0 más bajos
+PASA  oscuro · inicio: contraste de texto ≥ 4,5:1      
+PASA  oscuro: filtro por área en la URL                
+PASA  oscuro: la vista pública no muestra correos      
+PASA  oscuro: perfil con servicios                     
+PASA  oscuro · perfil: sin desplazamiento horizontal   
+PASA  oscuro · perfil: todo campo con etiqueta         0 sin etiqueta
+PASA  oscuro · perfil: controles de 44 px o más        0 más bajos
+PASA  oscuro · perfil: contraste de texto ≥ 4,5:1      
+PASA  oscuro: errores junto al campo                   
+PASA  oscuro: el funcionario ve solo los suyos         1 servicios
+PASA  oscuro · panel: sin desplazamiento horizontal    
+PASA  oscuro · panel: todo campo con etiqueta          0 sin etiqueta
+PASA  oscuro · panel: controles de 44 px o más         0 más bajos
+PASA  oscuro · panel: contraste de texto ≥ 4,5:1       
+PASA  oscuro: valida la duración                       
+PASA  oscuro: crea un servicio propio                  
+PASA  oscuro: borra con confirmación                   
+PASA  oscuro: el usuario no ve «Mis servicios»         
+PASA  oscuro: y el panel se lo explica                 
+PASA  oscuro: sin errores de página ni de consola      
+
+78 de 78 comprobaciones pasan.

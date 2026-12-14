@@ -3,9 +3,9 @@
 | | |
 |---|---|
 | **Estado de la spec** | `APPROVED` por el responsable del producto (2026-12-13): finalidad, relación con Reservas CRAI, alcance, catálogo, reglas de atención, integraciones, notificaciones, datos y arquitectura (PDR-034…PDR-042; ADR-019, ADR-020, ADR-021). Alojamiento y operación: Dirección de Tecnología |
-| **Implementación** | **No.** Esta spec no implementa código. La referencia del modelo de funcionamiento es el prototipo integrado (PDR-036; specs 026–029) |
-| **Verificación** | **No aplica todavía.** Todas las pruebas de esta spec están **planificadas**; ninguna se ha ejecutado |
-| **Aprobación** | `APPROVED` (responsable del producto, 2026-12-13). Quedan abiertas Q-052 (plazo de anonimización) y Q-081 (nombre); Q-076 y Q-077 están delegadas a la Dirección de Tecnología |
+| **Implementación** | **En curso** en `plataforma/` (ADR-022). Fase 1 (2026-12-13): identidad y permisos comunes, auditoría, catálogo de áreas, funcionarios y servicios, búsqueda pública y gestión de servicios. La referencia del modelo de funcionamiento sigue siendo el prototipo integrado (PDR-036; specs 026–029) |
+| **Verificación** | **Parcial, entorno local (2026-12-13).** 17 pruebas de integración de la API contra PostgreSQL, 9 unitarias, 7 de componentes y un recorrido en Chrome (escritorio, celular y modo oscuro: 78 de 78). Detalle por criterio en `acceptance-criteria.md`; el resto sigue planificado |
+| **Aprobación** | `APPROVED` (responsable del producto, 2026-12-13). No quedan preguntas de producto abiertas; Q-052, Q-076 y Q-077 están delegadas a la Dirección de Tecnología |
 | **Fuente** | `CONV-2026-12-12` (contexto y propuesta técnica); `CONV-2026-12-12b` (aclaraciones del responsable del producto); `CONV-2026-12-13` (cuestionario respondido); PDR-029, PDR-031, PDR-034…PDR-042; specs 028 y 029; inventario [alcance-calendario-crai.md](../../docs/handoff/alcance-calendario-crai.md) |
 | **Funcionalidad** | F-33 de [../../docs/product/project-status.md](../../docs/product/project-status.md) |
 | **Depende de** | ADR-019, ADR-020 y ADR-021 (APPROVED); Q-007, Q-076 y Q-077 (Dirección de Tecnología); versiones de ADR-020 (T-004) |
@@ -111,7 +111,7 @@ Los tres conceptos se miden y se dimensionan por separado. Usuarios diarios no e
 | NFR-021 | **Consulta las 24 horas, todos los días**, incluidos los domingos. Los horarios de atención no cierran el acceso a la aplicación | CONV-2026-12-12b |
 | NFR-022 | **Preparada para más de 5.000 usuarios diarios** distribuidos durante el día, para toda la comunidad y para los **picos de parciales e inducciones**. No es un dato de concurrencia ni una capacidad comprobada | CONV-2026-12-12b; PDR-041 |
 | NFR-023 | **Volumen de referencia:** unas 60 citas o eventos por semana y 200 o más por mes. Sirven para dimensionar y para los datos de prueba; no son límites | CONV-2026-12-12b |
-| NFR-024 | **Historial conservado** para indicadores: citas, inscripciones, solicitudes y contactos se conservan y siguen contando aunque se borre el servicio, el evento o el perfil al que se refieren (FR-025). Pasado un plazo en años, se quitan los datos que identifican a la persona; el plazo está pendiente (Q-052) | CONV-2026-12-12b; CONV-2026-12-13; PDR-042 |
+| NFR-024 | **Historial conservado** para indicadores: citas, inscripciones, solicitudes y contactos se conservan y siguen contando aunque se borre el servicio, el evento o el perfil al que se refieren (FR-025). El plazo de retención y la anonimización los decide la Dirección de Tecnología (Q-052); la aplicación permite aplicarlos con el plazo que se fije, sin cambios de código | CONV-2026-12-12b; CONV-2026-12-13; PDR-042 |
 | NFR-025 | **Sin errores conocidos:** la plataforma no entra en operación con errores conocidos. La disponibilidad, el RPO, el RTO y la tasa de errores de operación los define la Dirección de Tecnología (Q-077) | CONV-2026-12-13; PDR-041 |
 
 ## Metas iniciales por validar
@@ -136,13 +136,12 @@ Son **metas propuestas**, no garantías ni resultados medidos. Se confirman cuan
 
 | Pregunta | Qué condiciona |
 |---|---|
-| Q-052 Plazo, en años, para quitar los datos que identifican a la persona | NFR-024 |
+| Q-052 Plazo de retención y anonimización (Dirección de Tecnología) | NFR-024 |
 | Q-076 Infraestructura y condiciones de medición (Dirección de Tecnología) | Medición de NFR-016 y NFR-017 |
 | Q-077 Disponibilidad, RPO y RTO (Dirección de Tecnología) | NFR-010, NFR-011, NFR-020 |
 | Q-007 Proveedor de identidad y servicio de correo (Dirección de Tecnología) | ADR-021, FR-021 |
-| Q-081 Nombre: «Reservas CRAI» y «Calendarios CRAI», o «CRAI Conecta» | Textos de interfaz |
 
-**Resueltas el 2026-12-13:** Q-067, Q-070…Q-072, Q-074, Q-075, Q-078…Q-080, Q-082…Q-087, Q-089, Q-090 (PDR-037…PDR-042, ADR-021). Q-088 (asistente con IA) queda para más adelante.
+**Resueltas el 2026-12-13:** Q-067, Q-070…Q-072, Q-074, Q-075, Q-078…Q-087, Q-089, Q-090 (PDR-037…PDR-043, ADR-021). Q-088 (asistente con IA) queda para más adelante.
 
 ## Fuera de alcance de esta spec
 

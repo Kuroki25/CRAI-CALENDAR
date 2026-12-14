@@ -14,8 +14,8 @@ El responsable del producto respondió el cuestionario el 2026-12-13 (CONV-2026-
 | 10–16 Atención | PDR-038: sábados 8:00–18:00, horario por omisión vigente, festivos automáticos, plazo configurable (2 h), gestión por cuenta, correo y funcionario, permisos por propietario y por rol |
 | 17–22 Eventos y herramientas | PDR-039: todo entra salvo el asistente con IA (más adelante); QR solo para inscritos; estadísticas para todos los funcionarios |
 | 23–25 Integraciones y notificaciones | PDR-040: Google Calendar, Gmail y Webex; notificaciones por correo; remitente configurable |
-| 26–31 Relación entre aplicaciones | ADR-021 y PDR-041: identidad común, backend y PostgreSQL compartidos por esquemas, acceso común en el sitio de la UAO o la Biblioteca con enlace de vuelta, Forms Hub sin relación. Nombre: sigue abierto (Q-081) |
-| 32–34 Datos | PDR-042: borrar servicios, eventos y perfiles; conservar contactos; anonimizar tras un plazo por definir (Q-052). Constancia de fotos confirmada (Q-062) |
+| 26–31 Relación entre aplicaciones | ADR-021 y PDR-041: identidad común, backend y PostgreSQL compartidos por esquemas, acceso común en el sitio de la UAO o la Biblioteca con enlace de vuelta, Forms Hub sin relación. Nombres: «Reservas CRAI» y «Calendarios CRAI» (PDR-043) |
+| 32–34 Datos | PDR-042: borrar servicios, eventos y perfiles; conservar contactos; retención y anonimización a cargo de la Dirección de Tecnología (Q-052). Constancia de fotos confirmada (Q-062) |
 | 35–40 Operación | PDR-041: toda la comunidad, temporadas configurables, alojamiento y operación por la Dirección de Tecnología, sin errores conocidos; ADR-019 y ADR-020 aprobadas |
 | Demostraciones | Hechas sobre el prototipo local: [alcance-calendario-crai.md §8](alcance-calendario-crai.md#8-demostraciones-2026-12-13) |
 

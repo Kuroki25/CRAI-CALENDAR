@@ -227,3 +227,25 @@ Requiere la aprobación del equipo y de TI. Se registra como ADR nuevo.
 
 - **Consecuencias:** (+) tipado de extremo a extremo y contratos verificables; (−) más dependencias que vigilar (constitución, art. 6: versión exacta y avisos de seguridad).
 - **Condiciones para revisarla:** igual que ADR-019, más cualquier restricción de licencias o de soporte que aparezca al verificar versiones.
+
+## ADR-022 · Versiones fijadas y estructura de `plataforma/`
+
+- **Estado:** `PROPOSED` (2026-12-13): en uso en `plataforma/`, pendiente de revisión del equipo. Aplica lo que ADR-020 dejó para T-004 (fijar versiones) y ajusta una herramienta de pruebas. Fuente: `CODE` (`plataforma/api/package.json`, `plataforma/calendarios-web/package.json`) y la documentación oficial de cada proyecto consultada ese día.
+- **Contexto:** ADR-020 aprobó las tecnologías sin versiones. Al fijarlas aparecieron dos incompatibilidades: NestJS 12 se distribuye solo como módulos ES, y TypeScript 7 aún no es compatible con `@nestjs/swagger`.
+- **Decisión:**
+  1. **Estructura.** `plataforma/api` (backend compartido de ADR-021, esquemas `comun` y `calendarios`) y `plataforma/calendarios-web` (frontend de Calendarios CRAI), cada uno con su `package.json` y `npm`. `plataforma/docker-compose.yml` levanta PostgreSQL **solo para desarrollo y pruebas**: la infraestructura la define la Dirección de Tecnología (PDR-041).
+  2. **Versiones exactas** (sin `^` ni `~`); Node.js ≥ 24.9.
+
+     | Capa | Paquetes y versiones |
+     |---|---|
+     | Backend | NestJS 12.6.3 (ESM, imports con `.js`), `@nestjs/typeorm` 12.0.3, TypeORM 1.1.4, pg 8.23.1, `@nestjs/jwt` 12.0.5, `@nestjs/swagger` 12.1.3, class-validator 0.15.1, class-transformer 0.5.1, helmet 9.0.0, cookie-parser 1.4.7 |
+     | Base de datos | PostgreSQL 17 (imagen `postgres:17-alpine` en desarrollo) |
+     | Frontend | React 19.3.1, react-router 8.5.4, TanStack Query 5.108.7, react-hook-form 7.93.0, zod 4.6.7, `@hookform/resolvers` 7.0.16, `@radix-ui/react-dialog` 1.3.4, Tailwind CSS 4.3.5, `@fontsource-variable/dm-sans` 5.3.1 (fuente servida localmente, sin CDN) |
+     | Herramientas | TypeScript 6.0.3, Vite 8.4.2, Vitest 5.1.2, jsdom 31.3.0, Testing Library; Playwright para recorridos (fuera del repositorio, `PW=`) |
+
+  3. **Vitest también en el backend** (ADR-020 decía Jest): Jest no carga NestJS 12 sin transformaciones adicionales de ESM. Una sola herramienta de pruebas para las dos partes.
+  4. **TypeScript 6.0.3**, no 7, hasta que `@nestjs/swagger` lo soporte.
+  5. **Sin telemetría externa:** no se incluye `@nestjs/observe`, que envía datos a un servicio de terceros.
+  6. **Identidad provisional:** correo y contraseña con scrypt (`node:crypto`) y sesión JWT en cookie `HttpOnly`, `SameSite=Lax` y `Secure` en producción. Los permisos se leen de la base en cada petición. Se reemplaza por el proveedor institucional cuando la Dirección de Tecnología lo defina (Q-007), sin cambiar los permisos por aplicación de ADR-021.
+- **Consecuencias:** (+) versiones verificables y `npm audit` sin avisos en producción (2026-12-13); (+) misma herramienta de pruebas en las dos partes; (−) la ratificación de FullCalendar (ADR-020) queda para la fase de agenda; (−) TypeScript se queda una versión atrás.
+- **Condiciones para revisarla:** soporte de TypeScript 7 en `@nestjs/swagger`; un aviso de seguridad en cualquiera de las dependencias; la decisión del SSO (Q-007).

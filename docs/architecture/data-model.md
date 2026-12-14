@@ -149,3 +149,18 @@ Bloqueos atómicos solo con base compartida: `slots` (8 s), `slotsEsp` (10 s), `
 
 En Reserva, los casos de fallo desde el equipo agregan `sesionUso`, `vinculoInterno` y `canal`
 (`pantalla-equipo-sesion` o `pantalla-equipo-sin-sesion`); las reservas usadas con sesión, `checkin.por:"sesion-uso"`.
+
+## 4. Plataforma CRAI (`plataforma/api`, PostgreSQL)
+
+Implementado el 2026-12-13 (ADR-021, ADR-022). Fuente: `CODE` (`plataforma/api/src/database/migraciones/1765584000000-inicial.ts`). Se crea solo con migraciones; `synchronize` está apagado. La tabla de control es `public.migraciones`.
+
+| Esquema · tabla | Campos principales | Reglas en la base |
+|---|---|---|
+| `comun.usuarios` | `id` (uuid), `correo`, `nombre`, `clave_hash` (scrypt; nunca se devuelve), `activo`, `creado_en` | Correo único sin distinguir mayúsculas (`lower(correo)`) |
+| `comun.permisos_aplicacion` | `usuario_id`, `aplicacion` (`reservas` · `calendarios`), `rol` (`usuario` · `funcionario` · `admin` · `superadmin`) | Un rol por usuario y aplicación (ADR-021: permisos propios de cada aplicación) |
+| `comun.auditoria` | `id`, `fecha`, `aplicacion`, `entidad`, `entidad_id`, `accion`, `usuario_id`, `cambios` (jsonb con `antes` y `despues` por campo) | Disparador `auditoria_inmutable`: rechaza `UPDATE` y `DELETE` (030/AC-007) |
+| `calendarios.areas` | `nombre`, `slug`, `descripcion`, `orden`, `activa` | Nombre y slug únicos. Las tres de PDR-037 se cargan con la semilla |
+| `calendarios.funcionarios` | `usuario_id` (único, a `comun.usuarios`), `nombre`, `slug`, `cargo`, `especialidad`, `presentacion`, `area_id`, `agenda`, `activo`, `version` | Un perfil por usuario; los datos de identidad siguen en `comun` (una sola fuente) |
+| `calendarios.servicios` | `nombre`, `slug`, `descripcion`, `linea`, `area_id`, `funcionario_id`, `agendable`, `duracion_min`, `modalidad`, `ubicacion`, `activo`, `version`, `creado_en`, `actualizado_en` | Slug único; duración de 5 a 480 min; modalidad `presencial` · `virtual` · `hibrida`. Borrado físico con auditoría (PDR-042) |
+
+Reglas de acceso: [../engineering/security.md](../engineering/security.md#calendarios-crai-controles-previstos-en-el-servidor). Las tablas de disponibilidad, citas, eventos e inscripciones llegan con sus fases (030/T-015…T-018).

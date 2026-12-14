@@ -66,18 +66,21 @@ Fuentes: S01 §19, S02, S10 §8.
 
 ## Calendarios CRAI: controles previstos en el servidor
 
-Aprobada, sin implementar (030; ADR-019, ADR-021). Cada control de cliente de esa plataforma tendrá su equivalente aquí:
+Aprobada (030; ADR-019, ADR-021). Desde el 2026-12-13 está **implementada en parte** en `plataforma/api` (ADR-022) para el catálogo y los servicios; la columna «Estado» dice qué hay hoy. Cada control de cliente de esa plataforma tiene su equivalente aquí:
 
-| Control | Validación prevista en el servidor | Requisito |
-|---|---|---|
-| Visibilidad pública | La consulta pública filtra en el servidor por estado `publicada` y calendario público; nunca devuelve datos personales de otras personas | 030/FR-006, BR-085, BR-008 |
-| Permisos de administración | Cada operación de crear, editar, publicar y cancelar comprueba el rol de la sesión en la API | 030/FR-006, 023/FR-006 |
-| Sesión sin estado en la réplica | La identidad viaja en un token o en una cookie `HttpOnly`, `Secure`, `SameSite` validable por cualquier réplica | ADR-019 |
-| Validación de formularios | Los esquemas del cliente (Zod, propuesto) se repiten en los DTO del servidor | 030/FR-008, ADR-020 |
-| Cambios simultáneos | Versión por actividad comprobada al guardar | 030/FR-010 |
-| Auditoría | Escrita por el servidor en la misma transacción, sin UPDATE ni DELETE | 030/FR-007, 023/FR-010 |
-| Adjuntos | Fuera del disco de las réplicas, con tipo y tamaño validados en el servidor | 030/NFR-008, SEC-14 |
-| Registros | Sin datos personales | 030/NFR-009 |
+| Control | Validación en el servidor | Requisito | Estado (2026-12-13) |
+|---|---|---|---|
+| Visibilidad pública | La consulta pública filtra en el servidor por estado `publicada` y calendario público; nunca devuelve datos personales de otras personas | 030/FR-006, BR-085, BR-008 | Áreas, funcionarios y servicios: solo activos, sin correo ni identificador de usuario (`catalogo.service.ts`, probado). Actividades: planificado |
+| Permisos de administración | Cada operación comprueba el rol de la sesión en la API; el funcionario solo gestiona lo suyo | 030/FR-006, FR-018, 023/FR-006 | Servicios: guarda global con `@RequiereRol` y política por propietario (`calendarios/dominio/politica.ts`), probado con rol autorizado y no autorizado |
+| Sesión | JWT firmado en cookie `HttpOnly`, `SameSite=Lax`, `Secure` en producción; los permisos se releen de la base en cada petición, de modo que retirar un rol surte efecto de inmediato. Mensaje de error de ingreso que no revela si el correo existe | ADR-019, ADR-022 | Implementado con proveedor local provisional; el SSO depende de Q-007 |
+| Validación de formularios | Los esquemas Zod del cliente se repiten en los DTO del servidor (`class-validator`, `whitelist` y `forbidNonWhitelisted`) | 030/FR-008, ADR-020 | Servicios e ingreso, probado |
+| Cambios simultáneos | Versión comprobada al guardar (`UPDATE … WHERE version`); 409 con la versión vigente | 030/FR-010 | Servicios, probado. Actividades: planificado |
+| Auditoría | Escrita por el servidor en la misma transacción, con valores anteriores y nuevos; un disparador de la base rechaza `UPDATE` y `DELETE` | 030/FR-007, 023/FR-010 | Servicios, probado |
+| Cabeceras y CORS | `helmet`; CORS con credenciales solo para `WEB_ORIGIN` | ADR-022 | Implementado |
+| Adjuntos | Fuera del disco de las réplicas, con tipo y tamaño validados en el servidor | 030/NFR-008, SEC-14 | Planificado |
+| Registros | Sin datos personales | 030/NFR-009 | Planificado (hoy solo el registro de arranque de NestJS) |
+
+**Dependencias de `plataforma/`** (versiones exactas en ADR-022): `npm audit --omit=dev` sin avisos en `api` y `calendarios-web` el 2026-12-13. La fuente DM Sans se sirve desde el propio paquete, sin CDN. Secretos solo por variables de entorno (`plataforma/api/.env.example`, sin valores).
 
 ## Reglas para agentes
 

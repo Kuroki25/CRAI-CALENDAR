@@ -202,7 +202,7 @@ Estado tras el cuestionario del 2026-12-13 ([cuestionario-calendarios-crai.md](c
 | 4 | Enlace de vuelta al punto de acceso común | **Decidido:** sí (PDR-041, 030/FR-023) | TD-031 |
 | 5 | Gestión posterior de la cita | **Decidido:** cuenta, enlace del correo y funcionario (PDR-038, 030/FR-015) | BR-090 |
 | 6 | Sábados | **Decidido:** de 8:00 a 18:00 (PDR-038) | BR-086 |
-| 7 | Borrado frente a historial | **Decidido** (PDR-042); falta el plazo de anonimización | Q-052 |
+| 7 | Borrado frente a historial | **Decidido** (PDR-042); retención y anonimización: Dirección de Tecnología | Q-052 |
 | 8 | Áreas y catálogo | **Decidido** (PDR-037) | TD-030 |
 | 9 | Asistente con IA | **Más adelante** (PDR-039) | SEC-18 |
 | 10 | QR e inscripción después del cierre | **Decidido:** QR solo para inscritos; inscripción interna sí (PDR-039) | BR-089, TD-029 |
