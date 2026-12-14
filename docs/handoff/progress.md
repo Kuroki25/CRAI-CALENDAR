@@ -34,6 +34,48 @@ Los snapshots de la última versión están en `references/original-prototype/ve
 
 ## Entradas
 
+### 2026-12-13 · Decisiones de Calendarios CRAI (cuestionario respondido)
+
+- **Qué:** se registraron las respuestas del responsable del producto al [cuestionario](cuestionario-calendarios-crai.md) (CONV-2026-12-13) y se hicieron las demostraciones sobre el prototipo local.
+- **Decisiones:** PDR-037 (áreas y catálogo; reemplaza las áreas de PDR-030), PDR-038 (atención), PDR-039 (capacidades), PDR-040 (integraciones y notificaciones), PDR-041 (plataforma y operación), PDR-042 (borrado y conservación). ADR-019 y ADR-020 pasan a `APPROVED`; nuevo ADR-021 (plataforma compartida: identidad común, backend NestJS modular y PostgreSQL por esquemas). ADR-006 queda resuelto en backend y datos; falta el frontend de Reservas CRAI.
+- **Preguntas resueltas:** Q-062, Q-067, Q-070…Q-072, Q-074, Q-075, Q-078…Q-080, Q-082…Q-087, Q-089, Q-090. Q-088 queda para más adelante; Q-076 y Q-077, delegadas a la Dirección de Tecnología. Siguen abiertas Q-052 (plazo de anonimización) y Q-081 (nombre).
+- **Spec 030:** `APPROVED`; FR-015…FR-025, NFR-025, AC-025…AC-035, TC-024…TC-034, T-016…T-021. Plan desbloqueado; antes de implementar faltan las versiones (T-004).
+- **Corrección:** TD-025 y SEC-17 eran falsos. La agenda pública no muestra borradores: la capa `fusion/` los filtra (`fusion-calendario.js:875-883`). Comprobado en ejecución con Playwright y Chrome sobre el prototipo local, 2026-12-13 (`specs/030-calendarios-crai-plataforma/evidence/`). BR-085 ya lo registraba.
+- **Comprobado en el código:** «Mis asesorías» de Reserva solo lista las citas; `#asistente` del Calendario es el asistente de configuración del perfil, no el asistente con IA.
+- **Pendiente:** el prototipo local no se modificó y difiere de varias decisiones ([inventario §7](alcance-calendario-crai.md#7-puntos-para-trabajar)).
+
+### 2026-12-12 · Comportamiento del prototipo leído en el código
+
+- **Qué:** se leyó `CRAI-App-Local/` (portada, `calendario/index.html`, `fusion/`, documentación del prototipo) para extraer comportamiento y puntos de trabajo, sin modificarlo. Los hallazgos críticos se comprobaron línea por línea.
+- **Nuevo:** §6–§8 de [alcance-calendario-crai.md](alcance-calendario-crai.md) (comportamiento observado, puntos para trabajar, demostraciones a solicitar); TD-023…TD-031; SEC-16…SEC-18; BR-089, BR-090; Q-085…Q-090.
+- **Precisadas:** BR-085 (defecto observado), Q-070, Q-071, Q-072, Q-082, Q-083, Q-084; spec 030 (decisiones pendientes).
+- **Hallazgos principales:** la agenda pública del Calendario incluye borradores (contradice BR-085); `agendable:false` no se impone; en local todas las cuentas comparten identidad, así que el prototipo no demuestra permisos por funcionario; ninguna aplicación vuelve a la portada; la persona no puede gestionar su cita después de confirmarla; borrado físico de servicios, eventos, contactos y perfiles frente al historial permanente; asistente de IA con datos de contactos.
+- **Verificación:** lectura de código; ninguna ejecución. Los puntos que requieren ejecución quedan como demostraciones a solicitar.
+
+### 2026-12-12 · Aclaraciones del responsable del producto sobre Calendarios CRAI
+
+- **Qué:** se incorporaron las aclaraciones CONV-2026-12-12b sin código.
+- **Decisiones nuevas:**
+  - PDR-034: dos aplicaciones con acceso común; precisa PDR-002.
+  - PDR-035: finalidad de Calendarios CRAI.
+  - PDR-036: el prototipo es la referencia del modelo.
+- **Spec 030:**
+  - FR-011 a FR-014: agendar atención, eventos programados, funcionarios sin límite, horarios configurables.
+  - NFR-021 a NFR-024: acceso 24 h, más de 5.000 usuarios diarios, volumen de referencia, historial conservado.
+  - NFR-010 precisado: respaldos y recuperación verificable sin pérdida cero.
+  - AC-020 a AC-024, TC-019 a TC-023 y T-013 a T-015, todos planificados.
+- **Preguntas:**
+  - Q-073 resuelta en lo funcional.
+  - Q-074, Q-075 y Q-077 abiertas en parte.
+  - Q-078 y Q-079 en revisión con el inventario `alcance-calendario-crai.md`.
+  - Nuevas: Q-082 (relaciones técnicas), Q-083 (áreas frente a PDR-030) y Q-084 (catálogo frente al prototipo).
+  - Precisadas Q-052 (historial permanente frente a retención de datos personales) y Q-067.
+- **Contradicciones señaladas:**
+  - Las tres áreas nombradas frente a las dos de PDR-030 (Q-083).
+  - El historial permanente frente a la política de retención pendiente (Q-052).
+  - Los nombres del catálogo frente al prototipo (Q-084).
+- **Verificación:** documental; ninguna prueba ejecutada.
+
 ### 2026-12-12 · Requisitos de calidad y arquitectura propuesta para Calendarios CRAI
 
 - **Qué:** se incorporó el contexto confirmado por el equipo (CONV-2026-12-12): miles de usuarios, consulta y administración de actividades, crecimiento, alta demanda, usabilidad en computador y celular, accesibilidad, integridad, control de acceso y mantenibilidad por SDD. Sin código.

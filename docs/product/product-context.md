@@ -14,6 +14,8 @@ CRAI Reserva es una aplicación web de una sola página. Integra dos módulos:
   - análisis de respuestas abiertas
   - planes de acción e informes
 
+**Calendarios CRAI** es una aplicación aparte, con su frontend y su administración, para agendar atención con los funcionarios y consultar los eventos programados (PDR-035). Las dos aplicaciones se presentan desde un **punto de acceso común**, al estilo de LibCal pero con flujos propios (PDR-034). Requisitos en la spec [030](../../specs/030-calendarios-crai-plataforma/spec.md).
+
 Concepto creativo: «Tu espacio para aprender, crear y compartir». Lema: «Encuentra tu espacio. Haz que las ideas sucedan.». Cierre: «CRAI-Biblioteca UAO. Un espacio para aprender, crear y conectar.» Fuente: `references/source-documents/00-contexto-completo-2026-12-03.md` §1.
 
 Regla de oro del proyecto: **nada decorativo ni simulado**. Cada botón hace algo real, cada cifra sale de la base de datos y lo ficticio vive solo en la demo.

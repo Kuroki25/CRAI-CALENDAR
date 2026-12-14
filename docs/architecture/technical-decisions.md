@@ -17,7 +17,7 @@
 | ADR-003 | Capa de runtime `claude.use()` como frontera de datos | ACCEPTED (prototipo); base para la migración |
 | ADR-004 | Ocupación por recurso y fecha en franjas de 15 min, con *lease* | ACCEPTED (prototipo); producción: reemplazar (ADR-006) |
 | ADR-005 | Extensión de la base envolviendo funciones globales | ACCEPTED (prototipo); deuda TD-003 |
-| ADR-006 | **Stack y arquitectura de producción** | **PENDING** |
+| ADR-006 | **Stack y arquitectura de producción** | **Resuelto en backend y datos por ADR-021** (2026-12-13); alojamiento y operación: Dirección de Tecnología (Q-007, Q-076, Q-077) |
 | ADR-007 | Librerías por CDN con versión fija; códigos de barras Code 128 propios | ACCEPTED (prototipo) |
 | ADR-008 | Correos por cola + worker de servidor; nunca desde el cliente | ACCEPTED |
 | ADR-009 | Catálogos de perfil incrustados en el JS (`perfil-encuesta.js`) | ACCEPTED de facto; **revisar** (TD-001) |
@@ -30,8 +30,9 @@
 | ADR-016 | Sesiones de uso de computadores como servicio simulado en el navegador con la forma del contrato del backend (`CONTRATO-AGENTE.md`) | ACCEPTED (prototipo integrado); producción: ADR-006 |
 | ADR-017 | Cuentas y roles de demostración en el navegador (PBKDF2-SHA256), sin SSO | ACCEPTED (prototipo integrado); producción: SSO (Q-007) |
 | ADR-018 | Adjuntos en IndexedDB y librerías de Reserva servidas en local (`vendor/`), sin CDN | ACCEPTED (prototipo integrado) |
-| ADR-019 | **Arquitectura propuesta para Calendarios CRAI:** frontend separado, backend NestJS como monolito modular con capas hexagonales, API sin estado de sesión y PostgreSQL | **PROPOSED (2026-12-12)**, insumo de ADR-006; sin ratificar |
-| ADR-020 | **Tecnologías propuestas para Calendarios CRAI:** React, TypeScript, Tailwind, Radix, FullCalendar, React Hook Form, Zod, TanStack Query, NestJS, TypeORM, REST/OpenAPI, Vitest, Jest, Playwright | **PROPOSED (2026-12-12)**, sin versiones fijadas; sin ratificar |
+| ADR-019 | **Arquitectura propuesta para Calendarios CRAI:** frontend separado, backend NestJS como monolito modular con capas hexagonales, API sin estado de sesión y PostgreSQL | **APPROVED (2026-12-13, responsable del producto)**; ampliada por ADR-021 |
+| ADR-020 | **Tecnologías propuestas para Calendarios CRAI:** React, TypeScript, Tailwind, Radix, FullCalendar, React Hook Form, Zod, TanStack Query, NestJS, TypeORM, REST/OpenAPI, Vitest, Jest, Playwright | **APPROVED (2026-12-13, responsable del producto)**; versiones por fijar (030/T-004) |
+| ADR-021 | **Plataforma compartida de Reservas CRAI y Calendarios CRAI:** identidad e inicio de sesión comunes, permisos propios de cada aplicación, backend NestJS modular compartido, PostgreSQL con esquemas por módulo e infraestructura compartida al inicio | **APPROVED (2026-12-13, responsable del producto)** |
 
 ## ADR-001 · SPA sin framework
 
@@ -83,7 +84,7 @@ Criterios propuestos:
 
 Requiere la aprobación del equipo y de TI. Se registra como ADR nuevo.
 
-**Propuesta recibida (2026-12-12):** ADR-019 y ADR-020 para Calendarios CRAI, en estado `PROPOSED`. Mientras no se ratifiquen, este ADR sigue `PENDING`.
+**Propuesta recibida (2026-12-12):** ADR-019 y ADR-020 para Calendarios CRAI. **Actualización (2026-12-13):** el responsable del producto las aprobó y ADR-021 fija el backend y los datos compartidos de las dos aplicaciones. Siguen pendientes el alojamiento y la operación, que define la Dirección de Tecnología (Q-007, Q-076, Q-077).
 
 ## ADR-009 · Catálogos de perfil en el código
 
@@ -152,11 +153,11 @@ Requiere la aprobación del equipo y de TI. Se registra como ADR nuevo.
 
 ## ADR-019 · Arquitectura propuesta para Calendarios CRAI
 
-- **Estado:** `PROPOSED` (2026-12-12). **No aprobada.** Es un insumo para ADR-006, que sigue `PENDING`; no lo reemplaza. Requiere la ratificación del equipo CRAI y de TI UAO (constitución, art. 17; Q-080). Spec [030](../../specs/030-calendarios-crai-plataforma/spec.md).
+- **Estado:** `APPROVED` (2026-12-13, responsable del producto; Q-080). Propuesta el 2026-12-12. ADR-021 la amplía a las dos aplicaciones. El alojamiento y la operación los define la Dirección de Tecnología. Spec [030](../../specs/030-calendarios-crai-plataforma/spec.md).
 - **Fuente:** `CONV-2026-12-12` (propuesta técnica del equipo).
 - **Contexto:** Calendarios CRAI será usado por miles de usuarios (totales, no concurrentes: Q-074) para consultar actividades y por el personal para administrarlas. El prototipo guarda todo en el navegador y carga los datos completos (029; SEC-11…SEC-13), así que no sirve como base de producción. Se necesita crecer en usuarios, actividades e integraciones, rendir en picos, validar en el servidor (spec 023) y evolucionar por SDD.
 - **Decisión propuesta:**
-  1. **Frontend separado del backend**, al menos de forma lógica.
+  1. **Frontend separado del backend**, al menos de forma lógica. Cada aplicación (Reservas CRAI, Calendarios CRAI) tiene su frontend y su administración, con un punto de acceso común (PDR-034).
   2. **Backend NestJS como monolito modular.** Módulos candidatos validados en [030/plan.md](../../specs/030-calendarios-crai-plataforma/plan.md#validación-de-los-módulos-candidatos-contra-el-dominio): Actividades, Consulta del calendario, Acceso y permisos, Auditoría; Integraciones y Notificaciones solo si entran al alcance (Q-079).
   3. **Capas hexagonales dentro de cada módulo**, proporcionales a su complejidad: dominio (conceptos y reglas), aplicación (casos de uso y puertos), infraestructura (persistencia e integraciones), presentación (controladores HTTP y DTO).
   4. **Contratos explícitos entre módulos**; ningún módulo modifica directamente las tablas de otro.
@@ -182,8 +183,8 @@ Requiere la aprobación del equipo y de TI. Se registra como ADR nuevo.
 
   | # | Decisión vigente | Conflicto | Impacto |
   |---|---|---|---|
-  | C-1 | ADR-006 `PENDING`; S12 §11 «No se elige un stack en este paquete»; constitución, art. 17 | Esta propuesta elige arquitectura y stack | Queda `PROPOSED`; ninguna spec puede implementarse sobre ella hasta ratificarla |
-  | C-2 | **PDR-002** (APPROVED): «Una sola aplicación… No crear aplicaciones independientes» | Si Calendarios CRAI fuera una aplicación independiente (Q-073), contradice PDR-002; PDR-028 unió Reserva y el Calendario solo en un prototipo local | Hay que decidir Q-073 y, si se aparta de PDR-002, registrarlo como PDR nueva. Cambia autenticación (SSO común o propio), despliegue (uno o varios), datos (base compartida, esquemas separados o bases separadas) e integraciones (contratos entre aplicaciones) |
+  | C-1 | ADR-006 `PENDING`; S12 §11 «No se elige un stack en este paquete»; constitución, art. 17 | Esta propuesta elige arquitectura y stack | Queda `PROPOSED`; ninguna spec puede implementarse sobre ella hasta ratificarla **Resuelto (2026-12-13):** aprobada (Q-080). |
+  | C-2 | **PDR-002** (APPROVED): «Una sola aplicación… No crear aplicaciones independientes». **Actualización 2026-12-12:** PDR-034 resuelve lo funcional (dos aplicaciones con acceso común); lo técnico sigue en Q-082 | Si Calendarios CRAI fuera una aplicación independiente (Q-073), contradice PDR-002; PDR-028 unió Reserva y el Calendario solo en un prototipo local | Decidido como PDR-034, que precisa PDR-002. Lo técnico sigue pendiente (Q-082). Cambia autenticación (SSO común o propio), despliegue (uno o varios), datos (base compartida, esquemas separados o bases separadas) e integraciones (contratos entre aplicaciones) **Resuelto (2026-12-13) por ADR-021.** |
   | C-3 | SQL preparado con RLS sobre `auth.uid()` (convención de Supabase; 020/FR-004, 023/FR-007) y esquemas escritos a mano | Con una API NestJS la autorización vive en la API; TypeORM maneja sus propias migraciones | Decidir si se conserva RLS (con la identidad pasada por la API a cada transacción) como defensa adicional o si la autorización queda solo en la API. Los scripts SQL se convierten en migraciones iniciales; las restricciones `EXCLUDE USING gist` y los triggers se conservan como SQL en las migraciones |
   | C-4 | ADR-003: la frontera de datos es `claude.use()`; paso 4 de la migración: consumir el servidor por esa frontera adaptada o por una API | La propuesta usa REST/OpenAPI | El frontend nuevo no usa `claude.use()`; el prototipo lo conserva |
   | C-5 | ADR-001 (SPA sin framework, solo para el prototipo); paso 8 de la migración: refactorizar o reimplementar | React implica reimplementar | Se aplican los criterios de equivalencia y la constitución, art. 2 y 4 |
@@ -191,11 +192,25 @@ Requiere la aprobación del equipo y de TI. Se registra como ADR nuevo.
   | C-7 | ADR-008: worker de correo con Node 18+, `pg` y `nodemailer` | Puede quedar como proceso aparte o como módulo Notificaciones | Verificar la versión de Node con soporte vigente al ratificar; depende de Q-079 |
   | C-8 | Spec 029: el Calendario actual incluye reuniones, inscripciones, cupos, recurrencia de eventos y solicitudes | La lista de módulos candidatos no los incluye | No se agregan sin requisito (Q-078) |
 
-- **Condiciones para revisarla:** Q-073 se decide hacia aplicaciones independientes con despliegues separados; las pruebas de carga (030/NFR-018) muestran un cuello de botella que la arquitectura no resuelve con réplicas; un módulo necesita escalado, despliegue u operación independientes demostrados; TI no puede operar el stack; una integración institucional impone otra plataforma.
+- **Condiciones para revisarla:** Q-082 decide que Reservas CRAI y Calendarios CRAI no comparten backend ni base de datos, con despliegues separados; las pruebas de carga (030/NFR-018) muestran un cuello de botella que la arquitectura no resuelve con réplicas; un módulo necesita escalado, despliegue u operación independientes demostrados; TI no puede operar el stack; una integración institucional impone otra plataforma.
+
+## ADR-021 · Plataforma compartida de Reservas CRAI y Calendarios CRAI
+
+- **Estado:** `APPROVED` (2026-12-13, responsable del producto). Fuente: CONV-2026-12-13 (respuesta a Q-082). Amplía ADR-019 y resuelve ADR-019 C-2.
+- **Contexto:** PDR-034 fijó dos aplicaciones con acceso común, pero no si compartían identidad, backend, datos o infraestructura.
+- **Decisión:**
+  1. **Identidad compartida.** Las dos aplicaciones comparten la identidad y el inicio de sesión: el funcionario ingresa una vez y navega entre ambas mientras su sesión esté vigente. Usuarios, credenciales y recuperación de cuenta se gestionan de forma centralizada. La integración con el proveedor institucional de identidad se define con la Dirección de Tecnología (Q-007).
+  2. **Permisos propios.** Cada aplicación tiene su dashboard y verifica sus permisos. Tener acceso a Reservas no concede acceso administrativo a Calendarios, ni al revés.
+  3. **Datos.** Se comparten las capacidades institucionales comunes: identidad, autenticación, datos básicos de usuarios y funcionarios, y los catálogos que se definan como transversales. Cada dato compartido tiene **una sola fuente responsable**; ninguna aplicación mantiene una copia editable propia. Reservas administra espacios, recursos y sus reservas; Calendarios administra servicios, disponibilidad de funcionarios, citas y eventos.
+  4. **Backend y base de datos.** Un backend NestJS modular compartido y PostgreSQL con esquemas separados: módulos institucionales comunes, módulos de Reservas y módulos de Calendarios. Cada módulo es responsable de sus datos y expone operaciones mediante contratos explícitos.
+  5. **Infraestructura.** Compartida al inicio. Separar físicamente un componente depende de necesidades comprobadas de capacidad, seguridad u operación.
+  6. **Reutilización.** Antes de implementar se revisa lo existente, para no crear servicios, tablas ni registros equivalentes.
+- **Consecuencias:** (+) una sola identidad y una sola fuente por dato compartido; (+) un despliegue para las dos aplicaciones; (−) un cambio en un módulo común afecta a ambas aplicaciones y exige pruebas de las dos; (−) Reservas CRAI necesita reimplementar su backend, hoy simulado en el navegador (ADR-003).
+- **Pendiente:** alojamiento, operación, disponibilidad, RPO y RTO (Dirección de Tecnología: Q-076, Q-077); frontend de Reservas CRAI (ADR-006).
 
 ## ADR-020 · Tecnologías propuestas para Calendarios CRAI
 
-- **Estado:** `PROPOSED` (2026-12-12). **No aprobadas.** Dependen de ADR-019 y de ADR-006. **No se fijan versiones:** al ratificar se eligen las versiones con soporte vigente y compatibles entre sí, verificándolas en la documentación oficial de cada proyecto (030/T-004).
+- **Estado:** `APPROVED` (2026-12-13, responsable del producto; Q-080). Propuestas el 2026-12-12. **No se fijan versiones:** al ratificar se eligen las versiones con soporte vigente y compatibles entre sí, verificándolas en la documentación oficial de cada proyecto (030/T-004).
 - **Fuente:** `CONV-2026-12-12`.
 
 | Capa | Propuesta | Hoy (prototipo) | Diferencia y condición |

@@ -46,7 +46,7 @@
 
 1. **Línea base de comportamiento.** Convertir los recorridos verificados (t17–t28) en una suite de regresión versionada contra el prototipo. Sin esto no se puede demostrar equivalencia.
 2. **Única fuente de verdad de catálogos** (TD-001), todavía dentro del prototipo.
-3. **Decisión de stack** (ADR-006) con TI. Para Calendarios CRAI hay una **propuesta sin ratificar**: ADR-019 (arquitectura) y ADR-020 (tecnologías), con sus conflictos frente a las decisiones vigentes.
+3. **Decisión de stack** (ADR-006) con TI. Aprobado el 2026-12-13: backend NestJS modular compartido por Reservas CRAI y Calendarios CRAI y PostgreSQL con esquemas por módulo (ADR-019, ADR-021); frontend de Calendarios con React (ADR-020). Falta el frontend de Reservas CRAI.
 4. **Servicio de reservas en el servidor**: disponibilidad, validación BR-010…BR-021 y creación transaccional. La interfaz actual lo consume a través de la frontera `claude.use('db')` adaptada (ADR-003) o de una API.
 5. **Autenticación y autorización institucional.**
 6. **Experiencia del usuario en el servidor**: encuestas, casos, radicado y cola de correos con el worker.
@@ -74,4 +74,4 @@ Una pieza migrada es equivalente cuando:
 
 ## Decisiones pendientes que bloquean
 
-ADR-006 (stack), Q-007 (TI), Q-019 (datos publicados), Q-020 (lista de programas) y Q-001 (aprobación del flujo unificado). Para Calendarios CRAI, además, Q-073 (relación con otros proyectos), Q-078 (alcance) y Q-080 (ratificación de ADR-019 y ADR-020).
+ADR-006 (stack), Q-007 (TI), Q-019 (datos publicados), Q-020 (lista de programas) y Q-001 (aprobación del flujo unificado). Para Calendarios CRAI, además, las versiones de ADR-020 (030/T-004) y el alojamiento con la Dirección de Tecnología (Q-076, Q-077).

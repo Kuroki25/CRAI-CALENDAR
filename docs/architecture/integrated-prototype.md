@@ -177,7 +177,7 @@ bloques). Los scripts están en la evidencia de cada spec. Detalle en
 
 ## Límites conocidos
 
-Este prototipo no es la base de producción. La arquitectura propuesta para Calendarios CRAI está en ADR-019 y la spec [030](../../specs/030-calendarios-crai-plataforma/spec.md).
+Este prototipo no es la base de producción, pero sí la referencia del modelo de funcionamiento (PDR-036). Su portada es el punto de acceso común entre Reserva y el Calendario (PDR-034). La arquitectura propuesta para Calendarios CRAI está en ADR-019 y la spec [030](../../specs/030-calendarios-crai-plataforma/spec.md).
 
 
 - Todo vive en un navegador: dos computadores no comparten datos (lo resuelve el backend de `CONTRATO-AGENTE.md`, ADR-006).

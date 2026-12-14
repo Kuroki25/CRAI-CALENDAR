@@ -71,6 +71,15 @@ Todas están en `references/original-prototype/` y son de solo lectura.
 | TD-020 | `CRAI-App-Local/reserva/index.html`: el título termina en «(Copy)» y la línea 1 trae un `<!doctype html><html>…<body>` extra antes del segundo `<!doctype>` | El navegador lo tolera; título incorrecto en la pestaña | Baja |
 | TD-021 | La pantalla del equipo aplica el tema solo al cargar: no tiene control ni sigue cambios de otra pestaña | Inconsistencia menor con 026/FR-011 | Baja |
 | TD-022 | Las suites del prototipo integrado viven en la evidencia de cada spec (`specs/026…028/evidence/`) con la ruta de Playwright por variable `PW`, no como suite instalable | Reejecución manual; sin CI | Media (spec 022) |
+| TD-023 | Calendario: `agendable:false` solo oculta el servicio de las listas; `#reservar-<slug>` abre cualquier servicio y deja agendarlo (`calendario/index.html:1025`, `:4223`). La oferta `of-cine-foro` y el servicio `cine-foro` comparten el slug | Se puede agendar como cita lo que es un evento | M · PDR-037 fija qué es cita y qué es evento |
+| TD-024 | Calendario en modo local: todas las cuentas comparten `ME.id = "local"` (`:1510`); servicios sin control de propietario (`:4262-4263`); rutas administrativas sin guarda de rol (solo se ocultan botones) | El prototipo local no puede demostrar permisos por funcionario (Q-089, SEC-16) | A |
+| TD-025 | **Descartada (2026-12-13).** Por lectura del código base parecía que la agenda pública incluía borradores; la capa `fusion/` ya los filtra (`fusion/fusion-calendario.js:875-883`, spec 028), y la ejecución lo confirma (030/evidence) | — | — |
+| TD-026 | «Mis asesorías» de Reserva lee solo `crai-datos`, no `crai-demo-datos` (`fusion/acceso-reserva.js:254` frente a `fusion/puente.js:40-42`) | En la demostración no aparecen las asesorías | B |
+| TD-027 | `CRAI-App-Local/PRUEBAS-MANUALES.md` usa áreas retiradas el 2026-12-11 | Guion manual desfasado | B |
+| TD-028 | Bloqueos atómicos de horario y cupo (`slots`, `cupos`) solo con base compartida; en local, solo en memoria (`:804-811`, `:2811`) | La concurrencia no se puede demostrar en local | M |
+| TD-029 | La asistencia por QR registra a personas no inscritas sin revisar el cupo (`:3189`) | Puede superar el cupo (BR-089) | M |
+| TD-030 | Dos fuentes de catálogo en el Calendario: la oferta formativa del código (`:684-711`, cargada a mano) y los servicios de `datos-crai.js` | Duplicidad y nombres distintos para la misma oferta (Q-084) | M |
+| TD-031 | Ninguna página de Reserva ni del Calendario enlaza a la portada (punto de acceso común) | Navegación incompleta frente a PDR-034 (Q-090) | M · PDR-041: cada aplicación enlaza de vuelta |
 
 ## Riesgos
 
@@ -84,4 +93,4 @@ Todas están en `references/original-prototype/` y son de solo lectura.
 | R-06 | Datos personales en la base del entorno de artefactos (perfiles, reservas, respuestas identificadas) | Media · Alto | Revisión de cumplimiento de la Ley 1581 antes del uso masivo |
 | R-07 | Decisiones de diseño implementadas sin aprobación institucional formal (flujo unificado) | Media · Medio | Q-001 |
 | R-08 | **Dos líneas de código de Reserva** (`app/` y `CRAI-App-Local/reserva/`) que divergen: 5 módulos distintos y 17 solo en local | Alta · Alto | Decidir la línea base (Q-064) antes de seguir corrigiendo en cualquiera |
-| R-09 | Datos personales reales (nombres y fotos del personal) en el prototipo integrado | Media · Alto | No publicar sin la constancia de Q-062; fotos fuera del repositorio |
+| R-09 | Datos personales reales (nombres y fotos del personal) en el prototipo integrado | Media · Alto | No publicar sin la constancia de Q-062; fotos fuera del repositorio Constancia escrita confirmada (Q-062, 2026-12-13). |

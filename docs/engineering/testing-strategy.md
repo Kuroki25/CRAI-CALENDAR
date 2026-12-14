@@ -80,7 +80,7 @@ reloj simulado (`crai-uso-desfase`).
 | Usabilidad | Tareas reales con estudiantes y personal del CRAI: encontrar y reservar, cancelar, evaluar | Sesiones moderadas | PENDING |
 | Rendimiento y carga | Primera vista útil, latencia de la API y escalones de concurrencia de Calendarios CRAI (030) | Por elegir al ratificar ADR-020 | PENDING (planificado) |
 
-Para Calendarios CRAI, ADR-020 **propone** Vitest (frontend), Jest (backend) y Playwright (recorridos). No están aprobadas (Q-080).
+Para Calendarios CRAI, ADR-020 (aprobada el 2026-12-13) fija Vitest (frontend), Jest (backend) y Playwright (recorridos); las versiones se fijan en 030/T-004.
 
 ## Rendimiento y carga (planificado)
 
@@ -94,7 +94,7 @@ Nada de esta sección se ha ejecutado. Metas propuestas en [030/spec.md](../../s
 | Cambios simultáneos | Detección de conflictos, sin pérdida silenciosa | Dos o más sesiones sobre la misma actividad |
 | Recuperación | Restauración de un respaldo en un entorno de prueba | RPO y RTO de Q-077 |
 
-**Los escalones de carga no son una estimación del uso real**: son escenarios para encontrar el primer cuello de botella. El dimensionamiento real depende de Q-074 (usuarios totales, activos y concurrentes). Cada ejecución debe registrar entorno, datos, versión y resultado antes de citarse como evidencia.
+**Los escalones de carga no son una estimación del uso real**: son escenarios para encontrar el primer cuello de botella. El dimensionamiento real depende de Q-074. Dato confirmado: más de 5.000 usuarios diarios distribuidos durante el día y picos en parciales e inducciones (030/NFR-022); la concurrencia sigue sin medir y no se deduce de ese dato. Cada ejecución debe registrar entorno, datos, versión y resultado antes de citarse como evidencia.
 
 ## Escenarios de regresión mínimos
 

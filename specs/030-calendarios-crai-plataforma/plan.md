@@ -1,6 +1,6 @@
 # 030 · Plan técnico (borrador propuesto)
 
-> **Estado: `PROPOSED` · bloqueado para implementar.** Las ambigüedades críticas Q-073 (relación con otros proyectos), Q-078 (capacidades en alcance) y Q-080 (ratificación) siguen abiertas, así que según `.claude/rules/sdd.md` este plan **no habilita la implementación**. Documenta la propuesta técnica para que el CRAI y TI la evalúen. Decisiones en ADR-019 (arquitectura) y ADR-020 (tecnologías) de [technical-decisions.md](../../docs/architecture/technical-decisions.md).
+> **Estado: `APPROVED` (2026-12-13).** El responsable del producto aprobó el alcance (PDR-037…PDR-042) y la arquitectura (ADR-019, ADR-020, ADR-021). Ya no lo bloquean Q-078, Q-080 ni Q-082. Antes de implementar faltan las versiones de ADR-020 (T-004) y, para desplegar, el alojamiento y la operación que define la Dirección de Tecnología (Q-076, Q-077). El backend es **compartido con Reservas CRAI** (ADR-021): este plan cubre los módulos de Calendarios y los módulos comunes que usa. Decisiones en [technical-decisions.md](../../docs/architecture/technical-decisions.md).
 
 ## Arquitectura propuesta (ADR-019)
 
@@ -23,7 +23,7 @@ flowchart LR
   API -. tareas demoradas, si existen .-> BG[Procesos en<br/>segundo plano]
 ```
 
-`*` Solo si Q-079 los incluye en el alcance.
+`*` Con el alcance de PDR-040: Google Calendar, Gmail y Webex; notificaciones por correo.
 
 AS-IS: el Calendario CRAI es un archivo HTML que guarda todo en el navegador (`localStorage` `crai-datos`) y carga los datos completos al arrancar ([../../docs/architecture/integrated-prototype.md](../../docs/architecture/integrated-prototype.md)). TO-BE propuesto: el diagrama anterior, con datos en el servidor y consultas acotadas al rango visible (NFR-002).
 
@@ -49,11 +49,13 @@ Reglas entre módulos:
 |---|---|---|---|
 | **Actividades** (fechas, estados, publicación) | `capacitaciones` y `eventos` del Calendario ([data-model §3](../../docs/architecture/data-model.md#3-prototipo-integrado-local-calendario-crai-y-capa-fusion)); estados `borrador`/`publicada`/`cancelada` | FR-004, FR-005, FR-010 | Respaldado |
 | **Consulta del calendario** (rangos y filtros autorizados) | Agenda pública (029/FR-006), Calendario de actividades (028) | FR-001, FR-002, FR-003, NFR-002 | Respaldado |
-| **Acceso y permisos** | Roles de Reserva (`rol_app`) y de las cuentas de demostración (BR-073…BR-076); SSO pendiente (Q-007) | FR-006; 023/FR-006 | Respaldado; el origen de la identidad depende de Q-073 |
+| **Acceso y permisos** | Roles de Reserva (`rol_app`) y de las cuentas de demostración (BR-073…BR-076); SSO pendiente (Q-007) | FR-006; 023/FR-006 | Respaldado; identidad compartida y permisos por aplicación (ADR-021, FR-018) |
 | **Auditoría** | `auditoria/{fecha}` de Reserva (editable); requisito de registro inmutable | FR-007; 023/FR-010 | Respaldado |
-| **Integraciones** | Declaradas y **no conectadas** en el Calendario (029/NFR-001); SSO, PostgreSQL y correo en la spec 020 | Ninguno confirmado para esta plataforma | **Pendiente** (Q-079) |
-| **Notificaciones** | Cola de correos y worker (ADR-008, aceptado) | Ninguno confirmado para actividades | **Pendiente** (Q-079) |
-| Reservas, inscripciones, cupos, recurrencias, aprobaciones | Existen en el prototipo (029/FR-002, FR-003, FR-005) o propuestas (019) | Ninguno para esta plataforma | **No se agregan** (Q-078) |
+| **Integraciones** | Declaradas y **no conectadas** en el Calendario (029/NFR-001); SSO, PostgreSQL y correo en la spec 020 | Ninguno confirmado para esta plataforma | **Aprobado** (PDR-040, FR-022) |
+| **Notificaciones** | Cola de correos y worker (ADR-008, aceptado) | Ninguno confirmado para actividades | **Aprobado** (PDR-040, FR-021) |
+| **Atención con funcionarios** (servicios asignados, disponibilidad, citas) | Servicios (`tipos`), disponibilidad y reuniones del Calendario (029/FR-001…FR-003) | FR-011, FR-014; PDR-029, PDR-035 | Respaldado |
+| **Funcionarios y áreas** (directorio, áreas, servicios asignados) | `equipo`, `perfiles`, `areas` ([data-model §3](../../docs/architecture/data-model.md#3-prototipo-integrado-local-calendario-crai-y-capa-fusion)) | FR-013; PDR-030, PDR-032 | Respaldado; áreas por confirmar (Q-083) |
+| Inscripciones con cupo y lista de espera, recurrencias, aprobaciones | Existen en el prototipo (029/FR-005) o propuestas (019) | Inscripción a actividades: PDR-031, 028/FR-008; sus reglas para producción: ninguna | **Entran** inscripciones, cupo, lista de espera y recurrencias (PDR-039, FR-019); aprobaciones no |
 
 ## Datos, consultas e índices
 
@@ -70,7 +72,7 @@ Reglas entre módulos:
 | Métricas | Latencia por operación (p50, p95), tasa de errores, consultas lentas | Herramienta de TI (Q-007) |
 | Registros | Estructurados, con identificador de solicitud y **sin datos personales** | — |
 | Errores | Seguimiento centralizado en frontend y backend | Herramienta de TI |
-| Respaldos | Diarios como mínimo inicial, con restauración de prueba periódica | RPO y RTO (Q-077) |
+| Respaldos | De reservas e historial; frecuencia inicial por acordar con infraestructura, con restauración de prueba periódica; sin compromiso de pérdida cero | RPO y RTO (Q-077) |
 | Despliegue | Réplicas detrás de un balanceador, despliegue sin interrupción y vuelta atrás documentada | Infraestructura (Q-076, Q-077) |
 
 **No se exigen** Redis, colas dedicadas, Kubernetes ni infraestructura distribuida sin una necesidad medida (ADR-019).
@@ -85,6 +87,17 @@ Reglas entre módulos:
 | FR-007 | Auditoría | AC-007 |
 | FR-009 | Frontend | AC-009 |
 | FR-010, NFR-019 | Actividades | AC-010 |
+| FR-011 | Atención con funcionarios | AC-020 |
+| FR-012 | Consulta del calendario | AC-021 |
+| FR-013 | Funcionarios y áreas | AC-022 |
+| FR-014…FR-017 | Atención con funcionarios | AC-023, AC-025…AC-027 |
+| FR-018 | Acceso y permisos | AC-028 |
+| FR-019, FR-020 | Inscripciones y herramientas | AC-029, AC-030 |
+| FR-021, FR-022 | Notificaciones e integraciones | AC-031, AC-032 |
+| FR-023…FR-025 | Acceso común, temporadas, borrado | AC-024, AC-033, AC-034 |
+| NFR-025 | Operación | AC-035 |
+| FR-014, NFR-021 | Atención con funcionarios; operación | AC-023 |
+| NFR-024 | Persistencia | AC-024 |
 | NFR-003 | Actividades (administración) | AC-012 |
 | NFR-009 | Transversal | AC-013 |
 | NFR-010, NFR-020 | Operación | AC-014 |

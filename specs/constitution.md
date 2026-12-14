@@ -47,7 +47,7 @@ Los tokens vigentes están en [../docs/design/design-system.md](../docs/design/d
 **Art. 8 · Separación de responsabilidades.** La interfaz, las reglas de negocio, la persistencia, la autenticación, las notificaciones y los reportes se tratan como capas separables (S01 §20). La frontera de datos actual es `claude.use()` (ADR-003).
 *Se verifica:* el plan nombra la capa afectada.
 
-**Art. 9 · Modularidad.** Cada cambio se integra en el módulo existente correspondiente; no se crean aplicaciones paralelas (PDR-002).
+**Art. 9 · Modularidad.** Cada cambio se integra en el módulo existente correspondiente; no se crean aplicaciones paralelas (PDR-002). Calendarios CRAI es una aplicación distinta de Reservas CRAI, con acceso común, y no duplica sus funciones (PDR-034).
 *Se verifica:* el plan identifica el módulo.
 
 **Art. 10 · Única fuente de verdad.**

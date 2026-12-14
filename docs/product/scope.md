@@ -38,14 +38,16 @@ Agrupación visible: **Salas** (lectura, estudio en grupo, Digicampus), **Uso in
 
 ## Calendarios CRAI como plataforma institucional (en especificación)
 
-Fuente: CONV-2026-12-12. Detalle en la spec [030](../../specs/030-calendarios-crai-plataforma/spec.md).
+Fuentes: CONV-2026-12-12 y CONV-2026-12-12b. Detalle en la spec [030](../../specs/030-calendarios-crai-plataforma/spec.md); inventario de lo observado en [../handoff/alcance-calendario-crai.md](../handoff/alcance-calendario-crai.md).
+
+Reservas CRAI y Calendarios CRAI son **dos aplicaciones** con frontend y administración propios, presentadas desde un **punto de acceso común** (PDR-034).
 
 | Clase | Contenido |
 |---|---|
-| **Confirmado** | Uso por miles de usuarios; consulta de actividades por fecha y filtros, detalle con cambios y cancelaciones, agenda en celular; creación y edición para quienes administran; control de acceso, auditoría y detección de cambios simultáneos; crecimiento, rendimiento en alta demanda, accesibilidad y mantenibilidad por SDD |
-| **Propuesta (sin ratificar)** | Arquitectura de ADR-019 y tecnologías de ADR-020; metas de 030/NFR-016…NFR-020 |
-| **Fuera, hasta decidir** | Reservas, inscripciones, cupos, recurrencias y aprobaciones para esta plataforma (Q-078); integraciones y notificaciones de actividades (Q-079) |
-| **Pendiente** | Relación con Reservas CRAI y Forms Hub (Q-073; PDR-002 pide una sola aplicación); dimensionamiento y objetivos de operación (Q-074…Q-077) |
+| **Confirmado** | Finalidad (PDR-035): agendar atención con funcionarios por especialidad, área y servicios asignados, y consultar eventos programados. Más de 5.000 usuarios diarios distribuidos, picos en parciales e inducciones, 14 funcionarios sin límite en el código, unas 60 citas o eventos por semana y 200 o más por mes, consulta 24 horas, horarios de atención configurables (hoy sin domingos), historial conservado, respaldos con recuperación verificable. Control de acceso, auditoría, cambios simultáneos, accesibilidad y mantenibilidad por SDD |
+| **Aprobado (2026-12-13)** | Catálogo, reglas de atención, capacidades, integraciones, notificaciones, datos y operación (PDR-037…PDR-042); arquitectura y tecnologías (ADR-019, ADR-020, ADR-021). Las metas de 030/NFR-016…NFR-020 siguen por validar |
+| **Observado, fuera del alcance por ahora** | Asistente con IA e integraciones diferidas (PDR-039, PDR-040) |
+| **Pendiente** | Plazo de anonimización (Q-052); nombre (Q-081); alojamiento, disponibilidad, RPO y RTO con la Dirección de Tecnología (Q-076, Q-077); versiones de ADR-020 |
 
 ## Integraciones (preparadas, no activas)
 

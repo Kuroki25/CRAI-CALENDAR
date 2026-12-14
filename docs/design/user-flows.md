@@ -125,7 +125,7 @@ Rutas y recorridos que agregan las specs 026–028 en `CRAI-App-Local/`. Vistas 
 
 | Ruta | Pantalla | Quién |
 |---|---|---|
-| `index.html` (portada) | Elegir Reserva, Calendario o Computadores del CRAI | Todos |
+| `index.html` (portada) | Elegir Reserva, Calendario o Computadores del CRAI: es el **punto de acceso común** del modelo (PDR-034) | Todos |
 | Reserva `#ingresar`, `#salir`, `#activar=<código>` | Ingreso, salida, activación de cuenta de personal | Todos |
 | Reserva `#asesorias` | Asesorías: equipo, filtros y Calendario de actividades | Todos |
 | Reserva `#monitoreo-equipos` | Monitoreo de los computadores | Funcionario, administrador |

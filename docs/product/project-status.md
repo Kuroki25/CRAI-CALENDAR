@@ -47,7 +47,7 @@
 | F-30 | **Sesiones de uso de computadores**: pantalla del equipo (simulador), renovación, coherencia con reservas, monitoreo del personal | Sí (027) | Sí, **servicio simulado** (ADR-016) | Sí (suites `cde`, `g`) | PDR-033 | Backend y agente reales (`CONTRATO-AGENTE.md`); reglas institucionales (Q-066) |
 | F-31 | **Reporte de fallo desde el equipo** con adjuntos de 5 MB, validación de firma, anónimo y escáner | Sí (027) | Sí (prototipo integrado) | Sí (suite `cde`) | PDR-033 | Validación en servidor (SEC-14) |
 | F-32 | **Calendario de actividades** en Asesorías: semana/día, agenda, detalle e inscripción | Sí (028) | Sí (prototipo integrado) | Sí (2026-12-11, 41/41) | PDR-031 | Aprobación formal de 028 |
-| F-33 | **Calendarios CRAI como plataforma institucional**: consulta por rango y filtros, administración de actividades, control de acceso, auditoría y calidad para miles de usuarios | Especificada (030, `PROPOSED`); arquitectura y tecnologías propuestas (ADR-019, ADR-020) | No | No (pruebas planificadas) | No | Q-073…Q-080; ratificación de CRAI y TI |
+| F-33 | **Calendarios CRAI como plataforma institucional**: agendar atención con funcionarios, consulta de eventos e inscripciones, herramientas del Calendario, notificaciones por correo, integraciones aprobadas, control de acceso y calidad para más de 5.000 usuarios diarios | Especificada y aprobada (030, `APPROVED` 2026-12-13); arquitectura aprobada (ADR-019, ADR-020, ADR-021) | No | No (pruebas planificadas) | PDR-034…PDR-042 | Versiones (030/T-004); Dirección de Tecnología (Q-076, Q-077); Q-052 |
 
 ## Resumen
 

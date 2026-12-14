@@ -24,3 +24,19 @@
 | TC-016 | AC-017 | Rendimiento | Medir la primera vista útil según la definición de Q-076 | ≤ 2,5 s (meta) |
 | TC-017 | AC-018 | Rendimiento (API) | Medir el p95 de las operaciones acordadas | < 500 ms (meta) |
 | TC-018 | AC-019 | Carga | Escalones de 100, 500 y 1.000 concurrentes con pausas y acciones realistas | Informe por escalón; primer cuello de botella identificado |
+| TC-019 | AC-020 | Recorrido | Buscar un funcionario ficticio por área y agendar uno de sus servicios | Solo horarios de su disponibilidad; cita registrada; franja ocupada |
+| TC-020 | AC-021 | Recorrido | Abrir un evento programado publicado | Datos del evento; sin «Elegir fecha» |
+| TC-021 | AC-022 | Recorrido | Agregar un funcionario adicional desde administración | Visible en la búsqueda pública |
+| TC-022 | AC-023 | Recorrido con reloj fijado | Abrir la aplicación un domingo por la noche | Consulta disponible; sin horarios para agendar ese día |
+| TC-023 | AC-024 | Integración | Borrar un servicio con una cita; intentar borrar un contacto | La cita sigue contando con el nombre del servicio; el contacto solo se desactiva |
+| TC-024 | AC-025 | Integración con reloj fijado | Cancelar con el enlace del correo a 3 h y a 1 h de la cita | Acepta a 3 h; rechaza a 1 h con el mensaje del plazo |
+| TC-025 | AC-026 | Integración | Cambiar el plazo a 24 h y cancelar a 10 h | Rechazo con el plazo nuevo |
+| TC-026 | AC-027 | Unitaria y recorrido | Semana con un festivo; buscar horarios, incluido el sábado | Festivo sin horarios; sábado de 8:00 a 18:00 |
+| TC-027 | AC-028 | Integración (API) | Funcionario A edita un servicio de B por la API; luego administración | 403 para A; éxito para administración |
+| TC-028 | AC-029 | Integración | Cupo lleno, cancelar una inscripción; escanear el QR con una persona no inscrita | Promoción y correo encolado; QR rechazado |
+| TC-029 | AC-030 | Recorrido | Suite de equivalencia de cada herramienta frente al prototipo | Mismo resultado observable |
+| TC-030 | AC-031 | Integración | Confirmar una cita | Dos correos en la cola con el remitente configurado |
+| TC-031 | AC-032 | Recorrido | Abrir integraciones sin credenciales | Estado «no conectada» |
+| TC-032 | AC-033 | Recorrido y accesibilidad | Recorrer las páginas de cada aplicación con teclado | Enlace al punto de acceso en todas |
+| TC-033 | AC-034 | Integración | Registrar una temporada alta | Se guarda y se lista |
+| TC-034 | AC-035 | Revisión | Revisar el registro de errores conocidos de la versión candidata | Vacío |

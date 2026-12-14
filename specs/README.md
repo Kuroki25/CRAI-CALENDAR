@@ -91,7 +91,7 @@ Estas specs no agregan funcionalidad: hacen posible evolucionar sin perder compo
 
 | Spec | Capacidad | Funcionalidad | Estado de la spec | Implementación |
 |---|---|---|---|---|
-| [030-calendarios-crai-plataforma](030-calendarios-crai-plataforma/spec.md) | Calendarios CRAI para miles de usuarios: requisitos de consulta y administración, escalabilidad, rendimiento, usabilidad, accesibilidad, integridad y control de acceso; metas por validar; arquitectura y tecnologías propuestas (ADR-019, ADR-020) | F-33 | `PROPOSED`; `plan.md` bloqueado por Q-073, Q-078, Q-080 | No; pruebas **planificadas**, ninguna ejecutada |
+| [030-calendarios-crai-plataforma](030-calendarios-crai-plataforma/spec.md) | Calendarios CRAI para miles de usuarios: atención con funcionarios, eventos e inscripciones, herramientas, notificaciones, integraciones, permisos y calidad; arquitectura aprobada (ADR-019, ADR-020, ADR-021) | F-33 | `APPROVED` (2026-12-13); implementar tras fijar versiones (T-004) | No; pruebas **planificadas**, ninguna ejecutada |
 
 La arquitectura común de 026–029 está en [../docs/architecture/integrated-prototype.md](../docs/architecture/integrated-prototype.md).
 
