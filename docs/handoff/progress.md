@@ -2,11 +2,12 @@
 
 > Responsabilidad: continuidad entre sesiones. Se lee al empezar y se actualiza al terminar (skill `prepare-handoff`). Entradas en orden cronológico inverso. No reemplaza a [../product/project-status.md](../product/project-status.md), que es el estado por funcionalidad.
 
-## Estado actual (2026-12-09)
+## Estado actual (2026-12-12)
 
-- **Prototipo funcional publicado** con el diseño unificado en las versiones plataforma estable, demo, prototipo y paquete. No hay producción institucional.
-- **Paquete de contexto de ingeniería** creado: este repositorio, ahora bajo control de versiones local (sin remoto). Es la nueva fuente de verdad documental; `documentacion.html` del paquete queda como histórica (TD-010).
-- **El proyecto está especificado completo:** 23 specs en [../../specs/README.md](../../specs/README.md) cubren F-01 a F-25, la deuda y la preparación para producción. **El stack sigue sin decidir (ADR-006 PENDING):** ninguna spec lo elige.
+- **Prototipo funcional publicado** con el diseño unificado en las versiones plataforma estable, demo, prototipo, paquete y GitHub Pages (`app/`). No hay producción institucional.
+- **Prototipo integrado local** (`CRAI-App-Local/`, fuera del repositorio): Reserva + Calendario CRAI, cuentas, sesiones de uso de computadores (simuladas), reporte de fallos, Asesorías y Calendario de actividades. 198 comprobaciones automáticas pasan (2026-12-11). Ver [../architecture/integrated-prototype.md](../architecture/integrated-prototype.md).
+- **Paquete de contexto de ingeniería** creado: este repositorio, con remoto en GitHub (`Kuroki25/CRAI-CALENDAR`, rama `develop`). Es la nueva fuente de verdad documental; `documentacion.html` del paquete queda como histórica (TD-010).
+- **El proyecto está especificado completo:** 29 specs en [../../specs/README.md](../../specs/README.md) cubren F-01 a F-32, la deuda y la preparación para producción. **El stack sigue sin decidir (ADR-006 PENDING):** ninguna spec lo elige.
 - **Próxima tarea recomendada:**
   1. Revisar las specs con el equipo CRAI y responder las preguntas de prioridad A, que ahora son **12**: Q-001, Q-002, Q-007, Q-011, Q-017, Q-019, Q-028, Q-030, Q-031, Q-032, Q-050 y Q-052. Cuatro de ellas son nuevas y de privacidad (Q-030, Q-031, Q-032, Q-052).
   2. Atender los defectos de TD-014, que producen informes que se contradicen o afirman lo que no pueden saber.
@@ -32,6 +33,81 @@ Son artefactos privados del entorno de Claude, salvo la demo, compartida con la 
 Los snapshots de la última versión están en `references/original-prototype/version-publicada/`.
 
 ## Entradas
+
+### 2026-12-13 · Calendarios CRAI: fase 1 de la aplicación real
+
+- **Qué:** primera fase de la aplicación de producción en `plataforma/` (ADR-022, `PROPOSED`): backend NestJS compartido con esquemas `comun` y `calendarios`, y frontend React de Calendarios CRAI. Incluye ingreso con sesión en cookie `HttpOnly` (proveedor local hasta Q-007), permisos por aplicación y por propietario, auditoría inmutable con antes y después, catálogo de PDR-037 con personas ficticias «(demo)», búsqueda pública de funcionarios por área, servicio y tema, perfil público, eventos programados y «Mis servicios» (crear, editar con control de versión y borrar).
+- **Verificación (local, 2026-12-13):** API 9 unitarias y 17 de integración contra PostgreSQL 17; frontend 7 de componentes; recorrido en Chrome 78 de 78 en escritorio, iPhone 13 y modo oscuro (`specs/030-calendarios-crai-plataforma/evidence/resultado-fase1-2026-12-13.txt`). `npm audit --omit=dev` sin avisos.
+- **Correcciones que salieron del recorrido:** áreas táctiles de 41 px (la base de 15 px reduce el `rem`) llevadas a 44 px; textos de marca sin contraste en modo oscuro, con el nuevo token `titulo` (`#8A1428` en claro y `#FF836C` en oscuro, el `--heading` del Calendario); `GET /api/sesion` responde 204 sin sesión en lugar de 401.
+- **Documentos:** ADR-022; `data-model.md` §4; `security.md` (controles con su estado); `testing-strategy.md` (comandos y resultados); spec 030 (encabezado, AC y tareas T-004, T-008 y T-017); `plataforma/README.md`.
+- **Próxima tarea:** fase 2, la agenda: disponibilidad de cada funcionario, horario por omisión con sábados de 8:00 a 18:00, festivos automáticos, citas con plazo de cancelación configurable (2 h) y gestión por enlace firmado (030/T-015, T-016; FR-014…FR-017). Antes, validar FullCalendar (ADR-020).
+
+### 2026-12-13 · Nombres y retención de datos
+
+- **Nombres (PDR-043):** «Reservas CRAI» y «Calendarios CRAI»; se descarta «CRAI Conecta». Reemplaza el nombre de PDR-001. Q-081 resuelta.
+- **Retención y anonimización (PDR-042, Q-052):** las decide la Dirección de Tecnología. El equipo construye la aplicación completa para aplicar el plazo que se fije, sin cambios de código (030/NFR-024, T-014).
+- Ya no quedan preguntas de producto abiertas para Calendarios CRAI; lo pendiente está en manos de la Dirección de Tecnología (Q-007, Q-052, Q-076, Q-077) o del equipo (versiones, 030/T-004).
+
+### 2026-12-13 · Decisiones de Calendarios CRAI (cuestionario respondido)
+
+- **Qué:** se registraron las respuestas del responsable del producto al [cuestionario](cuestionario-calendarios-crai.md) (CONV-2026-12-13) y se hicieron las demostraciones sobre el prototipo local.
+- **Decisiones:** PDR-037 (áreas y catálogo; reemplaza las áreas de PDR-030), PDR-038 (atención), PDR-039 (capacidades), PDR-040 (integraciones y notificaciones), PDR-041 (plataforma y operación), PDR-042 (borrado y conservación). ADR-019 y ADR-020 pasan a `APPROVED`; nuevo ADR-021 (plataforma compartida: identidad común, backend NestJS modular y PostgreSQL por esquemas). ADR-006 queda resuelto en backend y datos; falta el frontend de Reservas CRAI.
+- **Preguntas resueltas:** Q-062, Q-067, Q-070…Q-072, Q-074, Q-075, Q-078…Q-080, Q-082…Q-087, Q-089, Q-090. Q-088 queda para más adelante; Q-076 y Q-077, delegadas a la Dirección de Tecnología. Siguen abiertas Q-052 (plazo de anonimización) y Q-081 (nombre).
+- **Spec 030:** `APPROVED`; FR-015…FR-025, NFR-025, AC-025…AC-035, TC-024…TC-034, T-016…T-021. Plan desbloqueado; antes de implementar faltan las versiones (T-004).
+- **Corrección:** TD-025 y SEC-17 eran falsos. La agenda pública no muestra borradores: la capa `fusion/` los filtra (`fusion-calendario.js:875-883`). Comprobado en ejecución con Playwright y Chrome sobre el prototipo local, 2026-12-13 (`specs/030-calendarios-crai-plataforma/evidence/`). BR-085 ya lo registraba.
+- **Comprobado en el código:** «Mis asesorías» de Reserva solo lista las citas; `#asistente` del Calendario es el asistente de configuración del perfil, no el asistente con IA.
+- **Pendiente:** el prototipo local no se modificó y difiere de varias decisiones ([inventario §7](alcance-calendario-crai.md#7-puntos-para-trabajar)).
+
+### 2026-12-12 · Comportamiento del prototipo leído en el código
+
+- **Qué:** se leyó `CRAI-App-Local/` (portada, `calendario/index.html`, `fusion/`, documentación del prototipo) para extraer comportamiento y puntos de trabajo, sin modificarlo. Los hallazgos críticos se comprobaron línea por línea.
+- **Nuevo:** §6–§8 de [alcance-calendario-crai.md](alcance-calendario-crai.md) (comportamiento observado, puntos para trabajar, demostraciones a solicitar); TD-023…TD-031; SEC-16…SEC-18; BR-089, BR-090; Q-085…Q-090.
+- **Precisadas:** BR-085 (defecto observado), Q-070, Q-071, Q-072, Q-082, Q-083, Q-084; spec 030 (decisiones pendientes).
+- **Hallazgos principales:** la agenda pública del Calendario incluye borradores (contradice BR-085); `agendable:false` no se impone; en local todas las cuentas comparten identidad, así que el prototipo no demuestra permisos por funcionario; ninguna aplicación vuelve a la portada; la persona no puede gestionar su cita después de confirmarla; borrado físico de servicios, eventos, contactos y perfiles frente al historial permanente; asistente de IA con datos de contactos.
+- **Verificación:** lectura de código; ninguna ejecución. Los puntos que requieren ejecución quedan como demostraciones a solicitar.
+
+### 2026-12-12 · Aclaraciones del responsable del producto sobre Calendarios CRAI
+
+- **Qué:** se incorporaron las aclaraciones CONV-2026-12-12b sin código.
+- **Decisiones nuevas:**
+  - PDR-034: dos aplicaciones con acceso común; precisa PDR-002.
+  - PDR-035: finalidad de Calendarios CRAI.
+  - PDR-036: el prototipo es la referencia del modelo.
+- **Spec 030:**
+  - FR-011 a FR-014: agendar atención, eventos programados, funcionarios sin límite, horarios configurables.
+  - NFR-021 a NFR-024: acceso 24 h, más de 5.000 usuarios diarios, volumen de referencia, historial conservado.
+  - NFR-010 precisado: respaldos y recuperación verificable sin pérdida cero.
+  - AC-020 a AC-024, TC-019 a TC-023 y T-013 a T-015, todos planificados.
+- **Preguntas:**
+  - Q-073 resuelta en lo funcional.
+  - Q-074, Q-075 y Q-077 abiertas en parte.
+  - Q-078 y Q-079 en revisión con el inventario `alcance-calendario-crai.md`.
+  - Nuevas: Q-082 (relaciones técnicas), Q-083 (áreas frente a PDR-030) y Q-084 (catálogo frente al prototipo).
+  - Precisadas Q-052 (historial permanente frente a retención de datos personales) y Q-067.
+- **Contradicciones señaladas:**
+  - Las tres áreas nombradas frente a las dos de PDR-030 (Q-083).
+  - El historial permanente frente a la política de retención pendiente (Q-052).
+  - Los nombres del catálogo frente al prototipo (Q-084).
+- **Verificación:** documental; ninguna prueba ejecutada.
+
+### 2026-12-12 · Requisitos de calidad y arquitectura propuesta para Calendarios CRAI
+
+- **Qué:** se incorporó el contexto confirmado por el equipo (CONV-2026-12-12): miles de usuarios, consulta y administración de actividades, crecimiento, alta demanda, usabilidad en computador y celular, accesibilidad, integridad, control de acceso y mantenibilidad por SDD. Sin código.
+- **Nuevo:** spec **030** (`PROPOSED`; `plan.md` bloqueado por Q-073, Q-078 y Q-080); **ADR-019** (arquitectura) y **ADR-020** (tecnologías), ambos `PROPOSED` y sin versiones fijadas; F-33; Q-073…Q-081; fuente CONV-2026-12-12.
+- **Actualizado:** alcance, estrategia de pruebas (rendimiento y carga **planificados**), seguridad (controles previstos en el servidor), migración, definición de terminado (funcionalidad, permisos, usabilidad y calidad), ADR-006 (puntero a la propuesta), `CLAUDE.md`, regla `architecture.md`, índice de specs.
+- **Conflictos registrados** (ADR-019 C-1…C-8): ADR-006 sigue `PENDING`; PDR-002 frente a una aplicación independiente; RLS con `auth.uid()` frente a la API NestJS y TypeORM; `claude.use()` frente a REST; reimplementación de la interfaz; dos sistemas visuales frente a Tailwind; versión de Node del worker; capacidades del prototipo sin requisito para producción.
+- **Verificación:** documental; ninguna prueba ejecutada.
+
+### 2026-12-12 · Actualización del contexto de ingeniería con el prototipo integrado
+
+- **Qué:** el repositorio describía solo Reserva. Se documentó el prototipo integrado `CRAI-App-Local/` (Reserva + Calendario CRAI + `fusion/`) **sin migrar su código** (instrucción del equipo).
+- **Nuevo:** [../architecture/integrated-prototype.md](../architecture/integrated-prototype.md); spec **029** (Calendario CRAI as-is, 5 archivos); `plan`, `tasks`, `acceptance-criteria` y `test-cases` de **026** y **028**, que solo tenían `spec.md`.
+- **Actualizado:** estado (F-23 parcial; F-26…F-32), alcance, reglas (BR-073…BR-088), decisiones (PDR-028…PDR-033; ADR-014…ADR-018), preguntas (Q-069…Q-072), deuda (TD-018…TD-022) y riesgos (R-08, R-09), sistema de diseño (tokens del Calendario y componentes `fus-*`), identidad de marca (dos sistemas visuales, fotos de personas), modelo de datos y de dominio, recorridos, componentes, vocabulario, pruebas (10 suites, 198 comprobaciones), migración, fuentes (S13, S14, CONV-2026-12-11, CODE-LOCAL), `CLAUDE.md`, `README.md` y reglas `architecture.md` y `ui-ux.md`.
+- **Hallazgos registrados:** dos sistemas visuales distintos (Q-069); plazo de cancelación de asesorías que no se aplica (BR-087, Q-070); funcionario con acceso a `#admin` frente a lo que dice el `LEEME` (Q-071); días hábiles sin festivos (Q-072); `reserva/index.html` local con título «(Copy)» y `doctype` duplicado (TD-020).
+- **Repositorio remoto:** `develop` de `Kuroki25/CRAI-CALENDAR`. Las dos capturas con fotos del personal quedan fuera (`.gitignore`, Q-062).
+- **Verificación:** documental; enlaces internos revisados. No se ejecutó código nuevo.
+- **Segunda ronda (mismo día):** contexto de producto (versiones y módulos del prototipo integrado), contexto de negocio (actor «profesional del CRAI», tres roles de cuenta), seguridad y migración (autenticación por cuentas de demostración), lecturas del prototipo integrado en los subagentes `frontend-ux`, `software-architect`, `qa-verifier` y `security-reviewer`, y ruta local quitada de la spec 027.
+- **Historial de git:** se reescribió para quitar las líneas de coautoría y `develop` remoto se reemplazó con `--force-with-lease`. Los commits y documentos no atribuyen autoría a herramientas de IA (`CLAUDE.md`).
 
 ### 2026-12-11 · Calendario de actividades, dos áreas y fotos en administración
 

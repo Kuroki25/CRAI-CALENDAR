@@ -1,17 +1,18 @@
 # CRAI Reserva UAO
 
-Plataforma web del CRAI-Biblioteca de la Universidad Autónoma de Occidente (Cali) para **reservar espacios** (9 tipos, 63 recursos, 3 pisos) y **gestionar la experiencia del usuario**: encuestas CSAT, NPS y CES, casos con radicado, indicadores y planes de acción. Una sola aplicación con dos módulos integrados.
+Plataforma web del CRAI-Biblioteca de la Universidad Autónoma de Occidente (Cali) para **reservar espacios** (9 tipos, 63 recursos, 3 pisos) y **gestionar la experiencia del usuario**: encuestas CSAT, NPS y CES, casos con radicado, indicadores y planes de acción. Una sola aplicación con dos módulos integrados. **Calendarios CRAI** (agendar atención con funcionarios y consultar eventos) es otra aplicación, con frontend y administración propios; ambas se presentan desde un punto de acceso común (PDR-034, PDR-035).
 
-## Estado (2026-12-04)
+## Estado (2026-12-13)
 
-- Existe un **prototipo funcional** en HTML, CSS y JS sin framework, publicado en el entorno de artefactos de Claude: plataforma estable, demo, prototipo y paquete descargable con runtime en `localStorage`.
+- Existe un **prototipo funcional** de Reserva en HTML, CSS y JS sin framework: plataforma estable, demo, prototipo, paquete descargable con runtime en `localStorage` y `app/` en GitHub Pages (ADR-013).
+- Existe un **prototipo integrado local** (`CRAI-App-Local/`, **fuera de este repositorio**): Reserva + **Calendario CRAI** + capa `fusion/` (Asesorías, cuentas de demostración, sesiones de uso de computadores simuladas, reporte de fallos, Calendario de actividades). Specs 026–029; arquitectura en `docs/architecture/integrated-prototype.md`. No se migra al repositorio sin instrucción del equipo (Q-064).
 - **No hay producción institucional.** SSO, PostgreSQL y SMTP están preparados como esquemas, sin ejecutar.
-- El stack de producción **no está decidido** (ADR-006). No lo elijas ni migres sin un ADR aprobado.
+- **Arquitectura aprobada (2026-12-13):** backend NestJS modular **compartido** por las dos aplicaciones, PostgreSQL con esquemas por módulo, identidad común y permisos por aplicación (ADR-019, ADR-021); frontend de Calendarios CRAI con React y TypeScript (ADR-020), versiones por fijar. Alojamiento y operación los define la Dirección de Tecnología. El frontend de Reservas CRAI sigue sin decidir (ADR-006). Requisitos en la spec 030.
 - El estado por funcionalidad está en `docs/product/project-status.md`; la última sesión y la próxima tarea, en `docs/handoff/progress.md`.
 
 ## Prioridades actuales
 
-1. Revisión de este paquete con el CRAI y respuesta a las preguntas de prioridad A (`docs/handoff/open-questions.md`).
+1. Revisión de este paquete con el CRAI y respuesta a las preguntas de prioridad A (`docs/handoff/open-questions.md`), en especial Q-064 (línea base de Reserva).
 2. Aprobación formal y cierre de la spec 001, flujo unificado (`specs/001-unified-availability/`).
 3. Suite de regresión versionada antes de cualquier refactorización.
 4. Única fuente de verdad de catálogos (TD-001).
@@ -23,7 +24,9 @@ Fuente: `docs/product/business-context.md`.
 - No inventar cifras, plazos legales, ubicaciones, integraciones, requisitos ni resultados de prueba. Lo que falte se registra como `Q-xxx`.
 - No redibujar ni recolorear el logotipo; no sustituir las ilustraciones ni las fotos originales.
 - No usar planos genéricos ni inventar la ubicación de los espacios.
-- No mostrar datos personales en vistas públicas (Ley 1581 de 2012). Nada de datos personales reales en código, documentos, pruebas o capturas.
+- No mostrar datos personales en vistas públicas (Ley 1581 de 2012). Nada de datos personales reales en código, documentos, pruebas o capturas. Las fotos del personal del CRAI no se versionan en el repositorio (constancia de autorización confirmada, Q-062).
+- Los commits, PR y documentos no atribuyen autoría a herramientas de IA.
+- El prototipo integrado es la referencia del modelo de funcionamiento: lo observado en él no es un requisito aprobado; no se elimina, amplía ni rediseña por suposición; si algo no se puede determinar, se pide una demostración (PDR-036).
 - No simular el envío de correos. No afirmar que una integración funciona sin credenciales, API y autorización.
 - No crear aplicaciones paralelas ni duplicar funcionalidades, tablas, preguntas o procesos de reserva.
 - Los datos ficticios solo en la demo, rotulados como tales.
@@ -63,11 +66,13 @@ Vinotinto `#7B1C34` como color de marca; rojo `#D50032` solo para la acción cla
 
 ## Comandos
 
-No hay `package.json`, compilación, linter ni suite de pruebas versionada (TD-011).
+El prototipo no tiene `package.json`, compilación, linter ni suite de pruebas versionada (TD-011).
 
+- **Calendarios CRAI (aplicación real):** `plataforma/` (ADR-022). Cómo levantarla y probarla, en `plataforma/README.md`; resultados en `docs/engineering/testing-strategy.md#calendarios-crai-plataforma`.
 - **Ver el prototipo:** abrir `references/original-prototype/paquete-CRAI-Reserva-UAO/plataforma/index.html` (o `demo/index.html`) en un navegador por `file://`.
 - **Prototipo modular:** servir `references/original-prototype/prototipo-unificado/` con `python3 -m http.server 8765`.
 - **Evidencia de pruebas:** scripts de Playwright en `references/verification-evidence/`, que requieren adaptar las rutas. Ver `docs/engineering/testing-strategy.md#cómo-reejecutarlos`.
+- **Prototipo integrado:** en `CRAI-App-Local/`, `python -m http.server 8777 --bind 127.0.0.1` (o `abrir.cmd`). Suites en `specs/026…028/evidence/` con `PW=<ruta a playwright> node <script>` (`docs/engineering/testing-strategy.md#prototipo-integrado-local`).
 
 ## Dónde buscar según la tarea
 
@@ -81,6 +86,8 @@ No hay `package.json`, compilación, linter ni suite de pruebas versionada (TD-0
 | Flujos y navegación | `docs/design/user-flows.md` |
 | Búsqueda y disponibilidad | `specs/001-unified-availability/spec.md`, `docs/architecture/shared-state.md` |
 | Código del prototipo | `docs/architecture/current-architecture.md`, luego `references/original-prototype/prototipo-unificado/js/` |
+| Prototipo integrado, Calendario CRAI, cuentas, sesiones de uso | `docs/architecture/integrated-prototype.md`, specs 026–029 |
+| Calendarios CRAI en producción | `specs/030-calendarios-crai-plataforma/`, ADR-019, ADR-020, ADR-021, PDR-037…PDR-042 |
 | Datos y persistencia | `docs/architecture/data-model.md`, `domain-model.md` |
 | Seguridad o privacidad | `docs/engineering/security.md` |
 | Pruebas | `docs/engineering/testing-strategy.md` |
@@ -94,9 +101,11 @@ Lee solo lo necesario para la tarea; no cargues todo el repositorio.
 
 1. Cumple sus AC con evidencia guardada (script, fecha, entorno).
 2. No rompe los escenarios de regresión.
-3. Respeta la identidad y la accesibilidad (WCAG 2.1 AA).
-4. Están actualizados `project-status.md`, el registro de decisiones y las preguntas.
-5. Hay una entrada nueva en `docs/handoff/progress.md`, con versiones si se publicó algo.
+3. Probó permisos con un rol autorizado y uno no autorizado.
+4. Respeta la identidad, la usabilidad en escritorio y celular y la accesibilidad (WCAG 2.1 AA).
+5. Los NFR aplicables tienen medición o quedan como «no medido»; lo planificado no se reporta como ejecutado.
+6. Están actualizados `project-status.md`, el registro de decisiones y las preguntas.
+7. Hay una entrada nueva en `docs/handoff/progress.md`, con versiones si se publicó algo.
 
 ## Mantener el contexto al día
 

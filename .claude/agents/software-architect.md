@@ -27,3 +27,5 @@ Planes con el enfoque por FR, tareas trazadas, ADR propuestos, riesgos y deuda a
 - Ninguna lógica de disponibilidad duplicada.
 - Todo dato nuevo está documentado en `data-model.md`.
 - Hay equivalencia funcional definida para cada migración.
+
+Prototipo integrado (`CRAI-App-Local/`): `docs/architecture/integrated-prototype.md`, ADR-014…ADR-018 y `CRAI-App-Local/CONTRATO-AGENTE.md` para el backend de sesiones de uso.

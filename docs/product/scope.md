@@ -14,6 +14,7 @@ Fuente principal: `references/source-documents/01-crai-reserva-plataforma.txt` (
 | 4. Inteligencia y analítica | Dashboard avanzado, utilización, exportaciones, demanda, integraciones | F-09, F-14, F-24 |
 | Experiencia del usuario | Caracterización, servicios, encuestas, CSAT, NPS, CES, PQRSF, escalamiento, notificaciones, informes, planes | F-10 a F-13, F-16, F-17 |
 | Mejoras de diciembre de 2026 | Recomendaciones antes de reservar, aviso de 10 minutos, encuesta por reserva, encuesta general por secciones, perfiles sincronizados, flujo unificado de búsqueda | F-15 a F-20 |
+| Prototipo integrado (2026-12-09 a 11) | Calendario CRAI junto a Reserva, Asesorías, cuentas y roles, sesiones de uso de computadores, reporte de fallos, Calendario de actividades | F-26 a F-32 (prototipo local; [../architecture/integrated-prototype.md](../architecture/integrated-prototype.md)) |
 
 ## Espacios reservables
 
@@ -35,6 +36,19 @@ Agrupación visible: **Salas** (lectura, estudio en grupo, Digicampus), **Uso in
 | Vistas de calendario semana y mes | La spec original §7 las pide; hoy solo hay vista por día | F-01 (brecha) |
 | Avisos con el navegador cerrado | Requieren un servicio de servidor; hoy funcionan solo con la plataforma abierta | `LEEME.md` del paquete |
 
+## Calendarios CRAI como plataforma institucional (en especificación)
+
+Fuentes: CONV-2026-12-12 y CONV-2026-12-12b. Detalle en la spec [030](../../specs/030-calendarios-crai-plataforma/spec.md); inventario de lo observado en [../handoff/alcance-calendario-crai.md](../handoff/alcance-calendario-crai.md).
+
+Reservas CRAI y Calendarios CRAI son **dos aplicaciones** con frontend y administración propios, presentadas desde un **punto de acceso común** (PDR-034).
+
+| Clase | Contenido |
+|---|---|
+| **Confirmado** | Finalidad (PDR-035): agendar atención con funcionarios por especialidad, área y servicios asignados, y consultar eventos programados. Más de 5.000 usuarios diarios distribuidos, picos en parciales e inducciones, 14 funcionarios sin límite en el código, unas 60 citas o eventos por semana y 200 o más por mes, consulta 24 horas, horarios de atención configurables (hoy sin domingos), historial conservado, respaldos con recuperación verificable. Control de acceso, auditoría, cambios simultáneos, accesibilidad y mantenibilidad por SDD |
+| **Aprobado (2026-12-13)** | Catálogo, reglas de atención, capacidades, integraciones, notificaciones, datos y operación (PDR-037…PDR-042); arquitectura y tecnologías (ADR-019, ADR-020, ADR-021). Las metas de 030/NFR-016…NFR-020 siguen por validar |
+| **Observado, fuera del alcance por ahora** | Asistente con IA e integraciones diferidas (PDR-039, PDR-040) |
+| **Pendiente (Dirección de Tecnología)** | Alojamiento, disponibilidad, RPO y RTO (Q-076, Q-077); retención y anonimización (Q-052). Del equipo: versiones de ADR-020 |
+
 ## Integraciones (preparadas, no activas)
 
 Inicio de sesión UAO (SSO), directorio institucional, correo (SMTP o Microsoft Graph), PostgreSQL, Microsoft 365 o Google Calendar, control de acceso y aforo. Están en **PENDING** y no deben declararse funcionales sin credenciales, API y autorización (restricción institucional).
@@ -50,4 +64,5 @@ Orden de trabajo recomendado desde la evidencia disponible:
 3. **Seguridad de datos del lado servidor.** Validación de reservas y reglas de acceso (ver [../engineering/security.md](../engineering/security.md)).
 4. **Decisión de stack institucional.** Con TI, sobre PostgreSQL, SSO y SMTP (ADR pendiente).
 5. **Plano interactivo.** Cuando lleguen los planos reales.
-6. **Fase 3.** Eventos, inventario y listas de espera, si el CRAI la prioriza.
+6. **Fase 3.** Eventos, inventario y listas de espera, si el CRAI la prioriza. Las capacitaciones con inscripción y lista de espera ya existen en el Calendario CRAI (F-23 parcial, F-28).
+7. **Prototipo integrado.** Decidir la línea base de Reserva (Q-064), si el prototipo integrado entra al repositorio, el sistema visual común (Q-069) y el backend de sesiones de uso (`CONTRATO-AGENTE.md`, ADR-006).

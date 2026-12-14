@@ -23,12 +23,15 @@
 | Códigos de barras | `datos/computadores-codigos.csv` | `recursos` | 8 pendientes (Q-005) |
 | Reservas, respuestas, casos y perfiles de la versión publicada | Base del entorno de artefactos | **Decisión pendiente** (Q-019) | Son datos de prueba con personas reales, no históricos institucionales; no migrarlos por defecto |
 | Datos de la demo | Generador | **No se migran** | Ficticios |
+| Personas, áreas y servicios del prototipo integrado | `CRAI-App-Local/fusion/datos-crai.js` | Tablas administrables de equipo, áreas y servicios | Conservar los ID (`eq-*`, `area-*`, slugs de servicio): están en enlaces y reservas. Fotos solo con la constancia de Q-062 |
+| Datos del Calendario CRAI (servicios, reuniones, capacitaciones, inscripciones, solicitudes, contactos, encuestas) | `localStorage` `crai-datos` de cada navegador | **Por decidir** con ADR-006 | Hoy son de prueba y viven en un solo navegador; modelo en [../architecture/data-model.md](../architecture/data-model.md#3-prototipo-integrado-local-calendario-crai-y-capa-fusion) |
+| Cuentas y sesiones de uso | `crai-cuentas-demo`, `crai-uso-*` | **No se migran** | Ficticias; en producción, SSO (Q-007) y el backend de `CONTRATO-AGENTE.md` |
 
 ## Diferencias entre prototipo y producción
 
 | Aspecto | Prototipo | Producción (requisito) |
 |---|---|---|
-| Autenticación | Cuenta Claude o ninguna (local) | SSO UAO |
+| Autenticación | Cuenta del entorno de artefactos, ninguna (local) o cuentas de demostración (prototipo integrado) | SSO UAO |
 | Autorización | Rol calculado en el cliente; reglas de acceso amplias | Roles en el servidor con permiso mínimo |
 | Validación de reservas | Cliente (`validar`) + *lease* | Servidor, con transacción y restricción de exclusión |
 | Persistencia | Documentos JSON | PostgreSQL (esquemas preparados) |
@@ -43,12 +46,12 @@
 
 1. **Línea base de comportamiento.** Convertir los recorridos verificados (t17–t28) en una suite de regresión versionada contra el prototipo. Sin esto no se puede demostrar equivalencia.
 2. **Única fuente de verdad de catálogos** (TD-001), todavía dentro del prototipo.
-3. **Decisión de stack** (ADR-006) con TI.
+3. **Decisión de stack** (ADR-006) con TI. Aprobado el 2026-12-13: backend NestJS modular compartido por Reservas CRAI y Calendarios CRAI y PostgreSQL con esquemas por módulo (ADR-019, ADR-021); frontend de Calendarios con React (ADR-020). Falta el frontend de Reservas CRAI.
 4. **Servicio de reservas en el servidor**: disponibilidad, validación BR-010…BR-021 y creación transaccional. La interfaz actual lo consume a través de la frontera `claude.use('db')` adaptada (ADR-003) o de una API.
 5. **Autenticación y autorización institucional.**
 6. **Experiencia del usuario en el servidor**: encuestas, casos, radicado y cola de correos con el worker.
 7. **Retiro del runtime local** en producción (se conserva para la demo).
-8. **Interfaz:** decidir si se refactoriza el JS existente o se reimplementa por componentes. En ambos casos se exige el mismo comportamiento.
+8. **Interfaz:** decidir si se refactoriza el JS existente o se reimplementa por componentes. En ambos casos se exige el mismo comportamiento. La propuesta de ADR-020 (React) implica reimplementar (ADR-019, conflicto C-5).
 
 ## Criterios de equivalencia funcional
 
@@ -71,4 +74,4 @@ Una pieza migrada es equivalente cuando:
 
 ## Decisiones pendientes que bloquean
 
-ADR-006 (stack), Q-007 (TI), Q-019 (datos publicados), Q-020 (lista de programas) y Q-001 (aprobación del flujo unificado).
+ADR-006 (stack), Q-007 (TI), Q-019 (datos publicados), Q-020 (lista de programas) y Q-001 (aprobación del flujo unificado). Para Calendarios CRAI, además, las versiones de ADR-020 (030/T-004) y el alojamiento con la Dirección de Tecnología (Q-076, Q-077).

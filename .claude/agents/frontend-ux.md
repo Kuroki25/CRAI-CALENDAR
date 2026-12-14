@@ -27,3 +27,5 @@ Cambios mínimos, tareas actualizadas y evidencia de los TC ejecutados en escrit
 - Textos del catálogo, no escritos a mano.
 - Sin errores en la consola; sin desplazamiento horizontal a 390 px.
 - `aria-*` y foco correctos.
+
+Prototipo integrado (`CRAI-App-Local/`): `docs/architecture/integrated-prototype.md`, `docs/design/design-system.md` (sección del Calendario CRAI) y specs 026–029. Allí solo se agrega código en `fusion/` (ADR-014).

@@ -26,3 +26,5 @@ Informe con hallazgos nuevos o cerrados, el impacto en las reglas de acceso y la
 ## Criterios de calidad
 - Cubre: XSS (`esc()`), escrituras posibles por rol, exposición de datos de terceros, secretos, dependencias (versión, SRI) y concurrencia de reservas.
 - Cada hallazgo es reproducible y tiene su regla o norma de referencia.
+
+Prototipo integrado: SEC-11…SEC-15, R-09 y la política de fotos (Q-062) en `docs/design/brand-identity.md`.

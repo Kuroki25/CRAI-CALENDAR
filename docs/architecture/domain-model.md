@@ -75,3 +75,15 @@ Esta sección es `PROPOSED`, para producción. No está implementada.
 - **Reserva + ocupación del recurso:** deben confirmarse en **una sola transacción** del lado servidor. La restricción de no solapamiento ya está escrita en SQL (`EXCLUDE USING gist (recurso_id WITH =, periodo WITH &&)`).
 - **Caso + radicado:** el consecutivo se genera en el servidor (tabla `contadores_radicado`).
 - **Perfil:** se actualiza como un todo según el tipo (BR-059).
+
+## Prototipo integrado (Calendario CRAI, cuentas y sesiones de uso)
+
+Contextos que agrega el prototipo integrado; colecciones en [data-model.md](data-model.md#3-prototipo-integrado-local-calendario-crai-y-capa-fusion):
+
+- **Atención y asesorías** (Calendario CRAI): Profesional (perfil, miembro del equipo) → ofrece Servicios → con Disponibilidad → genera Reuniones con un Contacto. Las Solicitudes se asignan a un Área y un Profesional por Reglas.
+- **Formación**: Capacitación (facilitador, área, cupo) → Inscripciones (inscrito, espera, cancelado, asistió) → Constancia.
+- **Identidad**: Cuenta (rol usuario, funcionario, administrador) → Sesión de cuenta. En producción, SSO (Q-007).
+- **Uso de computadores**: Equipo (recurso `r-pc-*`) → Sesión de uso (activa, finalizada, vencida) ⇄ Reserva del mismo equipo como **una sola ocupación** (BR-081) → Reporte de fallo (caso con radicado).
+
+Límite transaccional recomendado para producción: iniciar o renovar una sesión de uso y comprobar la reserva del equipo en
+la misma transacción, con bloqueo por equipo y por persona (`CRAI-App-Local/CONTRATO-AGENTE.md`, SEC-13).

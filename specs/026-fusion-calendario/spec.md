@@ -3,8 +3,8 @@
 | | |
 |---|---|
 | **Estado de la spec** | `PENDING` · falta la aprobación del equipo y la autorización de las personas cuyos datos aparecen |
-| **Implementación** | Sí, en `C:\Users\daros\Desktop\proyectos\CRAI\CRAI-App-Local\` (local, fuera de este repositorio) |
-| **Verificación** | En curso |
+| **Implementación** | `IMPLEMENTED` en `CRAI-App-Local/` (prototipo integrado local, fuera de este repositorio; ver [../../docs/architecture/integrated-prototype.md](../../docs/architecture/integrated-prototype.md)) |
+| **Verificación** | `VERIFIED (prototipo local)`: `probar_fusion.js` 19/19, `probar_tema.js` 12/12, `probar_tema_reserva.js` 9/9 (reejecutadas el 2026-12-11). Ver [acceptance-criteria.md](acceptance-criteria.md) |
 | **Aprobación** | Pendiente |
 | **Fuente** | Encargo del equipo del 2026-12-09, con los dos ZIP adjuntos |
 

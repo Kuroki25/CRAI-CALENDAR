@@ -2,9 +2,11 @@
 
 Repositorio de conocimiento para continuar el desarrollo de **CRAI Reserva**, la plataforma de reservas y experiencia del usuario del CRAI-Biblioteca de la Universidad Autónoma de Occidente. Usa Spec-Driven Development (SDD) con personas y agentes de IA (Claude Code u otros).
 
-No contiene una aplicación nueva. Preserva el prototipo existente (`references/`) y convierte lo aprendido en documentación, especificaciones e instrucciones verificables. Corte de la información: **2026-12-04**.
+No contiene una aplicación nueva. Preserva el prototipo existente (`references/`), la versión desplegable de Reserva (`app/`) y convierte lo aprendido en documentación, especificaciones e instrucciones verificables. Corte de la información: **2026-12-12**.
 
-El proyecto está **especificado por completo** en [specs/](specs/README.md): cada funcionalidad `F-01`…`F-25` tiene una spec responsable, incluidas las no implementadas y la deuda pendiente. Las specs no eligen el stack de producción: esa decisión sigue abierta (ADR-006).
+Desde el 2026-12-09 existe además un **prototipo integrado local** (`CRAI-App-Local/`, fuera de este repositorio) que une Reserva con el **Calendario CRAI** (asesorías, capacitaciones, agenda del personal) y agrega cuentas, sesiones de uso de los computadores y reporte de fallos. Está documentado aquí (specs 026–029 y [docs/architecture/integrated-prototype.md](docs/architecture/integrated-prototype.md)); su código no se migra al repositorio sin instrucción del equipo.
+
+El proyecto está **especificado por completo** en [specs/](specs/README.md): cada funcionalidad `F-01`…`F-32` tiene una spec responsable, incluidas las no implementadas y la deuda pendiente. Las specs no eligen el stack de producción: esa decisión sigue abierta (ADR-006).
 
 ## Por dónde empezar
 
@@ -33,6 +35,9 @@ specs/
   002…016-*/                   el resto de lo implementado, especificado a posteriori
   017…020-*/                   propuestas no implementadas (bienvenida, plano, fase 3, integraciones)
   021…023-*/                   deuda y preparación para producción
+  024…025-*/                   despliegue en GitHub Pages y correcciones
+  026…029-*/                   prototipo integrado: fusión, cuentas y sesiones de uso, actividades, Calendario CRAI
+app/                           Reserva desplegable (GitHub Pages)
 .claude/
   rules/                       reglas para agentes (algunas limitadas por ruta)
   skills/                      7 procedimientos reutilizables (create-spec … prepare-handoff)
@@ -42,7 +47,7 @@ references/                    originales sin modificar (ver references/README.m
 
 ## Estado en una frase
 
-El prototipo funciona y está publicado (plataforma estable, demo, prototipo y paquete) con todo lo pedido hasta el 2026-12-04. **No es producción institucional.** El stack de producción, la integración con TI y varias decisiones del CRAI están pendientes ([open-questions](docs/handoff/open-questions.md)).
+El prototipo de Reserva funciona y está publicado (plataforma estable, demo, prototipo, paquete y GitHub Pages) con lo pedido hasta el 2026-12-07; el prototipo integrado con el Calendario CRAI funciona en local con lo pedido hasta el 2026-12-11 (198 pruebas automáticas pasan). **Ninguno es producción institucional.** El stack de producción, la integración con TI y varias decisiones del CRAI están pendientes ([open-questions](docs/handoff/open-questions.md)).
 
 ## Agentes, skills y automatizaciones
 

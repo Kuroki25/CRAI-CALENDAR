@@ -1,0 +1,10 @@
+Comprobación en el prototipo integrado local (CRAI-App-Local, http.server 127.0.0.1:8777), 2026-12-13.
+Script: comprobar_borrador_agenda_publica.js (Playwright con Chrome instalado, escritorio por omisión).
+Datos: dos capacitaciones ficticias rotuladas [PRUEBA], una publicada y una en borrador, dentro de 60 días; se borran al terminar.
+
+publicada visible: true | borrador visible: false
+eventosPublicos: ["[PRUEBA] PUBLICADA VISIBLE [capacitacion]"]
+errores de página: ninguno
+
+Conclusión: la agenda pública (#calendario-publico) no muestra borradores. El filtro está en fusion/fusion-calendario.js:875-883 (spec 028).
+TD-025 y SEC-17 quedan descartados. BR-085 se cumple en este caso.

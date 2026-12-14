@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Estado de la spec** | `PENDING` · falta la aprobación del equipo, las reglas institucionales de sesión (Q-066) y la decisión de TI sobre el agente |
-| **Implementación** | Sí, en `C:\Users\daros\Desktop\proyectos\CRAI\CRAI-App-Local\` (local, fuera de este repositorio) |
+| **Implementación** | Sí, en `CRAI-App-Local/` (local, fuera de este repositorio); ver [../../docs/architecture/integrated-prototype.md](../../docs/architecture/integrated-prototype.md) |
 | **Verificación** | `VERIFIED` (prototipo local): 150 pruebas en 9 suites, ver [acceptance-criteria.md](acceptance-criteria.md) y [evidence/](evidence/) |
 | **Aprobación** | Pendiente |
 | **Fuente** | Encargo del equipo «Completa la aplicación existente de Reservas y Calendario CRAI», secciones A–L, 2026-12-09/10; mensaje del equipo del 2026-12-10 («soluciona esos fallos, todo debe quedar bien»; autorización de nombres) |

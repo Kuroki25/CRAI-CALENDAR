@@ -51,9 +51,10 @@ Fuente: especificación original (`01-…` §1, §2, §11, §13) y documento de 
 | Analista | `analista` | Ver indicadores e informes sin editar |
 | Administrador CRAI | `admin` | Catálogo, reservas, aprobaciones, bloqueos, experiencia |
 | Superadministrador | `superadmin` | Todo, incluidas políticas, usuarios, roles, configuración y auditoría |
+| Profesional del CRAI (prototipo integrado) | `funcionario` en las cuentas de demostración; perfil en el Calendario CRAI | Publicar servicios y disponibilidad, atender asesorías y capacitaciones |
 | TI UAO | Externo al sistema | Proveer SMTP, inicio de sesión institucional, PostgreSQL y alojamiento |
 
-Los tipos de usuario y sus límites están en [business-rules.md](business-rules.md#tipos-de-usuario-y-límites). Los permisos por pestaña están en [../architecture/current-architecture.md](../architecture/current-architecture.md#roles-y-pestañas).
+En el prototipo integrado las cuentas tienen solo tres roles (`usuario`, `funcionario`, `admin`), que se traducen a los roles de Reserva (BR-073…BR-076). Los tipos de usuario y sus límites están en [business-rules.md](business-rules.md#tipos-de-usuario-y-límites). Los permisos por pestaña están en [../architecture/current-architecture.md](../architecture/current-architecture.md#roles-y-pestañas).
 
 ## Procesos actuales (AS-IS institucional)
 
